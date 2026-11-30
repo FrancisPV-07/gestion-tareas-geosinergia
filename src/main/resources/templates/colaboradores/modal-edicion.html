@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<body>
+    <dialog th:fragment="confirmarEdicion" id="modalConfirmarColaborador" class="geo-colaborador-modal"
+        data-accion="NORMAL" aria-labelledby="modalColaboradorTitulo" aria-describedby="modalColaboradorPregunta">
+        <div class="geo-colaborador-modal-cabecera">
+            <div class="geo-colaborador-modal-icono" aria-hidden="true">
+                <svg data-modal-icono="NORMAL" viewBox="0 0 24 24">
+                    <path d="M5 4h13l2 2v14H4V4Z M8 4v6h8V4 M8 20v-7h8v7" />
+                </svg>
+                <svg data-modal-icono="ACTIVAR" viewBox="0 0 24 24" hidden>
+                    <circle cx="9" cy="7" r="3" />
+                    <path d="M3 20v-2a6 6 0 0 1 12 0v2 M16 12l2 2 4-4" />
+                </svg>
+                <svg data-modal-icono="DESACTIVAR" viewBox="0 0 24 24" hidden>
+                    <circle cx="9" cy="7" r="3" />
+                    <path d="M3 20v-2a6 6 0 0 1 12 0v2 M17 10l5 5 M22 10l-5 5" />
+                </svg>
+            </div>
+            <div class="geo-colaborador-modal-titulos">
+                <h2 id="modalColaboradorTitulo">Confirmar cambios</h2>
+                <p>Confirma la edición del colaborador.</p>
+            </div>
+            <button type="button" id="cerrarModalColaborador" class="geo-colaborador-modal-cerrar"
+                aria-label="Cerrar confirmación">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="m6 6 12 12M18 6 6 18" />
+                </svg>
+            </button>
+        </div>
+        <div class="geo-colaborador-modal-cuerpo">
+            <div class="geo-colaborador-modal-contexto">
+                <span>Colaborador</span>
+                <strong id="modalColaboradorNombre"></strong>
+                <span id="modalColaboradorCargo" hidden></span>
+                <div class="geo-colaborador-modal-estado">
+                    <span>Estado actual:</span>
+                    <span id="modalColaboradorEstadoActual" class="status"><span class="status-dot"></span><span
+                            data-estado-texto></span></span>
+                    <svg id="modalColaboradorFlecha" viewBox="0 0 24 24" aria-hidden="true" hidden>
+                        <path d="M5 12h14m-6-6 6 6-6 6" />
+                    </svg>
+                    <span id="modalColaboradorEstadoNuevo" class="status" hidden><span class="status-dot"></span><span
+                            data-estado-texto></span></span>
+                </div>
+            </div>
+            <p id="modalColaboradorPregunta">¿Estás seguro de guardar los cambios realizados en este colaborador?</p>
+            <div class="geo-colaborador-modal-aviso">
+                <svg data-aviso-info viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 11v5M12 7h.01" />
+                </svg>
+                <svg data-aviso-alerta viewBox="0 0 24 24" aria-hidden="true" hidden>
+                    <path d="M12 3 2 21h20L12 3Z M12 9v5 M12 17h.01" />
+                </svg>
+                <p id="modalColaboradorAviso">Las modificaciones actualizarán la información registrada del colaborador.
+                </p>
+            </div>
+        </div>
+        <div class="geo-colaborador-modal-acciones">
+            <button type="button" id="volverModalColaborador" class="button-secondary" autofocus>Volver</button>
+            <button type="button" id="confirmarModalColaborador" class="button-primary submit-button">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="m5 12 4 4L19 6" />
+                </svg>
+                Confirmar
+            </button>
+        </div>
+    </dialog>
+</body>
+
+</html>

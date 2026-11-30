@@ -1,0 +1,45 @@
+/* Estado reutilizable de formularios de edición. */
+.geo-form-cambios {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 18px;
+    color: #536b85;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.geo-form-cambios svg {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.geo-form-cambios [hidden] {
+    display: none !important;
+}
+
+.geo-form-cambios[data-modificado="true"] {
+    color: #24558c;
+}
+
+button.geo-form-guardar:disabled,
+button.geo-form-guardar:disabled:hover,
+button.geo-form-guardar:disabled:active {
+    background: #dce3eb;
+    color: #536b85;
+    border-color: #dce3eb;
+    box-shadow: none;
+    transform: none;
+    opacity: 1;
+    cursor: not-allowed;
+}
+
+button.geo-form-guardar:disabled svg {
+    stroke: currentColor;
+}

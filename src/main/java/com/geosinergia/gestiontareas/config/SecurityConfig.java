@@ -38,7 +38,8 @@ public class SecurityConfig {
 
                         .requestMatchers(
                                 "/tareas/nueva",
-                                "/tareas/asignar"
+                                "/tareas/asignar",
+                                "/tareas/administrar"
                         ).hasRole("COORDINADOR")
 
                         .requestMatchers("/tareas/mis-tareas")
@@ -46,6 +47,10 @@ public class SecurityConfig {
 
                         .requestMatchers("/tareas/*/detalle")
                         .hasAnyRole("COORDINADOR", "COLABORADOR")
+
+                        // HU-06: EDITAR TAREA
+                        .requestMatchers("/tareas/*/editar")
+                        .hasRole("COORDINADOR")
 
                         .requestMatchers(HttpMethod.POST, "/tareas/*/cancelar")
                         .hasRole("COORDINADOR")

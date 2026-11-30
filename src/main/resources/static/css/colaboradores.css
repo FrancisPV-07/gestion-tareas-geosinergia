@@ -1956,3 +1956,139 @@ input[type="password"]::-webkit-credentials-auto-fill-button {
     }
 
 }
+
+/* ==========================================
+   ESTILO UNIFICADO DE BOTONES SECUNDARIOS
+   COLABORADORES: CANCELAR Y EDITAR
+   ========================================== */
+
+.button-secondary,
+.button-edit {
+    border-color: #cedff5;
+    background: #f6faff;
+    color: #124d98;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.button-secondary:hover,
+.button-edit:hover {
+    background: #eaf4ff;
+    border-color: #a9cbed;
+    color: #124d98;
+}
+
+.button-secondary:focus-visible,
+.button-edit:focus-visible {
+    outline: 2px solid #0872db;
+    outline-offset: 3px;
+    background: #eaf4ff;
+    border-color: #a9cbed;
+}
+
+/* ==========================================
+   EFECTO SUTIL PARA BOTONES SECUNDARIOS
+   MODULO COLABORADORES
+   ========================================== */
+
+.button-secondary,
+.button-edit {
+    box-shadow: 0 1px 3px rgba(18, 77, 152, 0.04);
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+.button-secondary:hover,
+.button-edit:hover {
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 5px 12px rgba(18, 77, 152, 0.12);
+}
+
+.button-secondary:active,
+.button-edit:active {
+    transform: translateY(0);
+
+    box-shadow:
+        0 1px 3px rgba(18, 77, 152, 0.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .button-secondary,
+    .button-edit {
+        transition: none;
+        transform: none;
+    }
+}
+/* ==========================================
+   UNIFICAR DIMENSIONES DE CANCELAR
+   CON EL MODULO TAREAS
+   ========================================== */
+
+.button-secondary {
+    min-width: auto;
+    min-height: 43px;
+    width: auto;
+
+    padding: 0 22px;
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 650;
+    line-height: normal;
+    white-space: nowrap;
+}
+
+/* ==========================================
+   ESTANDAR VISUAL - BOTONES NORMALES
+   MODULO COLABORADORES
+   ========================================== */
+
+.collaborators-page .button-primary,
+.collaborators-page .button-secondary {
+
+    box-sizing: border-box;
+
+    min-height: 43px;
+    padding: 0 22px;
+
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 650;
+}
+
+/* Evitar anchos minimos diferentes
+   entre botones de formularios */
+
+.collaborators-page .submit-button,
+.collaborators-page .button-secondary {
+    min-width: 0;
+}
+
+/* ==========================================
+   ESTANDAR VISUAL - BOTONES COMPACTOS
+   MODULO COLABORADORES
+   ========================================== */
+
+.collaborators-page .button-edit {
+
+    box-sizing: border-box;
+
+    min-height: 36px;
+    padding: 0 14px;
+
+    border-radius: 7px;
+
+    font-size: 12px;
+    font-weight: 650;
+}

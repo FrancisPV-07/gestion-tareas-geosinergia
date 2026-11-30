@@ -1,4 +1,3 @@
-
 package com.geosinergia.gestiontareas.repository;
 
 import java.util.List;
@@ -47,4 +46,14 @@ public interface TareaRepository
         })
         Optional<Tarea> findByIdTarea(Long idTarea);
 
+        // ==========================================
+        // HU-06: ADMINISTRAR TAREAS
+        // ==========================================
+
+        @EntityGraph(attributePaths = {
+                "estado",
+                "prioridad",
+                "responsable"
+        })
+        List<Tarea> findAllByOrderByFechaCreacionDescIdTareaDesc();
 }

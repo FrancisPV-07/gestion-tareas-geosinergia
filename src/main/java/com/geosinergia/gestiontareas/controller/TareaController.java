@@ -19,6 +19,7 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.geosinergia.gestiontareas.dto.AsignacionTareaForm;
 import com.geosinergia.gestiontareas.dto.TareaForm;
+import com.geosinergia.gestiontareas.dto.EdicionTareaForm;
 import com.geosinergia.gestiontareas.service.TareaService;
 import com.geosinergia.gestiontareas.entity.Tarea;
 
@@ -281,6 +282,22 @@ public class TareaController {
                 return "tareas/mis-tareas";
         }
 
+        // ==========================================
+        // HU-06: ADMINISTRAR TAREAS
+        // ==========================================
+
+        @GetMapping("/administrar")
+        public String mostrarAdministrarTareas(Model model) {
+
+        List<Tarea> tareasRegistradas =
+                tareaService.listarTareasRegistradas();
+
+        model.addAttribute(
+                "tareasRegistradas",
+                tareasRegistradas);
+
+        return "tareas/administrar";
+        }
 
         // ==========================================
         // HU-08: VER DETALLE DE TAREA
@@ -459,6 +476,163 @@ public class TareaController {
 
                 return "redirect:/tareas/"
                         + idTarea + "/detalle";
+        }
+
+        // ==========================================
+        // HU-06: MOSTRAR FORMULARIO DE EDICION
+        // ==========================================
+
+        @GetMapping("/{idTarea}/editar")
+        public String mostrarFormularioEdicion(
+                @PathVariable Long idTarea,
+                Authentication authentication,
+                Model model) {
+
+                Tarea tarea = obtenerTareaEditable(
+                        idTarea,
+                        authentication.getName());
+
+                // Preparar formulario con los datos actuales
+                EdicionTareaForm formulario =
+                        new EdicionTareaForm();
+
+                formulario.setTitulo(tarea.getTitulo());
+                formulario.setDescripcion(tarea.getDescripcion());
+
+                formulario.setIdPrioridad(
+                        tarea.getPrioridad() != null
+                                ? tarea.getPrioridad().getIdPrioridad()
+                                : null);
+
+                formulario.setFechaLimite(tarea.getFechaLimite());
+                formulario.setAccionResponsable("MANTENER");
+
+                model.addAttribute(
+                        "edicionTareaForm",
+                        formulario);
+
+                return cargarVistaEdicion(model, tarea);
+        }
+
+        // ==========================================
+        // HU-06: PROCESAR EDICION DE TAREA
+        // ==========================================
+
+        @PostMapping("/{idTarea}/editar")
+        public String guardarEdicionTarea(
+                @PathVariable Long idTarea,
+                @Valid @ModelAttribute("edicionTareaForm")
+                        EdicionTareaForm formulario,
+                BindingResult resultado,
+                Authentication authentication,
+                Model model,
+                RedirectAttributes redirectAttributes) {
+
+                // Conservar los datos si hay errores de formulario
+                if (resultado.hasErrors()) {
+
+                Tarea tarea = obtenerTareaEditable(
+                        idTarea,
+                        authentication.getName());
+
+                return cargarVistaEdicion(model, tarea);
+                }
+
+                try {
+
+                tareaService.editarTarea(
+                        idTarea,
+                        formulario,
+                        authentication.getName());
+
+                } catch (IllegalArgumentException e) {
+
+                resultado.reject(
+                        "tarea.edicion.error",
+                        e.getMessage());
+
+                Tarea tarea = obtenerTareaEditable(
+                        idTarea,
+                        authentication.getName());
+
+                return cargarVistaEdicion(model, tarea);
+                }
+
+                // Confirmacion al guardar correctamente
+                redirectAttributes.addFlashAttribute(
+                        "exito",
+                        "Tarea actualizada correctamente.");
+
+                return "redirect:/tareas/"
+                        + idTarea + "/detalle";
+        }
+
+        // ==========================================
+        // HU-06: VERIFICAR TAREA EDITABLE
+        // ==========================================
+
+        private Tarea obtenerTareaEditable(
+                Long idTarea,
+                String correoUsuario) {
+
+                Tarea tarea;
+
+                try {
+
+                tarea = tareaService.obtenerDetalleTarea(
+                        idTarea,
+                        correoUsuario);
+
+                } catch (NoSuchElementException
+                        | IllegalArgumentException e) {
+
+                throw new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "La tarea solicitada no existe.");
+                }
+
+                String estado = tarea.getEstado().getNombre();
+
+                if (!"Pendiente".equals(estado)
+                        && !"En proceso".equals(estado)) {
+
+                throw new ResponseStatusException(
+                        HttpStatus.CONFLICT,
+                        "El estado actual no permite editar la tarea.");
+                }
+
+                return tarea;
+        }
+
+        // ==========================================
+        // HU-06: PREPARAR DATOS DE LA VISTA
+        // ==========================================
+
+        private String cargarVistaEdicion(
+                Model model,
+                Tarea tarea) {
+
+                // Informacion actual de la tarea
+                model.addAttribute("tarea", tarea);
+
+                // Opciones de prioridad
+                model.addAttribute(
+                        "prioridadesEdicion",
+                        tareaService.listarPrioridades());
+
+                // Colaboradores activos distintos del actual
+                model.addAttribute(
+                        "colaboradoresEdicion",
+                        tareaService.listarColaboradoresActivos()
+                                .stream()
+                                .filter(colaborador ->
+                                        tarea.getResponsable() == null
+                                        || !colaborador.getIdUsuario()
+                                                .equals(tarea.getResponsable()
+                                                        .getIdUsuario()))
+                                .toList());
+
+                return "tareas/edicion";
         }
 
 }

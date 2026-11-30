@@ -3078,3 +3078,352 @@
 .geo-opciones-menu {
     background: #f3f7fc;
 }
+
+/* ==========================================
+   ESTILO UNIFICADO DE BOTONES SECUNDARIOS
+   REGISTRAR / ASIGNAR / EDITAR TAREA
+   ========================================== */
+
+.tareas-page .tareas-cancel {
+    border-color: #cedff5;
+    background: #f6faff;
+    color: #124d98;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.tareas-page .tareas-cancel:hover {
+    background: #eaf4ff;
+    border-color: #a9cbed;
+    color: #124d98;
+}
+
+.tareas-page .tareas-cancel:focus-visible {
+    outline: 2px solid #0872db;
+    outline-offset: 3px;
+    background: #eaf4ff;
+    border-color: #a9cbed;
+}
+
+/* ==========================================
+   EFECTO SUTIL PARA BOTONES SECUNDARIOS
+   MODULO TAREAS
+   ========================================== */
+
+.tareas-page .tareas-cancel,
+.tareas-page .detalle-volver,
+.tareas-page .geo-opciones-tarea summary,
+.tareas-page .geo-cancel-volver {
+    box-shadow: 0 1px 3px rgba(18, 77, 152, 0.04);
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+/* Elevacion discreta al pasar el cursor */
+.tareas-page .tareas-cancel:hover,
+.tareas-page .detalle-volver:hover,
+.tareas-page .geo-opciones-tarea summary:hover,
+.tareas-page .geo-cancel-volver:hover {
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 5px 12px rgba(18, 77, 152, 0.12);
+}
+
+/* Respuesta al presionar */
+.tareas-page .tareas-cancel:active,
+.tareas-page .detalle-volver:active,
+.tareas-page .geo-opciones-tarea summary:active,
+.tareas-page .geo-cancel-volver:active {
+    transform: translateY(0);
+
+    box-shadow:
+        0 1px 3px rgba(18, 77, 152, 0.06);
+}
+
+/* Respetar la preferencia de movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+    .tareas-page .tareas-cancel,
+    .tareas-page .detalle-volver,
+    .tareas-page .geo-opciones-tarea summary,
+    .tareas-page .geo-cancel-volver {
+        transition: none;
+        transform: none;
+    }
+}
+
+/* ==========================================
+   ESTANDAR VISUAL - BOTONES NORMALES
+   MODULO TAREAS
+   ========================================== */
+
+.tareas-page .tareas-submit,
+.tareas-page .tareas-cancel,
+.tareas-page .detalle-volver,
+.tareas-page .geo-opciones-tarea summary,
+.tareas-page .tareas-success-action {
+
+    box-sizing: border-box;
+
+    min-height: 43px;
+    padding: 0 22px;
+
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 650;
+}
+
+/* ==========================================
+   ESTANDAR VISUAL - BOTONES COMPACTOS
+   MODULO TAREAS
+   ========================================== */
+
+.tareas-page .mis-tareas-ver-detalle,
+.tareas-page .geo-cancel-volver,
+.tareas-page .geo-cancel-confirmar {
+
+    box-sizing: border-box;
+
+    min-height: 36px;
+    padding: 0 14px;
+
+    border-radius: 7px;
+
+    font-size: 12px;
+    font-weight: 650;
+}
+
+/* ==========================================
+   EFECTO UNIFICADO - BOTON VER DETALLE
+   VISTA MIS TAREAS
+   ========================================== */
+
+.tareas-page .mis-tareas-ver-detalle {
+    box-shadow: 0 1px 3px rgba(18, 77, 152, 0.04);
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+/* Elevacion y sombra suave */
+.tareas-page .mis-tareas-ver-detalle:hover {
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 5px 12px rgba(18, 77, 152, 0.12);
+}
+
+/* Respuesta al hacer clic */
+.tareas-page .mis-tareas-ver-detalle:active {
+    transform: translateY(0);
+
+    box-shadow:
+        0 1px 3px rgba(18, 77, 152, 0.06);
+}
+
+/* Accesibilidad */
+@media (prefers-reduced-motion: reduce) {
+    .tareas-page .mis-tareas-ver-detalle {
+        transition: none;
+        transform: none;
+    }
+}
+
+/* ==========================================
+   HU-06: EFECTOS DE BOTONES DE CONFIRMACION
+   REASIGNAR / DESASIGNAR / CANCELAR
+   ========================================== */
+
+/* Estilo base para las tres confirmaciones */
+.tareas-page .geo-cancel-confirmar {
+    --geo-sombra-confirmar: rgba(182, 75, 75, 0.22);
+    --geo-foco-confirmar: #b64b4b;
+
+    box-shadow:
+        0 2px 5px rgba(182, 75, 75, 0.10);
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+/* Reasignar: sombra azul */
+.tareas-page .geo-reasignar-dialog .geo-cancel-confirmar {
+    --geo-sombra-confirmar: rgba(23, 105, 191, 0.22);
+    --geo-foco-confirmar: #1769bf;
+}
+
+/* Desasignar: sombra ámbar */
+.tareas-page .geo-desasignar-dialog .geo-cancel-confirmar {
+    --geo-sombra-confirmar: rgba(174, 117, 30, 0.22);
+    --geo-foco-confirmar: #ae751e;
+}
+
+/* Elevacion sutil */
+.tareas-page .geo-cancel-confirmar:hover:not(:disabled) {
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 6px 14px var(--geo-sombra-confirmar);
+}
+
+/* Respuesta al hacer clic */
+.tareas-page .geo-cancel-confirmar:active:not(:disabled) {
+    transform: translateY(0);
+
+    box-shadow:
+        0 2px 5px var(--geo-sombra-confirmar);
+}
+
+/* Enfoque accesible con teclado */
+.tareas-page .geo-cancel-confirmar:focus-visible {
+    outline: 2px solid var(--geo-foco-confirmar);
+    outline-offset: 3px;
+}
+
+/* Sin animacion cuando esta deshabilitado */
+.tareas-page .geo-cancel-confirmar:disabled {
+    transform: none;
+    box-shadow: none;
+    cursor: not-allowed;
+}
+
+/* Accesibilidad: reducir movimiento */
+@media (prefers-reduced-motion: reduce) {
+    .tareas-page .geo-cancel-confirmar {
+        transition: none;
+        transform: none;
+    }
+}
+
+/* =====================================================
+   HU-06: BOTÓN EDITAR TAREA EN DETALLE
+   ===================================================== */
+
+.geo-detalle-heading-acciones {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+/* Botón Editar tarea */
+.geo-detalle-btn-editar {
+    box-sizing: border-box;
+    min-height: 43px;
+    padding: 0 18px;
+    font-size: 12px;
+    gap: 9px;
+    white-space: nowrap;
+}
+
+.geo-detalle-btn-editar svg {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+}
+
+.geo-detalle-btn-editar:focus-visible {
+    outline: 2px solid #0872db;
+    outline-offset: 3px;
+}
+
+/* Adaptación a pantallas pequeñas */
+@media (max-width: 650px) {
+
+    .geo-detalle-heading-acciones {
+        flex-wrap: wrap;
+        width: 100%;
+    }
+
+    .geo-detalle-btn-editar,
+    .geo-detalle-heading-acciones .geo-opciones-tarea {
+        flex: 1 1 145px;
+        width: auto;
+    }
+}
+
+/* =====================================================
+   HU-06: ADMINISTRAR TAREAS
+   ===================================================== */
+
+/* Encabezado del listado general */
+.geo-administrar-card-heading
+.mis-tareas-card-heading-text {
+    min-width: 0;
+    flex: 1;
+}
+
+/* Botón Registrar tarea */
+.geo-administrar-registrar {
+    flex-shrink: 0;
+    margin-left: auto;
+    white-space: nowrap;
+}
+
+/* Estado En revisión - HU-09 */
+.geo-administrar-page
+.mis-tareas-estado.estado-revision {
+    background: #eee7fc;
+    color: #7850b6;
+}
+
+.geo-administrar-page
+.estado-revision::before {
+    background: #7850b6;
+}
+
+/* Adaptación a pantallas pequeñas */
+@media (max-width: 700px) {
+
+    .geo-administrar-card-heading {
+        flex-wrap: wrap;
+    }
+
+    .geo-administrar-registrar {
+        width: 100%;
+        margin-left: 0;
+        box-sizing: border-box;
+    }
+}
+
+/* =====================================================
+   IDENTIFICADOR COMPARTIDO: DETALLE Y EDICIÓN DE TAREA
+   ===================================================== */
+
+.tareas-page .geo-tarea-titulo {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.tareas-page .geo-tarea-identificador {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 11px;
+    border: 1px solid #d5e1ef;
+    border-radius: 7px;
+    background: #e5edf7;
+    color: #486587;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: normal;
+    white-space: nowrap;
+}

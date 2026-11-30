@@ -11,7 +11,9 @@ document.addEventListener("DOMContentLoaded", () => {
         "idTarea",
         "idResponsable",
         "idPrioridad",
-        "nuevoResponsable"
+        "nuevoResponsable",
+        "accionResponsable",
+        "idNuevoResponsable"
     ];
 
     campos.forEach((id) => {

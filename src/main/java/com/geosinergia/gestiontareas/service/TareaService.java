@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.Map;
 import java.util.LinkedHashMap;
+import java.util.Objects;
 
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
@@ -20,6 +21,8 @@ import com.geosinergia.gestiontareas.repository.EstadoTareaRepository;
 import com.geosinergia.gestiontareas.repository.PrioridadRepository;
 import com.geosinergia.gestiontareas.repository.TareaRepository;
 import com.geosinergia.gestiontareas.repository.UsuarioRepository;
+
+import com.geosinergia.gestiontareas.dto.EdicionTareaForm;
 
 @Service
 public class TareaService {
@@ -722,6 +725,353 @@ public class TareaService {
                         motivo.trim());
 
                 return tarea;
+        }
+
+        // ==========================================
+        // HU-06: EDITAR TAREA
+        // ==========================================
+
+        @Transactional
+        public Tarea editarTarea(
+                Long idTarea,
+                EdicionTareaForm formulario,
+                String correoCoordinador) {
+
+                // 1. Validar datos basicos
+                if (idTarea == null || idTarea <= 0) {
+                throw new IllegalArgumentException(
+                        "El identificador de la tarea no es valido.");
+                }
+
+                if (formulario == null) {
+                throw new IllegalArgumentException(
+                        "Los datos de edicion son obligatorios.");
+                }
+
+                String titulo = formulario.getTitulo() == null
+                        ? "" : formulario.getTitulo().trim();
+
+                String descripcion = formulario.getDescripcion() == null
+                        ? "" : formulario.getDescripcion().trim();
+
+                if (titulo.isEmpty() || titulo.length() > 150) {
+                throw new IllegalArgumentException(
+                        "El titulo es obligatorio y no puede superar "
+                        + "los 150 caracteres.");
+                }
+
+                if (descripcion.isEmpty()) {
+                throw new IllegalArgumentException(
+                        "La descripcion de la tarea es obligatoria.");
+                }
+
+                // 2. Validar coordinador autenticado
+                if (correoCoordinador == null
+                        || correoCoordinador.isBlank()) {
+                throw new AccessDeniedException(
+                        "No se pudo identificar al usuario.");
+                }
+
+                Usuario coordinador = usuarioRepository
+                        .findByCorreo(correoCoordinador)
+                        .orElseThrow(() -> new AccessDeniedException(
+                                "El usuario autenticado no existe."));
+
+                if (!Boolean.TRUE.equals(coordinador.getActivo())
+                        || !"COORDINADOR".equals(
+                                coordinador.getRol().getNombre())) {
+                throw new AccessDeniedException(
+                        "No tiene permisos para editar tareas.");
+                }
+
+                // 3. Buscar tarea y validar estado
+                Tarea tarea = tareaRepository
+                        .findByIdTarea(idTarea)
+                        .orElseThrow(() -> new IllegalArgumentException(
+                                "La tarea seleccionada no existe."));
+
+                String estadoAnterior = tarea.getEstado().getNombre();
+
+                if (!"Pendiente".equals(estadoAnterior)
+                        && !"En proceso".equals(estadoAnterior)) {
+                throw new IllegalArgumentException(
+                        "El estado actual no permite editar la tarea.");
+                }
+
+                // 4. Validar accion sobre responsable
+                String accion = formulario.getAccionResponsable();
+
+                if (accion == null || accion.isBlank()) {
+                accion = "MANTENER";
+                } else {
+                accion = accion.trim();
+                }
+
+                if (!"MANTENER".equals(accion)
+                        && !"REASIGNAR".equals(accion)
+                        && !"DESASIGNAR".equals(accion)) {
+                throw new IllegalArgumentException(
+                        "La accion sobre el responsable no es valida.");
+                }
+
+                String motivo = formulario.getMotivoResponsable();
+
+                if (!"MANTENER".equals(accion)) {
+                if (motivo == null || motivo.isBlank()) {
+                        throw new IllegalArgumentException(
+                                "Debe indicar el motivo de la operacion.");
+                }
+
+                motivo = motivo.trim();
+
+                if (motivo.length() > 500) {
+                        throw new IllegalArgumentException(
+                                "El motivo no puede superar los 500 caracteres.");
+                }
+                }
+
+                // 5. Conservar los valores originales
+                String tituloAnterior = tarea.getTitulo();
+                String descripcionAnterior = tarea.getDescripcion();
+
+                Usuario responsableAnterior = tarea.getResponsable();
+
+                Long idResponsableAnterior =
+                        responsableAnterior != null
+                                ? responsableAnterior.getIdUsuario()
+                                : null;
+
+                Long idPrioridadAnterior =
+                        tarea.getPrioridad() != null
+                                ? tarea.getPrioridad().getIdPrioridad()
+                                : null;
+
+                LocalDate fechaAnterior = tarea.getFechaLimite();
+
+                // 6. Determinar responsable nuevo
+                Usuario responsableNuevo = responsableAnterior;
+
+                if ("REASIGNAR".equals(accion)) {
+
+                if (responsableAnterior == null) {
+                        throw new IllegalArgumentException(
+                                "La tarea no tiene responsable para reasignar.");
+                }
+
+                Long idNuevo = formulario.getIdNuevoResponsable();
+
+                if (idNuevo == null || idNuevo <= 0) {
+                        throw new IllegalArgumentException(
+                                "Debe seleccionar un nuevo responsable.");
+                }
+
+                if (idNuevo.equals(idResponsableAnterior)) {
+                        throw new IllegalArgumentException(
+                                "Seleccione un colaborador diferente al actual.");
+                }
+
+                responsableNuevo = usuarioRepository
+                        .findById(idNuevo)
+                        .orElseThrow(() -> new IllegalArgumentException(
+                                "El colaborador seleccionado no existe."));
+
+                if (!Boolean.TRUE.equals(responsableNuevo.getActivo())
+                        || !"COLABORADOR".equals(
+                                responsableNuevo.getRol().getNombre())) {
+                        throw new IllegalArgumentException(
+                                "Debe seleccionar un colaborador activo.");
+                }
+                }
+
+                if ("DESASIGNAR".equals(accion)) {
+
+                if (responsableAnterior == null) {
+                        throw new IllegalArgumentException(
+                                "La tarea ya se encuentra sin responsable.");
+                }
+
+                responsableNuevo = null;
+                }
+
+                // 7. Validar prioridad y fecha limite
+                Prioridad prioridadNueva = null;
+                LocalDate fechaNueva = null;
+
+                if (responsableNuevo != null) {
+
+                if (formulario.getIdPrioridad() == null
+                        || formulario.getFechaLimite() == null) {
+                        throw new IllegalArgumentException(
+                                "La prioridad y fecha limite son obligatorias "
+                                + "para tareas asignadas.");
+                }
+
+                prioridadNueva = prioridadRepository
+                        .findById(formulario.getIdPrioridad())
+                        .orElseThrow(() -> new IllegalArgumentException(
+                                "La prioridad seleccionada no existe."));
+
+                fechaNueva = formulario.getFechaLimite();
+
+                // Permitir conservar un plazo vencido existente,
+                // pero impedir establecer una nueva fecha pasada
+                if (!Objects.equals(fechaAnterior, fechaNueva)
+                        && fechaNueva.isBefore(LocalDate.now())) {
+                        throw new IllegalArgumentException(
+                                "La nueva fecha limite no puede ser anterior a hoy.");
+                }
+
+                } else if ("MANTENER".equals(accion)
+                        && (formulario.getIdPrioridad() != null
+                        || formulario.getFechaLimite() != null)) {
+
+                throw new IllegalArgumentException(
+                        "Una tarea sin responsable debe asignarse "
+                        + "desde Asignar pendientes.");
+                }
+
+                // 8. Determinar el estado resultante
+                EstadoTarea estadoNuevo = tarea.getEstado();
+
+                if (!"MANTENER".equals(accion)) {
+                estadoNuevo = estadoTareaRepository
+                        .findByNombre("Pendiente")
+                        .orElseThrow(() -> new IllegalStateException(
+                                "No existe el estado Pendiente."));
+                }
+
+                Long idPrioridadNueva =
+                        prioridadNueva != null
+                                ? prioridadNueva.getIdPrioridad()
+                                : null;
+
+                // 9. Preparar auditoria de EDICION
+                Map<String, Object> anteriorEdicion =
+                        new LinkedHashMap<>();
+
+                Map<String, Object> nuevoEdicion =
+                        new LinkedHashMap<>();
+
+                if (!Objects.equals(tituloAnterior, titulo)) {
+                anteriorEdicion.put("titulo", tituloAnterior);
+                nuevoEdicion.put("titulo", titulo);
+                }
+
+                if (!Objects.equals(descripcionAnterior, descripcion)) {
+                anteriorEdicion.put("descripcion", descripcionAnterior);
+                nuevoEdicion.put("descripcion", descripcion);
+                }
+
+                // Los cambios de prioridad y plazo se registran en
+                // EDICION solo cuando se mantiene el responsable.
+                if ("MANTENER".equals(accion)) {
+
+                if (!Objects.equals(
+                        idPrioridadAnterior, idPrioridadNueva)) {
+                        anteriorEdicion.put(
+                                "prioridadId", idPrioridadAnterior);
+                        nuevoEdicion.put(
+                                "prioridadId", idPrioridadNueva);
+                }
+
+                if (!Objects.equals(fechaAnterior, fechaNueva)) {
+                        anteriorEdicion.put(
+                                "fechaLimite",
+                                fechaAnterior != null
+                                        ? fechaAnterior.toString() : null);
+
+                        nuevoEdicion.put(
+                                "fechaLimite",
+                                fechaNueva != null
+                                        ? fechaNueva.toString() : null);
+                }
+                }
+
+                if ("MANTENER".equals(accion)
+                        && anteriorEdicion.isEmpty()) {
+                throw new IllegalArgumentException(
+                        "No se detectaron cambios para guardar.");
+                }
+
+                // 10. Aplicar modificaciones
+                tarea.setTitulo(titulo);
+                tarea.setDescripcion(descripcion);
+                tarea.setResponsable(responsableNuevo);
+                tarea.setPrioridad(prioridadNueva);
+                tarea.setFechaLimite(fechaNueva);
+                tarea.setEstado(estadoNuevo);
+
+                // No modificar creador ni fecha de creacion
+                Tarea tareaEditada = tareaRepository.save(tarea);
+
+                // 11. Auditar cambio de responsable, si existe
+                if (!"MANTENER".equals(accion)) {
+
+                Map<String, Object> anteriorResponsable =
+                        new LinkedHashMap<>();
+
+                anteriorResponsable.put(
+                        "responsableId", idResponsableAnterior);
+                anteriorResponsable.put(
+                        "prioridadId", idPrioridadAnterior);
+                anteriorResponsable.put(
+                        "fechaLimite",
+                        fechaAnterior != null
+                                ? fechaAnterior.toString() : null);
+                anteriorResponsable.put(
+                        "estado", estadoAnterior);
+
+                Map<String, Object> nuevoResponsable =
+                        new LinkedHashMap<>();
+
+                nuevoResponsable.put(
+                        "responsableId",
+                        responsableNuevo != null
+                                ? responsableNuevo.getIdUsuario() : null);
+                nuevoResponsable.put(
+                        "prioridadId", idPrioridadNueva);
+                nuevoResponsable.put(
+                        "fechaLimite",
+                        fechaNueva != null
+                                ? fechaNueva.toString() : null);
+                nuevoResponsable.put("estado", "Pendiente");
+
+                String tipoEvento = "REASIGNAR".equals(accion)
+                        ? "REASIGNACION" : "DESASIGNACION";
+
+                historialTareaService.registrarEvento(
+                        tareaEditada,
+                        coordinador,
+                        tipoEvento,
+                        anteriorResponsable,
+                        nuevoResponsable,
+                        motivo);
+                }
+
+                // 12. Auditar los cambios generales
+                if (!anteriorEdicion.isEmpty()) {
+
+                historialTareaService.registrarEvento(
+                        tareaEditada,
+                        coordinador,
+                        "EDICION",
+                        anteriorEdicion,
+                        nuevoEdicion,
+                        null);
+                }
+
+                return tareaEditada;
+        }
+
+        // ==========================================
+        // HU-06: LISTAR TAREAS REGISTRADAS
+        // ==========================================
+
+        @Transactional(readOnly = true)
+        public List<Tarea> listarTareasRegistradas() {
+
+        return tareaRepository
+                .findAllByOrderByFechaCreacionDescIdTareaDesc();
         }
 
 }

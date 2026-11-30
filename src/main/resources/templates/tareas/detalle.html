@@ -16,7 +16,11 @@
     <div class="app-layout">
 
         <!-- Menú lateral -->
-        <div th:replace="~{fragments/sidebar :: sidebar('mis-tareas')}"></div>
+        <div th:replace="~{fragments/sidebar :: sidebar(
+            ${rolUsuario == 'COORDINADOR'
+                ? 'tareas-administrar'
+                : 'mis-tareas'})}">
+        </div>
 
         <div class="main-area">
 
@@ -41,13 +45,15 @@
 
                     <span>›</span>
 
+                    <a th:if="${rolUsuario == 'COORDINADOR'}" th:href="@{/tareas/administrar}">
+                        Administrar tareas
+                    </a>
+
                     <a th:if="${rolUsuario == 'COLABORADOR'}" th:href="@{/tareas/mis-tareas}">
                         Mis tareas
                     </a>
 
-                    <span th:if="${rolUsuario == 'COLABORADOR'}">
-                        ›
-                    </span>
+                    <span>›</span>
 
                     <strong>Detalle de tarea</strong>
                 </nav>
@@ -65,100 +71,101 @@
 
                     <div class="geo-detalle-titulo-fila">
 
-                        <h1>Detalle de tarea</h1>
+                        <h1 class="geo-tarea-titulo">
 
-                        <div
-                            th:if="${rolUsuario == 'COORDINADOR'
+                            <span>Detalle de tarea</span>
+
+                            <span class="geo-tarea-identificador" th:if="${rolUsuario == 'COORDINADOR'}"
+                                th:text="|#${tarea.idTarea}|" th:aria-label="|Identificador de tarea ${tarea.idTarea}|">
+                            </span>
+
+                        </h1>
+
+                        <div th:if="${rolUsuario == 'COORDINADOR'
                                 and (tarea.estado.nombre == 'Pendiente'
-                                or tarea.estado.nombre == 'En proceso')}"
-                            class="geo-detalle-heading-acciones">
+                                or tarea.estado.nombre == 'En proceso')}" class="geo-detalle-heading-acciones">
+
+                            <!-- HU-06: Editar tarea -->
+                            <a th:href="@{/tareas/{id}/editar(id=${tarea.idTarea})}"
+                                class="tareas-submit geo-detalle-btn-editar">
+
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="m14 5 5 5" />
+                                    <path d="M4 20l4-1 13-13-4-4L4 15z" />
+                                </svg>
+
+                                <span>Editar tarea</span>
+                            </a>
 
                             <details class="geo-opciones-tarea">
 
                                 <summary>
-                                    <svg viewBox="0 0 24 24"
-                                        aria-hidden="true">
-                                        <circle cx="12" cy="5" r="1.6"/>
-                                        <circle cx="12" cy="12" r="1.6"/>
-                                        <circle cx="12" cy="19" r="1.6"/>
+                                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                                        <circle cx="12" cy="5" r="1.6" />
+                                        <circle cx="12" cy="12" r="1.6" />
+                                        <circle cx="12" cy="19" r="1.6" />
                                     </svg>
 
                                     <span>Más opciones</span>
 
-                                    <svg class="geo-opciones-flecha"
-                                        viewBox="0 0 24 24"
-                                        aria-hidden="true">
-                                        <path d="m6 9 6 6 6-6"/>
+                                    <svg class="geo-opciones-flecha" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="m6 9 6 6 6-6" />
                                     </svg>
                                 </summary>
 
                                 <div class="geo-opciones-menu">
                                     <!-- HU-06: Reasignar responsable -->
-                                    <button
-                                        th:if="${tarea.responsable != null}"
-                                        type="button"
-                                        class="geo-opcion-reasignar"
-                                        onclick="
+                                    <button th:if="${tarea.responsable != null}" type="button"
+                                        class="geo-opcion-reasignar" onclick="
                                             this.closest('details').open = false;
                                             document.getElementById(
                                                 'modalReasignarTarea'
                                             ).showModal();
                                         ">
 
-                                        <svg viewBox="0 0 24 24"
-                                            aria-hidden="true">
-                                            <circle cx="9" cy="7" r="3"/>
-                                            <path d="M3 19v-1a6 6 0 0 1 12 0v1"/>
-                                            <path d="M16 8h6M19 5l3 3-3 3"/>
+                                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                                            <circle cx="9" cy="7" r="3" />
+                                            <path d="M3 19v-1a6 6 0 0 1 12 0v1" />
+                                            <path d="M16 8h6M19 5l3 3-3 3" />
                                         </svg>
 
                                         Reasignar responsable
                                     </button>
 
-                                    <div th:if="${tarea.responsable != null}"
-                                        class="geo-opciones-separador">
+                                    <div th:if="${tarea.responsable != null}" class="geo-opciones-separador">
                                     </div>
 
                                     <!-- HU-06: Desasignar responsable -->
-                                    <button
-                                        th:if="${tarea.responsable != null}"
-                                        type="button"
-                                        class="geo-opcion-desasignar"
-                                        onclick="
+                                    <button th:if="${tarea.responsable != null}" type="button"
+                                        class="geo-opcion-desasignar" onclick="
                                             this.closest('details').open = false;
                                             document.getElementById(
                                                 'modalDesasignarTarea'
                                             ).showModal();
                                         ">
 
-                                        <svg viewBox="0 0 24 24"
-                                            aria-hidden="true">
-                                            <circle cx="9" cy="7" r="3"/>
-                                            <path d="M3 20v-1a6 6 0 0 1 12 0v1"/>
-                                            <path d="M17 9h5"/>
+                                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                                            <circle cx="9" cy="7" r="3" />
+                                            <path d="M3 20v-1a6 6 0 0 1 12 0v1" />
+                                            <path d="M17 9h5" />
                                         </svg>
 
                                         Desasignar responsable
                                     </button>
 
-                                    <div th:if="${tarea.responsable != null}"
-                                        class="geo-opciones-separador">
+                                    <div th:if="${tarea.responsable != null}" class="geo-opciones-separador">
                                     </div>
 
-                                    <button
-                                        type="button"
-                                        class="geo-opcion-cancelar"
-                                        onclick="
+                                    <button type="button" class="geo-opcion-cancelar" onclick="
                                             this.closest('details').open = false;
                                             document.getElementById(
                                                 'modalCancelarTarea'
                                             ).showModal();
                                         ">
 
-                                        <svg viewBox="0 0 24 24"
-                                            aria-hidden="true">
-                                            <circle cx="12" cy="12" r="9"/>
-                                            <path d="M5.6 5.6 18.4 18.4"/>
+                                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                                            <circle cx="12" cy="12" r="9" />
+                                            <path d="M5.6 5.6 18.4 18.4" />
                                         </svg>
 
                                         Cancelar tarea
@@ -180,15 +187,11 @@
                 </section>
 
                 <!-- HU-06: Mensajes de cancelación -->
-                <div th:if="${exito != null}"
-                    class="geo-cancel-mensaje geo-cancel-mensaje-exito"
-                    role="status"
+                <div th:if="${exito != null}" class="geo-cancel-mensaje geo-cancel-mensaje-exito" role="status"
                     th:text="${exito}">
                 </div>
 
-                <div th:if="${error != null}"
-                    class="geo-cancel-mensaje geo-cancel-mensaje-error"
-                    role="alert"
+                <div th:if="${error != null}" class="geo-cancel-mensaje geo-cancel-mensaje-error" role="alert"
                     th:text="${error}">
                 </div>
 
@@ -438,18 +441,19 @@
                     <a th:if="${rolUsuario == 'COLABORADOR'}" th:href="@{/tareas/mis-tareas}" class="detalle-volver">
 
                         <svg viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M19 12H5M12 19l-7-7 7-7"/>
+                            <path d="M19 12H5M12 19l-7-7 7-7" />
                         </svg>
                         Volver a Mis tareas
 
                     </a>
 
-                    <a th:if="${rolUsuario == 'COORDINADOR'}" th:href="@{/}" class="detalle-volver">
+                    <a th:if="${rolUsuario == 'COORDINADOR'}" th:href="@{/tareas/administrar}" class="detalle-volver">
 
                         <svg viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M19 12H5M12 19l-7-7 7-7"/>
+                            <path d="M19 12H5M12 19l-7-7 7-7" />
                         </svg>
-                        Volver al inicio
+
+                        Volver a Administrar tareas
 
                     </a>
 
@@ -459,26 +463,22 @@
                     HU-06: MODAL CANCELAR TAREA
                     ========================================== -->
 
-                <dialog id="modalCancelarTarea"
-                        class="geo-cancel-dialog"
-                        aria-labelledby="tituloModalCancelar"
-                        aria-describedby="descripcionModalCancelar">
+                <dialog id="modalCancelarTarea" class="geo-cancel-dialog" aria-labelledby="tituloModalCancelar"
+                    aria-describedby="descripcionModalCancelar">
 
-                    <form method="post"
-                        th:action="@{/tareas/{idTarea}/cancelar(
+                    <form method="post" th:action="@{/tareas/{idTarea}/cancelar(
                             idTarea=${tarea.idTarea})}">
 
                         <!-- ENCABEZADO -->
                         <div class="geo-cancel-header">
 
                             <div class="geo-cancel-icono">
-                                <svg viewBox="0 0 24 24"
-                                    aria-hidden="true">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
                                     <path d="M10.3 3.9 1.9 18.4
                                             A2 2 0 0 0 3.6 21h16.8
                                             a2 2 0 0 0 1.7-2.6
-                                            L13.7 3.9a2 2 0 0 0-3.4 0Z"/>
-                                    <path d="M12 9v4M12 17h.01"/>
+                                            L13.7 3.9a2 2 0 0 0-3.4 0Z" />
+                                    <path d="M12 9v4M12 17h.01" />
                                 </svg>
                             </div>
 
@@ -493,10 +493,7 @@
                                 </p>
                             </div>
 
-                            <button type="button"
-                                    class="geo-cancel-cerrar"
-                                    aria-label="Cerrar ventana"
-                                    onclick="document.getElementById(
+                            <button type="button" class="geo-cancel-cerrar" aria-label="Cerrar ventana" onclick="document.getElementById(
                                         'modalCancelarTarea'
                                     ).close()">
                                 &times;
@@ -518,12 +515,10 @@
                             <div class="geo-cancel-estado-fila">
                                 <span>Estado actual:</span>
 
-                                <span class="mis-tareas-estado"
-                                    th:classappend="${tarea.estado.nombre
+                                <span class="mis-tareas-estado" th:classappend="${tarea.estado.nombre
                                         == 'Pendiente'
                                         ? ' estado-pendiente'
-                                        : ' estado-proceso'}"
-                                    th:text="${tarea.estado.nombre}">
+                                        : ' estado-proceso'}" th:text="${tarea.estado.nombre}">
                                     Pendiente
                                 </span>
                             </div>
@@ -538,12 +533,8 @@
                                 <span class="geo-cancel-obligatorio">*</span>
                             </label>
 
-                            <textarea id="motivoCancelacion"
-                                    name="motivo"
-                                    rows="3"
-                                    maxlength="500"
-                                    required
-                                    placeholder="Ingrese la justificación de la cancelación..."></textarea>
+                            <textarea id="motivoCancelacion" name="motivo" rows="3" maxlength="500" required
+                                placeholder="Ingrese la justificación de la cancelación..."></textarea>
 
                             <small>Campo obligatorio.</small>
 
@@ -552,10 +543,9 @@
                         <!-- AVISO -->
                         <div class="geo-cancel-aviso">
 
-                            <svg viewBox="0 0 24 24"
-                                aria-hidden="true">
-                                <circle cx="12" cy="12" r="10"/>
-                                <path d="M12 11v6M12 7h.01"/>
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <circle cx="12" cy="12" r="10" />
+                                <path d="M12 11v6M12 7h.01" />
                             </svg>
 
                             <p>
@@ -571,20 +561,16 @@
                         <!-- BOTONES -->
                         <div class="geo-cancel-modal-acciones">
 
-                            <button type="button"
-                                    class="geo-cancel-volver"
-                                    onclick="document.getElementById(
+                            <button type="button" class="geo-cancel-volver" onclick="document.getElementById(
                                         'modalCancelarTarea'
                                     ).close()">
                                 Volver
                             </button>
 
-                            <button type="submit"
-                                    class="geo-cancel-confirmar">
+                            <button type="submit" class="geo-cancel-confirmar">
 
-                                <svg viewBox="0 0 24 24"
-                                    aria-hidden="true">
-                                    <path d="m5 12 4 4L19 6"/>
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="m5 12 4 4L19 6" />
                                 </svg>
 
                                 Confirmar cancelación
@@ -600,26 +586,21 @@
                     HU-06: MODAL REASIGNAR RESPONSABLE
                     ========================================== -->
 
-                <dialog
-                    th:if="${colaboradoresReasignacion != null}"
-                    id="modalReasignarTarea"
-                    class="geo-cancel-dialog geo-reasignar-dialog"
-                    aria-labelledby="tituloModalReasignar"
+                <dialog th:if="${colaboradoresReasignacion != null}" id="modalReasignarTarea"
+                    class="geo-cancel-dialog geo-reasignar-dialog" aria-labelledby="tituloModalReasignar"
                     aria-describedby="descripcionModalReasignar">
 
-                    <form method="post"
-                        th:action="@{/tareas/{idTarea}/reasignar(
+                    <form method="post" th:action="@{/tareas/{idTarea}/reasignar(
                             idTarea=${tarea.idTarea})}">
 
                         <!-- ENCABEZADO -->
                         <div class="geo-cancel-header">
 
                             <div class="geo-cancel-icono">
-                                <svg viewBox="0 0 24 24"
-                                    aria-hidden="true">
-                                    <circle cx="9" cy="7" r="3"/>
-                                    <path d="M3 20v-1a6 6 0 0 1 12 0v1"/>
-                                    <path d="M16 8h6M19 5l3 3-3 3"/>
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <circle cx="9" cy="7" r="3" />
+                                    <path d="M3 20v-1a6 6 0 0 1 12 0v1" />
+                                    <path d="M16 8h6M19 5l3 3-3 3" />
                                 </svg>
                             </div>
 
@@ -636,11 +617,7 @@
 
                             </div>
 
-                            <button
-                                type="button"
-                                class="geo-cancel-cerrar"
-                                aria-label="Cerrar ventana"
-                                onclick="document.getElementById(
+                            <button type="button" class="geo-cancel-cerrar" aria-label="Cerrar ventana" onclick="document.getElementById(
                                     'modalReasignarTarea'
                                 ).close()">
                                 &times;
@@ -680,30 +657,23 @@
 
                             <div class="tareas-control-icon">
 
-                                <span class="tareas-control-icon-left"
-                                    aria-hidden="true">
+                                <span class="tareas-control-icon-left" aria-hidden="true">
 
                                     <svg viewBox="0 0 24 24">
-                                        <circle cx="12" cy="8" r="3.5"/>
-                                        <path d="M5 21v-2a7 7 0 0 1 14 0v2"/>
+                                        <circle cx="12" cy="8" r="3.5" />
+                                        <path d="M5 21v-2a7 7 0 0 1 14 0v2" />
                                     </svg>
 
                                 </span>
 
-                                <select
-                                    id="nuevoResponsable"
-                                    name="idNuevoResponsable"
-                                    class="tareas-select"
-                                    required>
+                                <select id="nuevoResponsable" name="idNuevoResponsable" class="tareas-select" required>
 
                                     <option value="">
                                         Selecciona un colaborador
                                     </option>
 
-                                    <option
-                                        th:each="colaborador : ${colaboradoresReasignacion}"
-                                        th:value="${colaborador.idUsuario}"
-                                        th:text="${colaborador.nombres
+                                    <option th:each="colaborador : ${colaboradoresReasignacion}"
+                                        th:value="${colaborador.idUsuario}" th:text="${colaborador.nombres
                                             + ' ' + colaborador.apellidos}">
                                         Colaborador
                                     </option>
@@ -717,8 +687,7 @@
                                 activos distintos del responsable actual.
                             </small>
 
-                            <p class="geo-reasignar-sin-candidatos"
-                            th:if="${#lists.isEmpty(
+                            <p class="geo-reasignar-sin-candidatos" th:if="${#lists.isEmpty(
                                 colaboradoresReasignacion)}">
                                 No existen otros colaboradores activos
                                 disponibles para esta tarea.
@@ -734,12 +703,7 @@
                                 <span class="geo-cancel-obligatorio">*</span>
                             </label>
 
-                            <textarea
-                                id="motivoReasignacion"
-                                name="motivo"
-                                rows="3"
-                                maxlength="500"
-                                required
+                            <textarea id="motivoReasignacion" name="motivo" rows="3" maxlength="500" required
                                 placeholder="Ingrese el motivo del cambio de responsable..."></textarea>
 
                             <small>
@@ -752,10 +716,9 @@
                         <!-- AVISO INFORMATIVO -->
                         <div class="geo-cancel-aviso">
 
-                            <svg viewBox="0 0 24 24"
-                                aria-hidden="true">
-                                <circle cx="12" cy="12" r="10"/>
-                                <path d="M12 11v6M12 7h.01"/>
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <circle cx="12" cy="12" r="10" />
+                                <path d="M12 11v6M12 7h.01" />
                             </svg>
 
                             <p>
@@ -771,24 +734,17 @@
                         <!-- BOTONES -->
                         <div class="geo-cancel-modal-acciones">
 
-                            <button
-                                type="button"
-                                class="geo-cancel-volver"
-                                onclick="document.getElementById(
+                            <button type="button" class="geo-cancel-volver" onclick="document.getElementById(
                                     'modalReasignarTarea'
                                 ).close()">
                                 Volver
                             </button>
 
-                            <button
-                                type="submit"
-                                class="geo-cancel-confirmar"
-                                th:disabled="${#lists.isEmpty(
+                            <button type="submit" class="geo-cancel-confirmar" th:disabled="${#lists.isEmpty(
                                     colaboradoresReasignacion)}">
 
-                                <svg viewBox="0 0 24 24"
-                                    aria-hidden="true">
-                                    <path d="m5 12 4 4L19 6"/>
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="m5 12 4 4L19 6" />
                                 </svg>
 
                                 Confirmar reasignación
@@ -804,30 +760,24 @@
                     HU-06: MODAL DESASIGNAR RESPONSABLE
                     ========================================== -->
 
-                <dialog
-                    th:if="${rolUsuario == 'COORDINADOR'
+                <dialog th:if="${rolUsuario == 'COORDINADOR'
                         and tarea.responsable != null
                         and (tarea.estado.nombre == 'Pendiente'
-                        or tarea.estado.nombre == 'En proceso')}"
-                    id="modalDesasignarTarea"
-                    class="geo-cancel-dialog geo-desasignar-dialog"
-                    aria-labelledby="tituloModalDesasignar"
+                        or tarea.estado.nombre == 'En proceso')}" id="modalDesasignarTarea"
+                    class="geo-cancel-dialog geo-desasignar-dialog" aria-labelledby="tituloModalDesasignar"
                     aria-describedby="descripcionModalDesasignar">
 
-                    <form
-                        method="post"
-                        th:action="@{/tareas/{idTarea}/desasignar(
+                    <form method="post" th:action="@{/tareas/{idTarea}/desasignar(
                             idTarea=${tarea.idTarea})}">
 
                         <!-- ENCABEZADO -->
                         <div class="geo-cancel-header">
 
                             <div class="geo-cancel-icono">
-                                <svg viewBox="0 0 24 24"
-                                    aria-hidden="true">
-                                    <circle cx="9" cy="7" r="3"/>
-                                    <path d="M3 20v-1a6 6 0 0 1 12 0v1"/>
-                                    <path d="M17 9h5"/>
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <circle cx="9" cy="7" r="3" />
+                                    <path d="M3 20v-1a6 6 0 0 1 12 0v1" />
+                                    <path d="M17 9h5" />
                                 </svg>
                             </div>
 
@@ -844,11 +794,7 @@
 
                             </div>
 
-                            <button
-                                type="button"
-                                class="geo-cancel-cerrar"
-                                aria-label="Cerrar ventana"
-                                onclick="document.getElementById(
+                            <button type="button" class="geo-cancel-cerrar" aria-label="Cerrar ventana" onclick="document.getElementById(
                                     'modalDesasignarTarea'
                                 ).close()">
                                 &times;
@@ -913,12 +859,7 @@
                                 <span class="geo-cancel-obligatorio">*</span>
                             </label>
 
-                            <textarea
-                                id="motivoDesasignacion"
-                                name="motivo"
-                                rows="3"
-                                maxlength="500"
-                                required
+                            <textarea id="motivoDesasignacion" name="motivo" rows="3" maxlength="500" required
                                 placeholder="Ingrese el motivo para retirar al responsable..."></textarea>
 
                             <small>
@@ -931,16 +872,15 @@
                         <!-- AVISO -->
                         <div class="geo-cancel-aviso">
 
-                            <svg viewBox="0 0 24 24"
-                                aria-hidden="true">
-                                <circle cx="12" cy="12" r="10"/>
-                                <path d="M12 11v6M12 7h.01"/>
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <circle cx="12" cy="12" r="10" />
+                                <path d="M12 11v6M12 7h.01" />
                             </svg>
 
                             <p>
                                 La tarea quedará
                                 <strong>sin responsable, sin prioridad
-                                y sin fecha límite</strong>.
+                                    y sin fecha límite</strong>.
                                 Su estado volverá a
                                 <strong>Pendiente</strong> y podrá
                                 asignarse nuevamente.
@@ -953,22 +893,16 @@
                         <!-- ACCIONES -->
                         <div class="geo-cancel-modal-acciones">
 
-                            <button
-                                type="button"
-                                class="geo-cancel-volver"
-                                onclick="document.getElementById(
+                            <button type="button" class="geo-cancel-volver" onclick="document.getElementById(
                                     'modalDesasignarTarea'
                                 ).close()">
                                 Volver
                             </button>
 
-                            <button
-                                type="submit"
-                                class="geo-cancel-confirmar">
+                            <button type="submit" class="geo-cancel-confirmar">
 
-                                <svg viewBox="0 0 24 24"
-                                    aria-hidden="true">
-                                    <path d="m5 12 4 4L19 6"/>
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="m5 12 4 4L19 6" />
                                 </svg>
 
                                 Confirmar desasignación
