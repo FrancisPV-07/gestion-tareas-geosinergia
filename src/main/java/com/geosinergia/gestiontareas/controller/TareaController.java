@@ -21,6 +21,7 @@ import com.geosinergia.gestiontareas.dto.AsignacionTareaForm;
 import com.geosinergia.gestiontareas.dto.TareaForm;
 import com.geosinergia.gestiontareas.dto.EdicionTareaForm;
 import com.geosinergia.gestiontareas.service.TareaService;
+import com.geosinergia.gestiontareas.service.HistorialConsultaService;
 import com.geosinergia.gestiontareas.entity.Tarea;
 
 import jakarta.validation.Valid;
@@ -32,9 +33,14 @@ import java.util.List;
 public class TareaController {
 
         private final TareaService tareaService;
+        private final HistorialConsultaService historialConsultaService;
 
-        public TareaController(TareaService tareaService) {
-                this.tareaService = tareaService;
+        public TareaController(
+                TareaService tareaService,
+                HistorialConsultaService historialConsultaService) {
+
+        this.tareaService = tareaService;
+        this.historialConsultaService = historialConsultaService;
         }
 
         // ==========================================
@@ -337,6 +343,18 @@ public class TareaController {
                 // Enviar la informacion a la vista
                 model.addAttribute("tarea", tarea);
 
+                model.addAttribute(
+                        "historialActividad",
+                        historialConsultaService.consultar(
+                                idTarea,
+                                authentication.getName()));
+
+                model.addAttribute(
+                        "esResponsableTarea",
+                        tarea.getResponsable() != null
+                        && authentication.getName().equalsIgnoreCase(
+                                tarea.getResponsable().getCorreo()));
+
                 // ==========================================
                 // HU-06: OPCIONES PARA REASIGNAR RESPONSABLE
                 // ==========================================
@@ -633,6 +651,92 @@ public class TareaController {
                                 .toList());
 
                 return "tareas/edicion";
+        }
+
+        // ==========================================
+        // HU-09: ACTUALIZAR ESTADO DE TAREA
+        // ==========================================
+
+        @PostMapping("/{idTarea}/iniciar")
+        public String iniciarTarea(
+                @PathVariable Long idTarea,
+                Authentication authentication,
+                RedirectAttributes redirectAttributes) {
+
+                try {
+                        tareaService.iniciarTarea(idTarea, authentication.getName());
+                        redirectAttributes.addFlashAttribute("exito",
+                                "Tarea iniciada correctamente.");
+                } catch (NoSuchElementException e) {
+                        throw new ResponseStatusException(HttpStatus.NOT_FOUND,
+                                "La tarea solicitada no existe.");
+                } catch (IllegalArgumentException e) {
+                        redirectAttributes.addFlashAttribute("error", e.getMessage());
+                }
+
+                return "redirect:/tareas/" + idTarea + "/detalle";
+        }
+
+        @PostMapping("/{idTarea}/enviar-revision")
+        public String enviarTareaRevision(
+                @PathVariable Long idTarea,
+                Authentication authentication,
+                RedirectAttributes redirectAttributes) {
+
+                try {
+                        tareaService.enviarTareaRevision(idTarea, authentication.getName());
+                        redirectAttributes.addFlashAttribute("exito",
+                                "Tarea enviada a revisión correctamente.");
+                } catch (NoSuchElementException e) {
+                        throw new ResponseStatusException(HttpStatus.NOT_FOUND,
+                                "La tarea solicitada no existe.");
+                } catch (IllegalArgumentException e) {
+                        redirectAttributes.addFlashAttribute("error", e.getMessage());
+                }
+
+                return "redirect:/tareas/" + idTarea + "/detalle";
+        }
+
+        @PostMapping("/{idTarea}/aprobar")
+        public String aprobarTarea(
+                @PathVariable Long idTarea,
+                Authentication authentication,
+                RedirectAttributes redirectAttributes) {
+
+                try {
+                        tareaService.aprobarTarea(idTarea, authentication.getName());
+                        redirectAttributes.addFlashAttribute("exito",
+                                "Tarea aprobada correctamente.");
+                } catch (NoSuchElementException e) {
+                        throw new ResponseStatusException(HttpStatus.NOT_FOUND,
+                                "La tarea solicitada no existe.");
+                } catch (IllegalArgumentException e) {
+                        redirectAttributes.addFlashAttribute("error", e.getMessage());
+                }
+
+                return "redirect:/tareas/" + idTarea + "/detalle";
+        }
+
+        @PostMapping("/{idTarea}/devolver")
+        public String devolverTarea(
+                @PathVariable Long idTarea,
+                @RequestParam(name = "observacion", required = false)
+                String observacion,
+                Authentication authentication,
+                RedirectAttributes redirectAttributes) {
+
+                try {
+                        tareaService.devolverTarea(idTarea, observacion, authentication.getName());
+                        redirectAttributes.addFlashAttribute("exito",
+                                "Tarea devuelta para corrección correctamente.");
+                } catch (NoSuchElementException e) {
+                        throw new ResponseStatusException(HttpStatus.NOT_FOUND,
+                                "La tarea solicitada no existe.");
+                } catch (IllegalArgumentException e) {
+                        redirectAttributes.addFlashAttribute("error", e.getMessage());
+                }
+
+                return "redirect:/tareas/" + idTarea + "/detalle";
         }
 
 }

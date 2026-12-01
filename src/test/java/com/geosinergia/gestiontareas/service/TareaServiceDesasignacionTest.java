@@ -84,7 +84,7 @@ class TareaServiceDesasignacionTest {
                 "coord@prueba.test"))
                 .thenReturn(Optional.of(coordinador));
 
-        when(tareaRepository.findByIdTarea(10L))
+        when(tareaRepository.findByIdTareaParaActualizar(10L))
                 .thenReturn(Optional.of(tarea));
 
         when(estadoTareaRepository.findByNombre(
@@ -227,7 +227,7 @@ class TareaServiceDesasignacionTest {
                 "coord@prueba.test"))
                 .thenReturn(Optional.of(coordinador));
 
-        when(tareaRepository.findByIdTarea(10L))
+        when(tareaRepository.findByIdTareaParaActualizar(10L))
                 .thenReturn(Optional.of(tarea));
 
         assertThrows(
@@ -271,7 +271,7 @@ class TareaServiceDesasignacionTest {
                 "coord@prueba.test"))
                 .thenReturn(Optional.of(coordinador));
 
-        when(tareaRepository.findByIdTarea(10L))
+        when(tareaRepository.findByIdTareaParaActualizar(10L))
                 .thenReturn(Optional.of(tarea));
 
         String[] estadosNoPermitidos = {

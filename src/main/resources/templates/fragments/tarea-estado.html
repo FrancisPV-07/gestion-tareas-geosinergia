@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<body>
+<th:block th:fragment="acciones">
+    <div class="geo-estado-flujo" th:with="estado=${tarea.estado.nombre},
+            esColaborador=${rolUsuario == 'COLABORADOR'},
+            esCoordinador=${rolUsuario == 'COORDINADOR'},
+            puedeIniciar=${esColaborador and esResponsableTarea == true and estado == 'Pendiente'},
+            puedeEnviar=${esColaborador and esResponsableTarea == true and estado == 'En proceso'},
+            puedeRevisar=${esCoordinador and estado == 'En revisión' and tarea.responsable != null}">
+        <!-- HU-09: tarjeta compacta según los prototipos aprobados. -->
+        <section class="tareas-card geo-estado-card" th:if="${esColaborador or esCoordinador}">
+            <div class="tareas-card-heading geo-estado-cabecera">
+                <div class="tareas-card-icon geo-estado-icono">
+                    <!-- Seguimiento: flechas de cambio de estado. -->
+                    <svg th:if="${esColaborador}" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M17 3l4 4-4 4M21 7H7a4 4 0 0 0-4 4M7 21l-4-4 4-4M3 17h14a4 4 0 0 0 4-4"/>
+                    </svg>
+                    <!-- Revisión: reconocimiento / aprobación. -->
+                    <svg th:if="${esCoordinador}" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="8" r="6"/><circle cx="12" cy="8" r="3"/>
+                        <path d="m8 13-3 8 4-2 3 2 1-7m3-1 3 8-4-2-3 2"/>
+                    </svg>
+                </div>
+                <div class="geo-estado-texto">
+                    <h2 th:text="${esCoordinador ? 'Revisión de tarea' : 'Seguimiento de tarea'}">Seguimiento de tarea</h2>
+                    <th:block th:switch="${estado}">
+                        <p th:case="'Pendiente'" th:text="${puedeIniciar ? 'Registra el inicio de la actividad cuando comiences a trabajar en ella.' : 'La actividad aún no ha sido iniciada.'}"></p>
+                        <p th:case="'En proceso'" th:text="${puedeEnviar ? 'Envía la actividad al coordinador cuando hayas finalizado tu trabajo.' : 'La actividad se encuentra en desarrollo.'}"></p>
+                        <p th:case="'En revisión'" th:text="${puedeRevisar ? 'Evalúa la actividad enviada para aprobarla o devolverla al colaborador.' : 'La actividad está pendiente de revisión por el coordinador.'}"></p>
+                        <p th:case="'Completada'">La actividad ha sido aprobada y completada.</p>
+                        <p th:case="'Cancelada'">La actividad está cancelada y no admite cambios de estado.</p>
+                        <p th:case="*">No hay acciones de cambio de estado disponibles.</p>
+                    </th:block>
+                </div>
+            </div>
+            <div class="geo-estado-botones" th:if="${puedeIniciar or puedeEnviar or puedeRevisar}">
+                <button th:if="${puedeIniciar}" type="button" class="tareas-submit geo-estado-boton geo-estado-azul" onclick="document.getElementById('modalEstadoIniciar').showModal()">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l12 7-12 7z"/></svg>
+                    <span>Iniciar tarea</span>
+                </button>
+                <button th:if="${puedeEnviar}" type="button" class="tareas-submit geo-estado-boton geo-estado-azul" onclick="document.getElementById('modalEstadoEnviar').showModal()">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 9 15M22 2l-7 20-6-7-7-6z"/></svg>
+                    <span>Enviar a revisión</span>
+                </button>
+                <button th:if="${puedeRevisar}" type="button" class="tareas-submit geo-estado-boton geo-estado-verde" onclick="document.getElementById('modalEstadoAprobar').showModal()">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 6-6"/></svg>
+                    <span>Aprobar tarea</span>
+                </button>
+                <button th:if="${puedeRevisar}" type="button" class="tareas-submit geo-estado-boton geo-estado-ambar" onclick="document.getElementById('modalEstadoDevolver').showModal()">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 14-5-5 5-5M4 9h10a5 5 0 0 1 0 10h-3"/></svg>
+                    <span>Devolver para corrección</span>
+                </button>
+            </div>
+        </section>
+        <dialog th:if="${puedeIniciar}" id="modalEstadoIniciar"
+                class="geo-estado-modal geo-estado-azul"
+                aria-labelledby="tituloEstadoIniciar" aria-describedby="preguntaEstadoIniciar">
+            <form method="post" th:action="@{/tareas/{idTarea}/iniciar(idTarea=${tarea.idTarea})}">
+                <div class="geo-estado-modal-cabecera">
+                    <div class="geo-estado-modal-icono" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="M8 5l12 7-12 7z"/></svg>
+                    </div>
+                    <div class="geo-estado-modal-titulos">
+                        <h2 id="tituloEstadoIniciar">Confirmar inicio de tarea</h2>
+                        <p>Confirma el cambio de estado de la tarea.</p>
+                    </div>
+                    <button type="button" class="geo-estado-modal-cerrar" aria-label="Cerrar confirmación" onclick="this.closest('dialog').close()">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+                    </button>
+                </div>
+                <div class="geo-estado-modal-cuerpo">
+                    <div class="geo-estado-modal-contexto">
+                        <span th:text="${esCoordinador ? 'Tarea #' + tarea.idTarea : 'Tarea seleccionada'}">Tarea seleccionada</span>
+                        <strong th:text="${tarea.titulo}"></strong>
+                        <div class="geo-estado-modal-transicion">
+                            <span>Cambio de estado:</span>
+                            <span class="mis-tareas-estado estado-pendiente" th:text="${estado}">Pendiente</span>
+                            <svg class="geo-estado-modal-flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+                            <span class="mis-tareas-estado estado-proceso">En proceso</span>
+                        </div>
+                    </div>
+                    <p id="preguntaEstadoIniciar">¿Estás seguro de iniciar el desarrollo de esta tarea?</p>
+                    <div class="geo-estado-modal-aviso">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7h.01"/></svg>
+                        <p>El cambio de estado quedará registrado en el historial de actividad de la tarea.</p>
+                    </div>
+                </div>
+                <div class="geo-estado-modal-acciones">
+                    <button type="button" class="tareas-cancel" autofocus onclick="this.closest('dialog').close()">Volver</button>
+                    <button type="submit" class="tareas-submit geo-estado-modal-confirmar">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+                        Confirmar
+                    </button>
+                </div>
+            </form>
+        </dialog>
+        <dialog th:if="${puedeEnviar}" id="modalEstadoEnviar"
+                class="geo-estado-modal geo-estado-azul"
+                aria-labelledby="tituloEstadoEnviar" aria-describedby="preguntaEstadoEnviar">
+            <form method="post" th:action="@{/tareas/{idTarea}/enviar-revision(idTarea=${tarea.idTarea})}">
+                <div class="geo-estado-modal-cabecera">
+                    <div class="geo-estado-modal-icono" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="M22 2 9 15M22 2l-7 20-6-7-7-6z"/></svg>
+                    </div>
+                    <div class="geo-estado-modal-titulos">
+                        <h2 id="tituloEstadoEnviar">Confirmar envío a revisión</h2>
+                        <p>Confirma el cambio de estado de la tarea.</p>
+                    </div>
+                    <button type="button" class="geo-estado-modal-cerrar" aria-label="Cerrar confirmación" onclick="this.closest('dialog').close()">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+                    </button>
+                </div>
+                <div class="geo-estado-modal-cuerpo">
+                    <div class="geo-estado-modal-contexto">
+                        <span th:text="${esCoordinador ? 'Tarea #' + tarea.idTarea : 'Tarea seleccionada'}">Tarea seleccionada</span>
+                        <strong th:text="${tarea.titulo}"></strong>
+                        <div class="geo-estado-modal-transicion">
+                            <span>Cambio de estado:</span>
+                            <span class="mis-tareas-estado estado-proceso" th:text="${estado}">En proceso</span>
+                            <svg class="geo-estado-modal-flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+                            <span class="mis-tareas-estado estado-revision">En revisión</span>
+                        </div>
+                    </div>
+                    <p id="preguntaEstadoEnviar">¿Estás seguro de enviar esta tarea al coordinador para su revisión?</p>
+                    <div class="geo-estado-modal-aviso">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7h.01"/></svg>
+                        <p>El cambio de estado quedará registrado en el historial de actividad de la tarea.</p>
+                    </div>
+                </div>
+                <div class="geo-estado-modal-acciones">
+                    <button type="button" class="tareas-cancel" autofocus onclick="this.closest('dialog').close()">Volver</button>
+                    <button type="submit" class="tareas-submit geo-estado-modal-confirmar">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+                        Confirmar
+                    </button>
+                </div>
+            </form>
+        </dialog>
+        <dialog th:if="${puedeRevisar}" id="modalEstadoDevolver"
+                class="geo-estado-modal geo-estado-ambar"
+                aria-labelledby="tituloEstadoDevolver" aria-describedby="preguntaEstadoDevolver">
+            <form method="post" th:action="@{/tareas/{idTarea}/devolver(idTarea=${tarea.idTarea})}">
+                <div class="geo-estado-modal-cabecera">
+                    <div class="geo-estado-modal-icono" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="M9 14l-5-5 5-5M4 9h9a7 7 0 0 1 0 14"/></svg>
+                    </div>
+                    <div class="geo-estado-modal-titulos">
+                        <h2 id="tituloEstadoDevolver">Confirmar devolución de tarea</h2>
+                        <p>Confirma el cambio de estado de la tarea.</p>
+                    </div>
+                    <button type="button" class="geo-estado-modal-cerrar" aria-label="Cerrar confirmación" onclick="this.closest('dialog').close()">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+                    </button>
+                </div>
+                <div class="geo-estado-modal-cuerpo">
+                    <div class="geo-estado-modal-contexto">
+                        <span th:text="${esCoordinador ? 'Tarea #' + tarea.idTarea : 'Tarea seleccionada'}">Tarea seleccionada</span>
+                        <strong th:text="${tarea.titulo}"></strong>
+                        <div class="geo-estado-modal-transicion">
+                            <span>Cambio de estado:</span>
+                            <span class="mis-tareas-estado estado-revision" th:text="${estado}">En revisión</span>
+                            <svg class="geo-estado-modal-flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+                            <span class="mis-tareas-estado estado-proceso">En proceso</span>
+                        </div>
+                    </div>
+                    <p id="preguntaEstadoDevolver">¿Estás seguro de devolver esta tarea al responsable para su corrección?</p>
+                    <div class="geo-estado-modal-campo">
+                        <label for="observacionDevolucion">Observación <span class="geo-estado-obligatorio">*</span></label>
+                        <textarea id="observacionDevolucion" name="observacion" rows="4" maxlength="500" required placeholder="Describe las correcciones necesarias..."></textarea>
+                        <small>Campo obligatorio. Máximo 500 caracteres.</small>
+                    </div>
+                    <div class="geo-estado-modal-aviso">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7h.01"/></svg>
+                        <p>El cambio de estado quedará registrado en el historial de actividad. La observación se guardará para que el responsable pueda consultarla.</p>
+                    </div>
+                </div>
+                <div class="geo-estado-modal-acciones">
+                    <button type="button" class="tareas-cancel" autofocus onclick="this.closest('dialog').close()">Volver</button>
+                    <button type="submit" class="tareas-submit geo-estado-modal-confirmar">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+                        Confirmar
+                    </button>
+                </div>
+            </form>
+        </dialog>
+        <dialog th:if="${puedeRevisar}" id="modalEstadoAprobar"
+                class="geo-estado-modal geo-estado-verde"
+                aria-labelledby="tituloEstadoAprobar" aria-describedby="preguntaEstadoAprobar">
+            <form method="post" th:action="@{/tareas/{idTarea}/aprobar(idTarea=${tarea.idTarea})}">
+                <div class="geo-estado-modal-cabecera">
+                    <div class="geo-estado-modal-icono" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg>
+                    </div>
+                    <div class="geo-estado-modal-titulos">
+                        <h2 id="tituloEstadoAprobar">Confirmar aprobación de tarea</h2>
+                        <p>Confirma el cambio de estado de la tarea.</p>
+                    </div>
+                    <button type="button" class="geo-estado-modal-cerrar" aria-label="Cerrar confirmación" onclick="this.closest('dialog').close()">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+                    </button>
+                </div>
+                <div class="geo-estado-modal-cuerpo">
+                    <div class="geo-estado-modal-contexto">
+                        <span th:text="${esCoordinador ? 'Tarea #' + tarea.idTarea : 'Tarea seleccionada'}">Tarea seleccionada</span>
+                        <strong th:text="${tarea.titulo}"></strong>
+                        <div class="geo-estado-modal-transicion">
+                            <span>Cambio de estado:</span>
+                            <span class="mis-tareas-estado estado-revision" th:text="${estado}">En revisión</span>
+                            <svg class="geo-estado-modal-flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+                            <span class="mis-tareas-estado estado-completada">Completada</span>
+                        </div>
+                    </div>
+                    <p id="preguntaEstadoAprobar">¿Estás seguro de aprobar y completar esta tarea?</p>
+                    <div class="geo-estado-modal-aviso">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7h.01"/></svg>
+                        <p>El cambio de estado quedará registrado en el historial de actividad de la tarea.</p>
+                    </div>
+                </div>
+                <div class="geo-estado-modal-acciones">
+                    <button type="button" class="tareas-cancel" autofocus onclick="this.closest('dialog').close()">Volver</button>
+                    <button type="submit" class="tareas-submit geo-estado-modal-confirmar">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+                        Confirmar
+                    </button>
+                </div>
+            </form>
+        </dialog>
+    </div>
+</th:block>
+</body>
+</html>

@@ -104,7 +104,7 @@ class TareaServiceEdicionTest {
                 "coord@prueba.test"))
                 .thenReturn(Optional.of(coordinador));
 
-        when(tareaRepository.findByIdTarea(10L))
+        when(tareaRepository.findByIdTareaParaActualizar(10L))
                 .thenReturn(Optional.of(tarea));
 
         when(prioridadRepository.findById(2L))
@@ -238,7 +238,7 @@ class TareaServiceEdicionTest {
                 "coord@prueba.test"))
                 .thenReturn(Optional.of(coordinador));
 
-        when(tareaRepository.findByIdTarea(10L))
+        when(tareaRepository.findByIdTareaParaActualizar(10L))
                 .thenReturn(Optional.of(tarea));
 
         String[] estadosNoPermitidos = {
@@ -322,7 +322,7 @@ class TareaServiceEdicionTest {
                 "coord@prueba.test"))
                 .thenReturn(Optional.of(coordinador));
 
-        when(tareaRepository.findByIdTarea(10L))
+        when(tareaRepository.findByIdTareaParaActualizar(10L))
                 .thenReturn(Optional.of(tarea));
 
         // No debe aceptar una edicion vacia
@@ -394,7 +394,7 @@ class TareaServiceEdicionTest {
         when(usuarioRepository.findByCorreo("coord@prueba.test"))
                 .thenReturn(Optional.of(coordinador));
 
-        when(tareaRepository.findByIdTarea(10L))
+        when(tareaRepository.findByIdTareaParaActualizar(10L))
                 .thenReturn(Optional.of(tarea));
 
         when(prioridadRepository.findById(3L))
@@ -494,7 +494,7 @@ class TareaServiceEdicionTest {
         when(usuarioRepository.findByCorreo("coord@prueba.test"))
                 .thenReturn(Optional.of(coordinador));
 
-        when(tareaRepository.findByIdTarea(10L))
+        when(tareaRepository.findByIdTareaParaActualizar(10L))
                 .thenReturn(Optional.of(tarea));
 
         when(usuarioRepository.findById(4L))
@@ -605,7 +605,7 @@ class TareaServiceEdicionTest {
         when(usuarioRepository.findByCorreo("coord@prueba.test"))
                 .thenReturn(Optional.of(coordinador));
 
-        when(tareaRepository.findByIdTarea(10L))
+        when(tareaRepository.findByIdTareaParaActualizar(10L))
                 .thenReturn(Optional.of(tarea));
 
         when(estadoTareaRepository.findByNombre("Pendiente"))
@@ -717,7 +717,7 @@ class TareaServiceEdicionTest {
         when(usuarioRepository.findByCorreo("coord@prueba.test"))
                 .thenReturn(Optional.of(coordinador));
 
-        when(tareaRepository.findByIdTarea(10L))
+        when(tareaRepository.findByIdTareaParaActualizar(10L))
                 .thenReturn(Optional.of(tarea));
 
         // 4. La operacion debe rechazarse

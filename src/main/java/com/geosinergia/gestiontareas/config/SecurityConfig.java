@@ -63,6 +63,17 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/tareas/*/desasignar")
                         .hasRole("COORDINADOR")
 
+                        // HU-09: TRANSICIONES DE ESTADO
+                        .requestMatchers(HttpMethod.POST,
+                                "/tareas/*/iniciar",
+                                "/tareas/*/enviar-revision")
+                        .hasRole("COLABORADOR")
+
+                        .requestMatchers(HttpMethod.POST,
+                                "/tareas/*/aprobar",
+                                "/tareas/*/devolver")
+                        .hasRole("COORDINADOR")
+
                         .anyRequest()
                         .authenticated()
                 )

@@ -88,7 +88,7 @@ class TareaServiceReasignacionTest {
         when(usuarioRepository.findByCorreo("coord@prueba.test"))
                 .thenReturn(Optional.of(coordinador));
 
-        when(tareaRepository.findByIdTarea(10L))
+        when(tareaRepository.findByIdTareaParaActualizar(10L))
                 .thenReturn(Optional.of(tarea));
 
         when(usuarioRepository.findById(3L))
@@ -224,7 +224,7 @@ class TareaServiceReasignacionTest {
                 "coord@prueba.test"))
                 .thenReturn(Optional.of(coordinador));
 
-        when(tareaRepository.findByIdTarea(10L))
+        when(tareaRepository.findByIdTareaParaActualizar(10L))
                 .thenReturn(Optional.of(tarea));
 
         when(usuarioRepository.findById(2L))
@@ -273,7 +273,7 @@ class TareaServiceReasignacionTest {
                 "coord@prueba.test"))
                 .thenReturn(Optional.of(coordinador));
 
-        when(tareaRepository.findByIdTarea(10L))
+        when(tareaRepository.findByIdTareaParaActualizar(10L))
                 .thenReturn(Optional.of(tarea));
 
         String[] estadosNoPermitidos = {
@@ -345,7 +345,7 @@ class TareaServiceReasignacionTest {
                 "coord@prueba.test"))
                 .thenReturn(Optional.of(coordinador));
 
-        when(tareaRepository.findByIdTarea(10L))
+        when(tareaRepository.findByIdTareaParaActualizar(10L))
                 .thenReturn(Optional.of(tarea));
 
         when(usuarioRepository.findById(3L))

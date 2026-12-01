@@ -85,7 +85,7 @@ class TareaServiceAsignacionHistorialTest {
                 "coord@prueba.test"))
                 .thenReturn(Optional.of(coordinador));
 
-        when(tareaRepository.findById(10L))
+        when(tareaRepository.findByIdTareaParaActualizar(10L))
                 .thenReturn(Optional.of(tarea));
 
         when(usuarioRepository.findById(3L))

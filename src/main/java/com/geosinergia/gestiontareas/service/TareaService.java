@@ -16,11 +16,13 @@ import com.geosinergia.gestiontareas.entity.EstadoTarea;
 import com.geosinergia.gestiontareas.entity.Prioridad;
 import com.geosinergia.gestiontareas.entity.Tarea;
 import com.geosinergia.gestiontareas.entity.Usuario;
+import com.geosinergia.gestiontareas.entity.Observacion;
 
 import com.geosinergia.gestiontareas.repository.EstadoTareaRepository;
 import com.geosinergia.gestiontareas.repository.PrioridadRepository;
 import com.geosinergia.gestiontareas.repository.TareaRepository;
 import com.geosinergia.gestiontareas.repository.UsuarioRepository;
+import com.geosinergia.gestiontareas.repository.ObservacionRepository;
 
 import com.geosinergia.gestiontareas.dto.EdicionTareaForm;
 
@@ -32,19 +34,22 @@ public class TareaService {
         private final UsuarioRepository usuarioRepository;
         private final PrioridadRepository prioridadRepository;
         private final HistorialTareaService historialTareaService;
+        private final ObservacionRepository observacionRepository;
 
         public TareaService(
-                        TareaRepository tareaRepository,
-                        EstadoTareaRepository estadoTareaRepository,
-                        UsuarioRepository usuarioRepository,
-                        PrioridadRepository prioridadRepository,
-                        HistorialTareaService historialTareaService) {
+                TareaRepository tareaRepository,
+                EstadoTareaRepository estadoTareaRepository,
+                UsuarioRepository usuarioRepository,
+                PrioridadRepository prioridadRepository,
+                HistorialTareaService historialTareaService,
+                ObservacionRepository observacionRepository) {
 
                 this.tareaRepository = tareaRepository;
                 this.estadoTareaRepository = estadoTareaRepository;
                 this.usuarioRepository = usuarioRepository;
                 this.prioridadRepository = prioridadRepository;
                 this.historialTareaService = historialTareaService;
+                this.observacionRepository = observacionRepository;
         }
 
         // ==========================================
@@ -107,8 +112,23 @@ public class TareaService {
                 tarea.setPrioridad(null);
                 tarea.setFechaLimite(null);
 
-                // Guardar en MySQL
-                return tareaRepository.save(tarea);
+                Tarea tareaRegistrada = tareaRepository.save(tarea);
+
+                // Registrar la creacion en el historial
+                historialTareaService.registrarEvento(
+                        tareaRegistrada,
+                        creador,
+                        "CREACION",
+                        null,
+                        Map.of(
+                                "titulo", tareaRegistrada.getTitulo(),
+                                "descripcion", tareaRegistrada.getDescripcion(),
+                                "estado", tareaRegistrada.getEstado().getNombre()
+                        ),
+                        null
+                );
+
+                return tareaRegistrada;
         }
 
         // ==========================================
@@ -197,7 +217,7 @@ public class TareaService {
 
                 // 3. Buscar tarea
                 Tarea tarea = tareaRepository
-                        .findById(idTarea)
+                        .findByIdTareaParaActualizar(idTarea)
                         .orElseThrow(() -> new IllegalArgumentException(
                                 "La tarea seleccionada no existe."));
 
@@ -447,7 +467,7 @@ public class TareaService {
                 }
 
                 Tarea tarea = tareaRepository
-                        .findByIdTarea(idTarea)
+                        .findByIdTareaParaActualizar(idTarea)
                         .orElseThrow(() -> new IllegalArgumentException(
                                 "La tarea seleccionada no existe."));
 
@@ -525,7 +545,7 @@ public class TareaService {
 
                 // 5. Consultar la tarea
                 Tarea tarea = tareaRepository
-                        .findByIdTarea(idTarea)
+                        .findByIdTareaParaActualizar(idTarea)
                         .orElseThrow(() -> new IllegalArgumentException(
                                 "La tarea seleccionada no existe."));
 
@@ -648,7 +668,7 @@ public class TareaService {
 
                 // 6. Consultar la tarea
                 Tarea tarea = tareaRepository
-                        .findByIdTarea(idTarea)
+                        .findByIdTareaParaActualizar(idTarea)
                         .orElseThrow(() -> new IllegalArgumentException(
                                 "La tarea seleccionada no existe."));
 
@@ -786,7 +806,7 @@ public class TareaService {
 
                 // 3. Buscar tarea y validar estado
                 Tarea tarea = tareaRepository
-                        .findByIdTarea(idTarea)
+                        .findByIdTareaParaActualizar(idTarea)
                         .orElseThrow(() -> new IllegalArgumentException(
                                 "La tarea seleccionada no existe."));
 
@@ -1072,6 +1092,174 @@ public class TareaService {
 
         return tareaRepository
                 .findAllByOrderByFechaCreacionDescIdTareaDesc();
+        }
+
+        // ==========================================
+        // HU-09: INICIAR TAREA
+        // ==========================================
+
+        @Transactional
+        public Tarea iniciarTarea(
+                Long idTarea,
+                String correoColaborador) {
+
+                // 1. Validar identificador
+                if (idTarea == null || idTarea <= 0) {
+                        throw new IllegalArgumentException(
+                                "El identificador de la tarea no es valido.");
+                }
+
+                // 2. Validar usuario autenticado
+                if (correoColaborador == null
+                        || correoColaborador.isBlank()) {
+                        throw new AccessDeniedException(
+                                "No se pudo identificar al usuario.");
+                }
+
+                // 3. Obtener al usuario
+                Usuario actor = usuarioRepository
+                        .findByCorreo(correoColaborador)
+                        .orElseThrow(() -> new AccessDeniedException(
+                                "El usuario autenticado no existe."));
+
+                // 4. Validar rol y usuario activo
+                if (!Boolean.TRUE.equals(actor.getActivo())
+                        || !"COLABORADOR".equals(
+                                actor.getRol().getNombre())) {
+
+                        throw new AccessDeniedException(
+                                "No tiene permisos para iniciar tareas.");
+                }
+
+                // 5. Obtener tarea
+                Tarea tarea = tareaRepository
+                        .findByIdTareaParaActualizar(idTarea)
+                        .orElseThrow(() -> new NoSuchElementException(
+                                "La tarea seleccionada no existe."));
+
+                // 6. Validar responsable
+                if (tarea.getResponsable() == null
+                        || !Objects.equals(
+                                tarea.getResponsable().getIdUsuario(),
+                                actor.getIdUsuario())) {
+
+                        throw new AccessDeniedException(
+                                "No tiene permisos para iniciar esta tarea.");
+                }
+
+                // 7. Validar estado actual
+                String estadoAnterior = tarea.getEstado().getNombre();
+
+                if (!"Pendiente".equals(estadoAnterior)) {
+                        throw new IllegalArgumentException(
+                                "El estado actual no permite iniciar la tarea.");
+                }
+
+                // 8. Obtener nuevo estado
+                EstadoTarea estadoEnProceso = estadoTareaRepository
+                        .findByNombre("En proceso")
+                        .orElseThrow(() -> new IllegalStateException(
+                                "No existe el estado En proceso."));
+
+                // 9. Actualizar estado
+                tarea.setEstado(estadoEnProceso);
+
+                Tarea tareaActualizada = tareaRepository.save(tarea);
+
+                // 10. Registrar historial
+                historialTareaService.registrarEvento(
+                        tareaActualizada,
+                        actor,
+                        "CAMBIO_ESTADO",
+                        Map.of("estado", estadoAnterior),
+                        Map.of("estado", "En proceso"),
+                        null);
+
+                return tareaActualizada;
+        }
+
+        // ==========================================
+        // HU-09: REVISION, APROBACION Y DEVOLUCION
+        // ==========================================
+
+        @Transactional
+        public Tarea enviarTareaRevision(Long idTarea, String correoColaborador) {
+                return cambiarEstadoRevision(idTarea, correoColaborador,
+                        "COLABORADOR", "En proceso", "En revisión", null);
+        }
+
+        @Transactional
+        public Tarea aprobarTarea(Long idTarea, String correoCoordinador) {
+                return cambiarEstadoRevision(idTarea, correoCoordinador,
+                        "COORDINADOR", "En revisión", "Completada", null);
+        }
+
+        @Transactional
+        public Tarea devolverTarea(Long idTarea, String observacion, String correoCoordinador) {
+                if (observacion == null || observacion.isBlank()) {
+                        throw new IllegalArgumentException("La observación de devolución es obligatoria.");
+                }
+                String contenido = observacion.trim();
+                if (contenido.length() > 500) {
+                        throw new IllegalArgumentException("La observación no puede superar los 500 caracteres.");
+                }
+                return cambiarEstadoRevision(idTarea, correoCoordinador,
+                        "COORDINADOR", "En revisión", "En proceso", contenido);
+        }
+
+        // Solo invocado desde los tres metodos publicos transaccionales.
+        private Tarea cambiarEstadoRevision(Long idTarea, String correoUsuario,
+                        String rolRequerido, String estadoRequerido,
+                        String estadoDestino, String observacionDevolucion) {
+
+                if (idTarea == null || idTarea <= 0) {
+                        throw new IllegalArgumentException("El identificador de la tarea no es valido.");
+                }
+                if (correoUsuario == null || correoUsuario.isBlank()) {
+                        throw new AccessDeniedException("No se pudo identificar al usuario.");
+                }
+                Usuario actor = usuarioRepository.findByCorreo(correoUsuario)
+                        .orElseThrow(() -> new AccessDeniedException("El usuario autenticado no existe."));
+
+                if (!Boolean.TRUE.equals(actor.getActivo()) || actor.getRol() == null
+                        || !rolRequerido.equals(actor.getRol().getNombre())) {
+                        throw new AccessDeniedException("No tiene permisos para realizar esta operación.");
+                }
+
+                Tarea tarea = tareaRepository.findByIdTareaParaActualizar(idTarea)
+                        .orElseThrow(() -> new NoSuchElementException("La tarea seleccionada no existe."));
+
+                if ("COLABORADOR".equals(rolRequerido)
+                        && (tarea.getResponsable() == null
+                        || !Objects.equals(tarea.getResponsable().getIdUsuario(), actor.getIdUsuario()))) {
+                        throw new AccessDeniedException("No tiene permisos sobre esta tarea.");
+                }
+                if (tarea.getResponsable() == null) {
+                        throw new IllegalArgumentException("La tarea debe tener un responsable asignado.");
+                }
+                String estadoAnterior = tarea.getEstado().getNombre();
+                if (!estadoRequerido.equals(estadoAnterior)) {
+                        throw new IllegalArgumentException("El estado actual no permite esta operación.");
+                }
+
+                EstadoTarea nuevoEstado = estadoTareaRepository.findByNombre(estadoDestino)
+                        .orElseThrow(() -> new IllegalStateException("No existe el estado " + estadoDestino + "."));
+
+                tarea.setEstado(nuevoEstado);
+                Tarea actualizada = tareaRepository.save(tarea);
+
+                if (observacionDevolucion != null) {
+                        Observacion observacion = new Observacion();
+                        observacion.setTarea(actualizada);
+                        observacion.setUsuario(actor);
+                        observacion.setContenido(observacionDevolucion);
+                        observacionRepository.save(observacion);
+                }
+
+                historialTareaService.registrarEvento(actualizada, actor, "CAMBIO_ESTADO",
+                        Map.of("estado", estadoAnterior), Map.of("estado", estadoDestino),
+                        observacionDevolucion);
+                return actualizada;
         }
 
 }

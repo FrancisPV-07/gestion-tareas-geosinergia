@@ -68,7 +68,7 @@ class TareaServiceCancelacionTest {
         when(usuarioRepository.findByCorreo("coord@prueba.test"))
                 .thenReturn(Optional.of(actor));
 
-        when(tareaRepository.findByIdTarea(10L))
+        when(tareaRepository.findByIdTareaParaActualizar(10L))
                 .thenReturn(Optional.of(tarea));
 
         when(estadoTareaRepository.findByNombre("Cancelada"))
@@ -144,7 +144,7 @@ class TareaServiceCancelacionTest {
             tarea.setIdTarea(10L);
             tarea.setEstado(estadoActual);
 
-            when(tareaRepository.findByIdTarea(10L))
+            when(tareaRepository.findByIdTareaParaActualizar(10L))
                     .thenReturn(Optional.of(tarea));
 
             assertThrows(
