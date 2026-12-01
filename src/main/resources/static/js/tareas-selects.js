@@ -10,7 +10,10 @@ document.addEventListener("DOMContentLoaded", () => {
     const campos = [
         "idTarea",
         "idResponsable",
-        "idPrioridad"
+        "idPrioridad",
+        "nuevoResponsable",
+        "accionResponsable",
+        "idNuevoResponsable"
     ];
 
     campos.forEach((id) => {

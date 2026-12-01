@@ -1,0 +1,421 @@
+/* HU-09: tarjeta compacta de seguimiento/revisión, basada en los prototipos. */
+.geo-estado-flujo {
+    margin: 20px 0;
+}
+
+.tareas-page .geo-estado-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    padding: 18px 24px;
+}
+
+.tareas-page .geo-estado-card .geo-estado-cabecera {
+    display: flex;
+    align-items: center;
+    flex: 1 1 320px;
+    gap: 14px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.tareas-page .geo-estado-card .geo-estado-icono {
+    flex: 0 0 46px;
+    width: 46px;
+    height: 46px;
+    border-radius: 10px;
+}
+
+.geo-estado-texto {
+    flex: 1;
+    min-width: 0;
+}
+
+.tareas-page .geo-estado-card .geo-estado-texto h2 {
+    margin: 0;
+}
+
+.tareas-page .geo-estado-card .geo-estado-texto p {
+    margin: 5px 0 0;
+    color: #71839a;
+    font-size: 12px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.geo-estado-botones {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-left: auto;
+}
+
+.tareas-page .geo-estado-card .geo-estado-boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-width: 0;
+    min-height: 43px;
+    gap: 8px;
+    padding: 0 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 650;
+    white-space: normal;
+    text-align: center;
+    cursor: pointer;
+}
+
+.geo-estado-boton svg {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.geo-estado-azul {
+    --geo-estado-color: #1769bf;
+    --geo-estado-hover: #12579f;
+    --geo-estado-suave: #eaf3ff;
+}
+
+.geo-estado-ambar {
+    --geo-estado-color: #95641e;
+    --geo-estado-hover: #795015;
+    --geo-estado-suave: #fff3df;
+}
+
+.geo-estado-verde {
+    --geo-estado-color: #247b50;
+    --geo-estado-hover: #1b603e;
+    --geo-estado-suave: #def4e9;
+}
+
+.tareas-page .geo-estado-boton {
+    border: 1px solid var(--geo-estado-color);
+    background: var(--geo-estado-color);
+    color: #fff;
+}
+
+.tareas-page .geo-estado-boton.geo-estado-verde {
+    background: var(--geo-estado-suave);
+    border-color: #a3cfb8;
+    color: var(--geo-estado-color);
+}
+
+.tareas-page .geo-estado-boton.geo-estado-ambar {
+    background: var(--geo-estado-suave);
+    border-color: #e4ca95;
+    color: var(--geo-estado-color);
+}
+
+.tareas-page .geo-estado-boton:hover {
+    background: var(--geo-estado-hover);
+    border-color: var(--geo-estado-hover);
+    color: #fff;
+}
+
+.geo-estado-boton:focus-visible {
+    outline: 2px solid var(--geo-estado-color);
+    outline-offset: 3px;
+}
+
+/* Estado violeta para Detalle y Mis tareas. */
+.tareas-page .mis-tareas-estado.estado-revision {
+    background: #eee7fc;
+    color: #7850b6;
+}
+
+.tareas-page .estado-revision::before {
+    background: #7850b6;
+}
+
+@media (max-width: 650px) {
+    .tareas-page .geo-estado-card {
+        padding: 16px;
+        gap: 14px;
+    }
+
+    .geo-estado-botones {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .tareas-page .geo-estado-card .geo-estado-boton {
+        flex: 1 1 150px;
+    }
+}
+
+/* HU-09: tarjeta y modal homologado con Confirmar cambios (HU-06/HU-03). */
+.geo-estado-modal {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(520px, calc(100% - 32px));
+    max-height: calc(100dvh - 32px);
+    box-sizing: border-box;
+    padding: 0;
+    border: 1px solid #dce5ef;
+    border-radius: 16px;
+    background: #fff;
+    color: #17355c;
+    box-shadow: 0 20px 60px rgba(17, 38, 67, .22);
+    overflow: auto;
+}
+
+.geo-estado-modal::backdrop {
+    background: rgba(15, 32, 54, .48);
+}
+
+.geo-estado-modal form {
+    margin: 0;
+}
+
+.geo-estado-modal-cabecera {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 22px 24px 18px;
+    border-bottom: 1px solid #e6ecf2;
+}
+
+.geo-estado-modal-icono {
+    display: grid;
+    place-items: center;
+    flex: 0 0 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: var(--geo-estado-suave);
+    color: var(--geo-estado-color);
+}
+
+.geo-estado-modal svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.geo-estado-modal-titulos {
+    flex: 1;
+    min-width: 0;
+}
+
+.geo-estado-modal-titulos h2 {
+    margin: 0;
+    font-size: 19px;
+    line-height: 1.35;
+}
+
+.geo-estado-modal-titulos p {
+    margin: 5px 0 0;
+    color: #71839a;
+    font-size: 12px;
+}
+
+.geo-estado-modal-cerrar {
+    display: grid;
+    place-items: center;
+    flex: 0 0 32px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: #71839a;
+    cursor: pointer;
+}
+
+.geo-estado-modal-cerrar:hover {
+    background: #edf3fa;
+}
+
+.geo-estado-modal-cuerpo {
+    padding: 20px 24px;
+    display: grid;
+    gap: 16px;
+}
+
+.geo-estado-modal-cuerpo p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.geo-estado-modal-contexto {
+    display: grid;
+    gap: 8px;
+    padding: 14px 16px;
+    border: 1px solid #e2e9f1;
+    border-radius: 10px;
+    background: #f5f8fc;
+    overflow-wrap: anywhere;
+}
+
+.geo-estado-modal-contexto>span,
+.geo-estado-modal-transicion>span:first-child {
+    color: #71839a;
+    font-size: 12px;
+}
+
+.geo-estado-modal-contexto strong {
+    font-size: 14px;
+}
+
+.geo-estado-modal-transicion {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.geo-estado-modal .geo-estado-modal-flecha {
+    width: 16px;
+    height: 16px;
+    color: #71839a;
+    flex-shrink: 0;
+}
+
+.geo-estado-modal-aviso {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 13px;
+    border: 1px solid #d9e7f9;
+    border-radius: 10px;
+    background: #f2f8ff;
+    color: #2d4e76;
+}
+
+.geo-estado-modal-aviso svg {
+    flex-shrink: 0;
+    color: #0872db;
+    width: 20px;
+    height: 20px;
+}
+
+.geo-estado-modal.geo-estado-ambar .geo-estado-modal-aviso {
+    background: #fff8e9;
+    border-color: #efdfb6;
+    color: #795513;
+}
+
+.geo-estado-modal.geo-estado-ambar .geo-estado-modal-aviso svg {
+    color: #a66c08;
+}
+
+.geo-estado-modal.geo-estado-verde .geo-estado-modal-aviso {
+    background: #f0faf4;
+    border-color: #cce7d7;
+    color: #287648;
+}
+
+.geo-estado-modal.geo-estado-verde .geo-estado-modal-aviso svg {
+    color: #248355;
+}
+
+.geo-estado-modal-campo {
+    display: grid;
+    gap: 7px;
+}
+
+.geo-estado-modal-campo label {
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.geo-estado-obligatorio {
+    color: #b64b4b;
+}
+
+.geo-estado-modal-campo textarea {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 86px;
+    padding: 11px 12px;
+    border: 1px solid #cbd7e4;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 13px;
+    line-height: 1.6;
+    resize: vertical;
+    color: #17355c;
+}
+
+.geo-estado-modal-campo small {
+    color: #71839a;
+    font-size: 11px;
+}
+
+.geo-estado-modal-acciones {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 16px 24px;
+    border-top: 1px solid #e6ecf2;
+}
+
+.geo-estado-modal-acciones button {
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.tareas-page .geo-estado-modal-acciones .tareas-cancel,
+.tareas-page .geo-estado-modal-acciones .tareas-submit {
+    min-width: 0;
+    min-height: 42px;
+    padding: 0 18px;
+}
+
+.tareas-page .geo-estado-modal-confirmar {
+    gap: 9px;
+    background: var(--geo-estado-color);
+    border-color: var(--geo-estado-color);
+    color: #fff;
+}
+
+.tareas-page .geo-estado-modal-confirmar:hover {
+    background: var(--geo-estado-hover);
+    border-color: var(--geo-estado-hover);
+    color: #fff;
+}
+
+.geo-estado-modal-confirmar svg {
+    width: 17px;
+    height: 17px;
+}
+
+.geo-estado-modal button:focus-visible,
+.geo-estado-modal textarea:focus-visible {
+    outline: 2px solid #0872db;
+    outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+
+    .geo-estado-modal-cabecera,
+    .geo-estado-modal-cuerpo,
+    .geo-estado-modal-acciones {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+}

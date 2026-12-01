@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administrar tareas | Geosinergia</title>
+    <link rel="stylesheet" th:href="@{/css/layout.css}">
+    <link rel="stylesheet" th:href="@{/css/tareas.css}">
+    <link rel="stylesheet" th:href="@{/css/colaboradores.css}">
+</head>
+<body>
+    <div class="app-layout">
+        <div th:replace="~{fragments/sidebar :: sidebar('tareas-administrar')}"></div>
+        <div class="main-area">
+            <div th:replace="~{fragments/header :: header}"></div>
+            <main class="page-content tareas-page geo-administrar-page">
+                <nav class="tareas-breadcrumb" aria-label="Navegación">
+                    <a th:href="@{/}">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M3 11.5 12 4l9 7.5"/>
+                            <path d="M5 10v10h14V10"/>
+                        </svg>
+                        <span>Inicio</span>
+                    </a>
+                    <span>›</span>
+                    <strong>Administrar tareas</strong>
+                </nav>
+
+                <section class="tareas-heading">
+                    <span class="tareas-label">GESTIÓN DE TAREAS</span>
+                    <h1>Administrar tareas</h1>
+                    <p>Consulta y administra las actividades registradas en el sistema.</p>
+                </section>
+
+                <!-- HU-06: LISTADO GENERAL DEL COORDINADOR -->
+                <section class="content-card">
+                    <div class="mis-tareas-card-heading geo-administrar-card-heading">
+                        <div class="mis-tareas-card-icon">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <rect x="5" y="4" width="14" height="17" rx="2"/>
+                                <rect x="9" y="2" width="6" height="4" rx="1"/>
+                                <path d="M9 11h6M9 15h6M9 19h4"/>
+                            </svg>
+                        </div>
+                        <div class="mis-tareas-card-heading-text">
+                            <h2>Lista de tareas registradas</h2>
+                            <p>Visualiza las tareas y gestiona su información según corresponda.</p>
+                        </div>
+                        <a th:href="@{/tareas/nueva}" class="tareas-submit geo-administrar-registrar">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M12 5v14M5 12h14"/>
+                            </svg>
+                            <span>Registrar tarea</span>
+                        </a>
+                    </div>
+
+                    <!-- Estado vacío -->
+                    <div class="empty-state mis-tareas-empty" th:if="${#lists.isEmpty(tareasRegistradas)}">
+                        <div class="mis-tareas-empty-icon">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <rect x="5" y="4" width="14" height="17" rx="2"/>
+                                <rect x="9" y="2" width="6" height="4" rx="1"/>
+                                <path d="M9 11h6M9 15h6M9 19h4"/>
+                            </svg>
+                        </div>
+                        <strong>No hay tareas registradas</strong>
+                        <p>Cuando registres una tarea, podrás consultarla y administrarla desde este apartado.</p>
+                    </div>
+
+                    <div class="table-container" th:unless="${#lists.isEmpty(tareasRegistradas)}">
+                        <table class="data-table mis-tareas-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Tarea</th>
+                                    <th scope="col">Prioridad</th>
+                                    <th scope="col">Responsable</th>
+                                    <th scope="col">Fecha límite</th>
+                                    <th scope="col">Estado</th>
+                                    <th scope="col">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="tarea : ${tareasRegistradas}"
+                                    th:with="estado=${tarea.estado.nombre},gestionable=${estado == 'Pendiente' or estado == 'En proceso' or estado == 'En revisión'}">
+                                    <td><strong th:text="${tarea.titulo}">Título de la tarea</strong></td>
+                                    <td>
+                                        <span class="mis-tareas-prioridad"
+                                            th:classappend="${tarea.prioridad == null ? ' prioridad-sin-definir' : (tarea.prioridad.nombre == 'Alta' ? ' prioridad-alta' : (tarea.prioridad.nombre == 'Media' ? ' prioridad-media' : ' prioridad-baja'))}"
+                                            th:text="${tarea.prioridad != null ? tarea.prioridad.nombre : 'Sin prioridad'}">Alta</span>
+                                    </td>
+                                    <td th:text="${tarea.responsable != null ? tarea.responsable.nombres + ' ' + tarea.responsable.apellidos : 'Sin asignar'}">Responsable</td>
+                                    <td th:text="${tarea.fechaLimite != null ? #temporals.format(tarea.fechaLimite, 'dd/MM/yyyy') : 'Sin fecha'}">10/11/2026</td>
+                                    <td>
+                                        <span class="mis-tareas-estado"
+                                            th:classappend="${estado == 'Pendiente' ? ' estado-pendiente' : (estado == 'En proceso' ? ' estado-proceso' : (estado == 'En revisión' ? ' estado-revision' : (estado == 'Completada' ? ' estado-completada' : (estado == 'Cancelada' ? ' estado-cancelada' : ''))))}"
+                                            th:text="${estado}">Pendiente</span>
+                                    </td>
+                                    <td>
+                                        <a class="mis-tareas-ver-detalle" th:href="@{/tareas/{id}/detalle(id=${tarea.idTarea})}">
+                                            <svg th:if="${gestionable}" viewBox="0 0 24 24" aria-hidden="true">
+                                                <path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/>
+                                                <path d="M10 2h4l.7 2.5 2 .9L19 4l3 3-1.4 2.3.9 2L24 12l-2.5.7-.9 2L22 17l-3 3-2.3-1.4-2 .9L14 22h-4l-.7-2.5-2-.9L5 20l-3-3 1.4-2.3-.9-2L0 12l2.5-.7.9-2L2 7l3-3 2.3 1.4 2-.9Z" transform="translate(1.2 1.2) scale(.9)"/>
+                                            </svg>
+                                            <svg th:unless="${gestionable}" viewBox="0 0 24 24" aria-hidden="true">
+                                                <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/>
+                                                <circle cx="12" cy="12" r="3"/>
+                                            </svg>
+                                            <span th:text="${gestionable ? 'Gestionar' : 'Ver detalle'}">Gestionar</span>
+                                        </a>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Contador dinámico, sin filtros ni paginación -->
+                    <div class="mis-tareas-footer" th:unless="${#lists.isEmpty(tareasRegistradas)}">
+                        <p th:with="total=${#lists.size(tareasRegistradas)}"
+                           th:text="${total == 1 ? 'Mostrando 1 de 1 tarea registrada' : 'Mostrando ' + total + ' de ' + total + ' tareas registradas'}">Mostrando 9 de 9 tareas registradas</p>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+    <script th:src="@{/js/layout.js}"></script>
+</body>
+</html>

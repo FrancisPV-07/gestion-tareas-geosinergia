@@ -1,0 +1,214 @@
+/* Modal reutilizable: cambios pendientes de guardar. */
+.geo-salida-modal {
+    box-sizing: border-box;
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(520px, calc(100% - 32px));
+    max-height: calc(100% - 32px);
+    padding: 0;
+    overflow: auto;
+    border: 1px solid #e1e8f1;
+    border-radius: 16px;
+    background: #fff;
+    color: #17355c;
+    box-shadow: 0 18px 48px rgba(20, 45, 78, .22);
+    font-family: inherit;
+}
+
+.geo-salida-modal::backdrop {
+    background: rgba(18, 36, 59, .48);
+}
+
+.geo-salida-modal svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+}
+
+.geo-salida-cabecera {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 22px 24px;
+    border-bottom: 1px solid #e6ecf2;
+}
+
+.geo-salida-icono {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #fff1d8;
+    color: #ae751e;
+}
+
+.geo-salida-icono svg {
+    width: 23px;
+    height: 23px;
+}
+
+.geo-salida-titulos {
+    flex: 1;
+    min-width: 0;
+}
+
+.geo-salida-titulos h2 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: #17355c;
+}
+
+.geo-salida-titulos p {
+    margin: 5px 0 0;
+    font-size: 12px;
+    color: #71839a;
+}
+
+.geo-salida-cerrar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    border: 0;
+    border-radius: 7px;
+    color: #71839a;
+    background: transparent;
+    cursor: pointer;
+}
+
+.geo-salida-cerrar:hover {
+    background: #f0f4f8;
+    color: #17355c;
+}
+
+.geo-salida-cuerpo {
+    display: grid;
+    gap: 16px;
+    padding: 22px 24px;
+}
+
+.geo-salida-cuerpo p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.geo-salida-aviso {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 14px;
+    border: 1px solid #efdfbd;
+    border-radius: 8px;
+    background: #fff8eb;
+    color: #876123;
+}
+
+.geo-salida-aviso svg {
+    margin-top: 2px;
+    color: #ae751e;
+}
+
+.geo-salida-aviso p {
+    font-size: 13px;
+}
+
+.geo-salida-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 16px 24px;
+    border-top: 1px solid #e6ecf2;
+}
+
+.geo-salida-acciones button {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 43px;
+    padding: 0 18px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: background-color .2s ease, border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+
+.geo-salida-volver {
+    border: 1px solid #cedff5;
+    background: #f6faff;
+    color: #124d98;
+}
+
+.geo-salida-volver:hover {
+    background: #eaf4ff;
+    border-color: #a9cbed;
+    box-shadow: 0 5px 12px rgba(18, 77, 152, .12);
+}
+
+.geo-salida-confirmar {
+    border: 1px solid #ae751e;
+    background: #ae751e;
+    color: #fff;
+    box-shadow: 0 2px 5px rgba(174, 117, 30, .12);
+}
+
+.geo-salida-confirmar:hover {
+    background: #8f5c15;
+    border-color: #8f5c15;
+    box-shadow: 0 6px 14px rgba(174, 117, 30, .22);
+}
+
+.geo-salida-acciones button:hover {
+    transform: translateY(-1px);
+}
+
+.geo-salida-acciones button:active {
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+.geo-salida-modal button:focus-visible {
+    outline: 2px solid #0872db;
+    outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+
+    .geo-salida-cabecera,
+    .geo-salida-cuerpo,
+    .geo-salida-acciones {
+        padding: 16px;
+    }
+
+    .geo-salida-acciones button {
+        flex: 1 1 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .geo-salida-acciones button {
+        transition: none;
+    }
+
+    .geo-salida-acciones button:hover {
+        transform: none;
+    }
+}

@@ -19,7 +19,10 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.geosinergia.gestiontareas.dto.AsignacionTareaForm;
 import com.geosinergia.gestiontareas.dto.TareaForm;
+import com.geosinergia.gestiontareas.dto.EdicionTareaForm;
 import com.geosinergia.gestiontareas.service.TareaService;
+import com.geosinergia.gestiontareas.service.HistorialConsultaService;
+import com.geosinergia.gestiontareas.service.ObservacionService;
 import com.geosinergia.gestiontareas.entity.Tarea;
 
 import jakarta.validation.Valid;
@@ -31,9 +34,17 @@ import java.util.List;
 public class TareaController {
 
         private final TareaService tareaService;
+        private final HistorialConsultaService historialConsultaService;
+        private final ObservacionService observacionService;
 
-        public TareaController(TareaService tareaService) {
-                this.tareaService = tareaService;
+        public TareaController(
+                TareaService tareaService,
+                HistorialConsultaService historialConsultaService,
+                ObservacionService observacionService) {
+
+        this.tareaService = tareaService;
+        this.historialConsultaService = historialConsultaService;
+        this.observacionService = observacionService;
         }
 
         // ==========================================
@@ -170,6 +181,7 @@ public class TareaController {
                         BindingResult resultado,
                         @RequestParam(name = "tareaFijada", defaultValue = "false") boolean tareaFijada,
                         Model model,
+                        Authentication authentication,
                         RedirectAttributes redirectAttributes) {
 
                 // Verificar las validaciones del formulario
@@ -185,7 +197,8 @@ public class TareaController {
                                         formulario.getIdTarea(),
                                         formulario.getIdResponsable(),
                                         formulario.getIdPrioridad(),
-                                        formulario.getFechaLimite());
+                                        formulario.getFechaLimite(),
+                                        authentication.getName());
 
                 } catch (IllegalArgumentException e) {
 
@@ -279,6 +292,22 @@ public class TareaController {
                 return "tareas/mis-tareas";
         }
 
+        // ==========================================
+        // HU-06: ADMINISTRAR TAREAS
+        // ==========================================
+
+        @GetMapping("/administrar")
+        public String mostrarAdministrarTareas(Model model) {
+
+        List<Tarea> tareasRegistradas =
+                tareaService.listarTareasRegistradas();
+
+        model.addAttribute(
+                "tareasRegistradas",
+                tareasRegistradas);
+
+        return "tareas/administrar";
+        }
 
         // ==========================================
         // HU-08: VER DETALLE DE TAREA
@@ -318,8 +347,447 @@ public class TareaController {
                 // Enviar la informacion a la vista
                 model.addAttribute("tarea", tarea);
 
+                model.addAttribute(
+                        "resumenObservaciones",
+                        observacionService.consultar(
+                                idTarea,
+                                authentication.getName()));
+
+                model.addAttribute(
+                        "historialActividad",
+                        historialConsultaService.consultar(
+                                idTarea,
+                                authentication.getName()));
+
+                model.addAttribute(
+                        "esResponsableTarea",
+                        tarea.getResponsable() != null
+                        && authentication.getName().equalsIgnoreCase(
+                                tarea.getResponsable().getCorreo()));
+
+                // ==========================================
+                // HU-06: OPCIONES PARA REASIGNAR RESPONSABLE
+                // ==========================================
+
+                boolean puedeReasignar = authentication
+                        .getAuthorities()
+                        .stream()
+                        .anyMatch(autoridad ->
+                                "ROLE_COORDINADOR".equals(
+                                        autoridad.getAuthority()))
+                        && tarea.getResponsable() != null
+                        && ("Pendiente".equals(
+                                tarea.getEstado().getNombre())
+                        || "En proceso".equals(
+                                tarea.getEstado().getNombre()));
+
+                if (puedeReasignar) {
+
+                        model.addAttribute(
+                                "colaboradoresReasignacion",
+                                tareaService.listarColaboradoresActivos()
+                                        .stream()
+                                        .filter(colaborador ->
+                                                !colaborador.getIdUsuario()
+                                                        .equals(tarea.getResponsable()
+                                                                .getIdUsuario()))
+                                        .toList());
+                }
+
                 // Mostrar la pantalla de detalle
                 return "tareas/detalle";
+        }
+
+        // ==========================================
+        // HU-06: CANCELAR TAREA
+        // ==========================================
+
+        @PostMapping("/{idTarea}/cancelar")
+        public String cancelarTarea(
+                @PathVariable Long idTarea,
+                @RequestParam(name = "motivo", required = false)
+                String motivo,
+                Authentication authentication,
+                RedirectAttributes redirectAttributes) {
+
+                try {
+                tareaService.cancelarTarea(
+                        idTarea,
+                        motivo,
+                        authentication.getName());
+
+                redirectAttributes.addFlashAttribute(
+                        "exito",
+                        "Tarea cancelada correctamente.");
+
+                } catch (IllegalArgumentException e) {
+
+                redirectAttributes.addFlashAttribute(
+                        "error",
+                        e.getMessage());
+                }
+
+                return "redirect:/tareas/"
+                        + idTarea + "/detalle";
+        }
+
+        // ==========================================
+        // HU-06: REASIGNAR RESPONSABLE
+        // ==========================================
+
+        @PostMapping("/{idTarea}/reasignar")
+        public String reasignarResponsable(
+                @PathVariable Long idTarea,
+                @RequestParam(
+                        name = "idNuevoResponsable",
+                        required = false)
+                Long idNuevoResponsable,
+                @RequestParam(
+                        name = "motivo",
+                        required = false)
+                String motivo,
+                Authentication authentication,
+                RedirectAttributes redirectAttributes) {
+
+                try {
+
+                tareaService.reasignarTarea(
+                        idTarea,
+                        idNuevoResponsable,
+                        motivo,
+                        authentication.getName());
+
+                redirectAttributes.addFlashAttribute(
+                        "exito",
+                        "Responsable reasignado correctamente.");
+
+                } catch (IllegalArgumentException e) {
+
+                redirectAttributes.addFlashAttribute(
+                        "error",
+                        e.getMessage());
+                }
+
+                return "redirect:/tareas/"
+                        + idTarea + "/detalle";
+        }
+
+        // ==========================================
+        // HU-06: DESASIGNAR RESPONSABLE
+        // ==========================================
+
+        @PostMapping("/{idTarea}/desasignar")
+        public String desasignarTarea(
+                @PathVariable Long idTarea,
+                @RequestParam(name = "motivo", required = false)
+                String motivo,
+                Authentication authentication,
+                RedirectAttributes redirectAttributes) {
+
+                try {
+
+                tareaService.desasignarTarea(
+                        idTarea,
+                        motivo,
+                        authentication.getName());
+
+                redirectAttributes.addFlashAttribute(
+                        "exito",
+                        "Responsable desasignado correctamente.");
+
+                } catch (IllegalArgumentException e) {
+
+                redirectAttributes.addFlashAttribute(
+                        "error",
+                        e.getMessage());
+                }
+
+                return "redirect:/tareas/"
+                        + idTarea + "/detalle";
+        }
+
+        // ==========================================
+        // HU-06: MOSTRAR FORMULARIO DE EDICION
+        // ==========================================
+
+        @GetMapping("/{idTarea}/editar")
+        public String mostrarFormularioEdicion(
+                @PathVariable Long idTarea,
+                Authentication authentication,
+                Model model) {
+
+                Tarea tarea = obtenerTareaEditable(
+                        idTarea,
+                        authentication.getName());
+
+                // Preparar formulario con los datos actuales
+                EdicionTareaForm formulario =
+                        new EdicionTareaForm();
+
+                formulario.setTitulo(tarea.getTitulo());
+                formulario.setDescripcion(tarea.getDescripcion());
+
+                formulario.setIdPrioridad(
+                        tarea.getPrioridad() != null
+                                ? tarea.getPrioridad().getIdPrioridad()
+                                : null);
+
+                formulario.setFechaLimite(tarea.getFechaLimite());
+                formulario.setAccionResponsable("MANTENER");
+
+                model.addAttribute(
+                        "edicionTareaForm",
+                        formulario);
+
+                return cargarVistaEdicion(model, tarea);
+        }
+
+        // ==========================================
+        // HU-06: PROCESAR EDICION DE TAREA
+        // ==========================================
+
+        @PostMapping("/{idTarea}/editar")
+        public String guardarEdicionTarea(
+                @PathVariable Long idTarea,
+                @Valid @ModelAttribute("edicionTareaForm")
+                        EdicionTareaForm formulario,
+                BindingResult resultado,
+                Authentication authentication,
+                Model model,
+                RedirectAttributes redirectAttributes) {
+
+                // Conservar los datos si hay errores de formulario
+                if (resultado.hasErrors()) {
+
+                Tarea tarea = obtenerTareaEditable(
+                        idTarea,
+                        authentication.getName());
+
+                return cargarVistaEdicion(model, tarea);
+                }
+
+                try {
+
+                tareaService.editarTarea(
+                        idTarea,
+                        formulario,
+                        authentication.getName());
+
+                } catch (IllegalArgumentException e) {
+
+                resultado.reject(
+                        "tarea.edicion.error",
+                        e.getMessage());
+
+                Tarea tarea = obtenerTareaEditable(
+                        idTarea,
+                        authentication.getName());
+
+                return cargarVistaEdicion(model, tarea);
+                }
+
+                // Confirmacion al guardar correctamente
+                redirectAttributes.addFlashAttribute(
+                        "exito",
+                        "Tarea actualizada correctamente.");
+
+                return "redirect:/tareas/"
+                        + idTarea + "/detalle";
+        }
+
+        // ==========================================
+        // HU-06: VERIFICAR TAREA EDITABLE
+        // ==========================================
+
+        private Tarea obtenerTareaEditable(
+                Long idTarea,
+                String correoUsuario) {
+
+                Tarea tarea;
+
+                try {
+
+                tarea = tareaService.obtenerDetalleTarea(
+                        idTarea,
+                        correoUsuario);
+
+                } catch (NoSuchElementException
+                        | IllegalArgumentException e) {
+
+                throw new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "La tarea solicitada no existe.");
+                }
+
+                String estado = tarea.getEstado().getNombre();
+
+                if (!"Pendiente".equals(estado)
+                        && !"En proceso".equals(estado)) {
+
+                throw new ResponseStatusException(
+                        HttpStatus.CONFLICT,
+                        "El estado actual no permite editar la tarea.");
+                }
+
+                return tarea;
+        }
+
+        // ==========================================
+        // HU-06: PREPARAR DATOS DE LA VISTA
+        // ==========================================
+
+        private String cargarVistaEdicion(
+                Model model,
+                Tarea tarea) {
+
+                // Informacion actual de la tarea
+                model.addAttribute("tarea", tarea);
+
+                // Opciones de prioridad
+                model.addAttribute(
+                        "prioridadesEdicion",
+                        tareaService.listarPrioridades());
+
+                // Colaboradores activos distintos del actual
+                model.addAttribute(
+                        "colaboradoresEdicion",
+                        tareaService.listarColaboradoresActivos()
+                                .stream()
+                                .filter(colaborador ->
+                                        tarea.getResponsable() == null
+                                        || !colaborador.getIdUsuario()
+                                                .equals(tarea.getResponsable()
+                                                        .getIdUsuario()))
+                                .toList());
+
+                return "tareas/edicion";
+        }
+
+        // ==========================================
+        // HU-09: ACTUALIZAR ESTADO DE TAREA
+        // ==========================================
+
+        @PostMapping("/{idTarea}/iniciar")
+        public String iniciarTarea(
+                @PathVariable Long idTarea,
+                Authentication authentication,
+                RedirectAttributes redirectAttributes) {
+
+                try {
+                        tareaService.iniciarTarea(idTarea, authentication.getName());
+                        redirectAttributes.addFlashAttribute("exito",
+                                "Tarea iniciada correctamente.");
+                } catch (NoSuchElementException e) {
+                        throw new ResponseStatusException(HttpStatus.NOT_FOUND,
+                                "La tarea solicitada no existe.");
+                } catch (IllegalArgumentException e) {
+                        redirectAttributes.addFlashAttribute("error", e.getMessage());
+                }
+
+                return "redirect:/tareas/" + idTarea + "/detalle";
+        }
+
+        @PostMapping("/{idTarea}/enviar-revision")
+        public String enviarTareaRevision(
+                @PathVariable Long idTarea,
+                Authentication authentication,
+                RedirectAttributes redirectAttributes) {
+
+                try {
+                        tareaService.enviarTareaRevision(idTarea, authentication.getName());
+                        redirectAttributes.addFlashAttribute("exito",
+                                "Tarea enviada a revisión correctamente.");
+                } catch (NoSuchElementException e) {
+                        throw new ResponseStatusException(HttpStatus.NOT_FOUND,
+                                "La tarea solicitada no existe.");
+                } catch (IllegalArgumentException e) {
+                        redirectAttributes.addFlashAttribute("error", e.getMessage());
+                }
+
+                return "redirect:/tareas/" + idTarea + "/detalle";
+        }
+
+        @PostMapping("/{idTarea}/aprobar")
+        public String aprobarTarea(
+                @PathVariable Long idTarea,
+                Authentication authentication,
+                RedirectAttributes redirectAttributes) {
+
+                try {
+                        tareaService.aprobarTarea(idTarea, authentication.getName());
+                        redirectAttributes.addFlashAttribute("exito",
+                                "Tarea aprobada correctamente.");
+                } catch (NoSuchElementException e) {
+                        throw new ResponseStatusException(HttpStatus.NOT_FOUND,
+                                "La tarea solicitada no existe.");
+                } catch (IllegalArgumentException e) {
+                        redirectAttributes.addFlashAttribute("error", e.getMessage());
+                }
+
+                return "redirect:/tareas/" + idTarea + "/detalle";
+        }
+
+        @PostMapping("/{idTarea}/devolver")
+        public String devolverTarea(
+                @PathVariable Long idTarea,
+                @RequestParam(name = "observacion", required = false)
+                String observacion,
+                Authentication authentication,
+                RedirectAttributes redirectAttributes) {
+
+                try {
+                        tareaService.devolverTarea(idTarea, observacion, authentication.getName());
+                        redirectAttributes.addFlashAttribute("exito",
+                                "Tarea devuelta para corrección correctamente.");
+                } catch (NoSuchElementException e) {
+                        throw new ResponseStatusException(HttpStatus.NOT_FOUND,
+                                "La tarea solicitada no existe.");
+                } catch (IllegalArgumentException e) {
+                        redirectAttributes.addFlashAttribute("error", e.getMessage());
+                }
+
+                return "redirect:/tareas/" + idTarea + "/detalle";
+        }
+
+        // ==========================================
+        // HU-10: REGISTRAR OBSERVACIONES
+        // ==========================================
+
+        @PostMapping("/{idTarea}/observaciones")
+        public String registrarObservacion(
+                @PathVariable Long idTarea,
+                @RequestParam(name = "contenido", required = false)
+                String contenido,
+                Authentication authentication,
+                RedirectAttributes redirectAttributes) {
+
+        try {
+                observacionService.registrar(
+                        idTarea,
+                        contenido,
+                        authentication.getName());
+
+                redirectAttributes.addFlashAttribute(
+                        "exito",
+                        "Observación registrada correctamente.");
+
+        } catch (NoSuchElementException e) {
+
+                throw new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "La tarea solicitada no existe.");
+
+        } catch (IllegalArgumentException e) {
+
+                redirectAttributes.addFlashAttribute(
+                        "error",
+                        e.getMessage());
+        }
+
+        redirectAttributes.addFlashAttribute(
+                "abrirObservaciones", true);
+
+        return "redirect:/tareas/" + idTarea + "/detalle";
         }
 
 }

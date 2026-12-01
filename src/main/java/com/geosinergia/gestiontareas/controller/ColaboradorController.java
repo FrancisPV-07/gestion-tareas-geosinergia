@@ -114,6 +114,8 @@ public class ColaboradorController {
                 "colaboradorEditForm",
                 formulario);
 
+        model.addAttribute("colaboradorOriginal", formulario);
+
         model.addAttribute(
                 "idUsuario",
                 id);
@@ -132,6 +134,9 @@ public class ColaboradorController {
         if (resultado.hasErrors()) {
 
             model.addAttribute("idUsuario", id);
+            model.addAttribute(
+                    "colaboradorOriginal",
+                    usuarioService.buscarColaborador(id));
 
             return "colaboradores/editar";
         }

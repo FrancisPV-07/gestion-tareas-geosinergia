@@ -1,0 +1,476 @@
+/* HU-06: diseño de edición, aislado de las demás pantallas. */
+.geo-edicion-page .geo-edicion-resumen {
+    margin-bottom: 20px;
+    padding: 15px 22px;
+    border: 1px solid #dce5ef;
+    border-radius: 12px;
+    background: #edf3fa;
+}
+
+.geo-edicion-page .geo-edicion-form {
+    padding: 0;
+}
+
+.geo-edicion-page .geo-edicion-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    align-items: stretch;
+    gap: 20px;
+}
+
+.geo-edicion-page .geo-edicion-panel {
+    min-width: 0;
+    overflow: visible;
+}
+
+.geo-edicion-page .geo-edicion-panel-cuerpo {
+    padding: 24px 26px;
+}
+
+.geo-edicion-page .geo-edicion-panel-cuerpo>.tareas-field:last-child,
+.geo-edicion-page .geo-edicion-dos-columnas .tareas-field {
+    margin-bottom: 0;
+}
+
+.geo-edicion-page .geo-edicion-dos-columnas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.geo-edicion-page .geo-edicion-dos-columnas .tareas-field {
+    min-width: 0;
+}
+
+.geo-edicion-page .geo-edicion-condicional[hidden],
+.geo-edicion-page #camposPlanificacion[hidden] {
+    display: none !important;
+}
+
+.geo-edicion-page .tareas-field textarea.geo-edicion-motivo {
+    min-height: 90px;
+}
+
+/* Barra informativa: tres columnas iguales, iconos alineados. */
+.geo-edicion-page .geo-edicion-resumen-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+    align-items: center;
+}
+
+.geo-edicion-page .geo-edicion-resumen-fila {
+    display: grid;
+    grid-template-columns: 30px minmax(0, 1fr);
+    align-items: center;
+    justify-content: start;
+    gap: 12px;
+    padding: 0 12px;
+    width: 100%;
+    max-width: 250px;
+    box-sizing: border-box;
+    justify-self: center;
+    min-width: 0;
+    text-align: left;
+}
+
+.geo-edicion-page .geo-edicion-resumen-icono {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #0872db;
+}
+
+.geo-edicion-page .geo-edicion-resumen-icono svg,
+.geo-edicion-page .geo-edicion-aviso-icono {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.geo-edicion-page .geo-edicion-resumen-dato {
+    display: grid;
+    grid-template-rows: auto minmax(28px, auto);
+    align-items: center;
+    justify-items: start;
+    gap: 4px;
+    min-width: 0;
+}
+
+.geo-edicion-page .geo-edicion-resumen-etiqueta {
+    color: #71839a;
+    font-size: 11px;
+    line-height: 16px;
+}
+
+.geo-edicion-page .geo-edicion-resumen-dato strong {
+    color: #17355c;
+    font-size: 13px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+/* Reutiliza .mis-tareas-estado y los colores de tareas.css.
+   El color neutro evita etiquetar como Cancelada un estado desconocido. */
+.geo-edicion-page .geo-edicion-resumen-dato .mis-tareas-estado {
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+}
+
+.geo-edicion-page .geo-edicion-estado-neutro {
+    color: #66788c;
+    background: #f1f4f7;
+}
+
+/* Avisos compactos y coherentes con el resto del sistema. */
+.geo-edicion-page .geo-edicion-aviso {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 20px;
+    border: 1px solid #d9e7f9;
+    border-radius: 10px;
+    padding: 13px 15px;
+    background: #f2f8ff;
+    color: #2d4e76;
+}
+
+.geo-edicion-page .geo-edicion-aviso-icono {
+    flex-shrink: 0;
+    color: #0872db;
+}
+
+.geo-edicion-page .geo-edicion-aviso strong {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 12px;
+}
+
+.geo-edicion-page .geo-edicion-aviso p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* Botones: solo distribución; no modificar los estilos homologados. */
+.geo-edicion-page .geo-edicion-form>.tareas-actions {
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 12px;
+    padding-top: 0;
+    border-top: 0;
+}
+
+@media (max-width: 1200px) {
+    .geo-edicion-page .geo-edicion-resumen-fila {
+        padding: 0 6px;
+        gap: 8px;
+    }
+}
+
+@media (max-width: 850px) {
+    .geo-edicion-page .geo-edicion-resumen-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .geo-edicion-page .geo-edicion-resumen-fila {
+        max-width: none;
+        padding: 0;
+    }
+}
+
+@media (max-width: 1000px) {
+    .geo-edicion-page .geo-edicion-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .geo-edicion-page .geo-edicion-panel-cuerpo {
+        padding: 18px 16px;
+    }
+
+    .geo-edicion-page .geo-edicion-resumen {
+        padding: 14px 16px;
+    }
+
+    .geo-edicion-page .geo-edicion-resumen-fila {
+        justify-content: flex-start;
+    }
+
+    .geo-edicion-page .geo-edicion-dos-columnas {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .geo-edicion-page .geo-edicion-resumen-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .geo-edicion-page .geo-edicion-form>.tareas-actions {
+        flex-wrap: wrap;
+    }
+}
+
+/* Controles compartidos: permitir ajuste dentro de las tarjetas. */
+.geo-edicion-page .tareas-control-icon,
+.geo-edicion-page .ts-wrapper {
+    min-width: 0;
+}
+
+/* Corrección aprobada: desplegar prioridad hacia arriba sin recortes. */
+.geo-edicion-page #idPrioridad+.ts-wrapper .ts-dropdown {
+    top: auto;
+    bottom: calc(100% + 6px);
+    margin-top: 0;
+    z-index: 100;
+}
+
+.geo-edicion-page #idPrioridad+.ts-wrapper.dropdown-active {
+    z-index: 101;
+}
+
+
+/* HU-06: modal de confirmación exclusivo de Editar tarea. */
+.geo-edicion-page .geo-edicion-modal {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(520px, calc(100% - 32px));
+    max-height: calc(100dvh - 32px);
+    box-sizing: border-box;
+    padding: 0;
+    border: 1px solid #dce5ef;
+    border-radius: 16px;
+    background: #fff;
+    color: #17355c;
+    box-shadow: 0 20px 60px rgba(17, 38, 67, .22);
+    overflow: auto;
+}
+
+.geo-edicion-page .geo-edicion-modal::backdrop {
+    background: rgba(15, 32, 54, .48);
+}
+
+.geo-edicion-page .geo-edicion-modal [hidden] {
+    display: none !important;
+}
+
+.geo-edicion-page .geo-edicion-modal-cabecera {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 22px 24px 18px;
+    border-bottom: 1px solid #e6ecf2;
+}
+
+.geo-edicion-page .geo-edicion-modal-icono {
+    display: grid;
+    place-items: center;
+    flex: 0 0 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: #e5f0ff;
+    color: #0872db;
+}
+
+.geo-edicion-page .geo-edicion-modal svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.geo-edicion-page .geo-edicion-modal-titulos {
+    flex: 1;
+    min-width: 0;
+}
+
+.geo-edicion-page .geo-edicion-modal-titulos h2 {
+    margin: 0;
+    font-size: 19px;
+    line-height: 1.35;
+}
+
+.geo-edicion-page .geo-edicion-modal-titulos p {
+    margin: 5px 0 0;
+    color: #71839a;
+    font-size: 12px;
+}
+
+.geo-edicion-page .geo-edicion-modal-cerrar {
+    display: grid;
+    place-items: center;
+    flex: 0 0 32px;
+    height: 32px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: #71839a;
+    cursor: pointer;
+}
+
+.geo-edicion-page .geo-edicion-modal-cerrar:hover {
+    background: #edf3fa;
+}
+
+.geo-edicion-page .geo-edicion-modal-cuerpo {
+    padding: 20px 24px;
+    display: grid;
+    gap: 16px;
+}
+
+.geo-edicion-page .geo-edicion-modal-cuerpo p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.geo-edicion-page .geo-edicion-modal-contexto {
+    display: grid;
+    gap: 8px;
+    padding: 14px 16px;
+    border: 1px solid #e2e9f1;
+    border-radius: 10px;
+    background: #f5f8fc;
+    overflow-wrap: anywhere;
+}
+
+.geo-edicion-page .geo-edicion-modal-contexto>span,
+.geo-edicion-page .geo-edicion-modal-estado>span:first-child {
+    color: #71839a;
+    font-size: 12px;
+}
+
+.geo-edicion-page .geo-edicion-modal-contexto strong {
+    font-size: 14px;
+}
+
+.geo-edicion-page .geo-edicion-modal-estado {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.geo-edicion-page .geo-edicion-modal-datos {
+    display: grid;
+    grid-template-columns: minmax(110px, .9fr) minmax(0, 1.3fr);
+    gap: 9px 12px;
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.geo-edicion-page .geo-edicion-modal-datos dt {
+    color: #71839a;
+}
+
+.geo-edicion-page .geo-edicion-modal-datos dd {
+    margin: 0;
+    font-weight: 600;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.geo-edicion-page .geo-edicion-modal-aviso {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 13px;
+    border: 1px solid #d9e7f9;
+    border-radius: 10px;
+    background: #f2f8ff;
+    color: #2d4e76;
+}
+
+.geo-edicion-page .geo-edicion-modal-aviso svg {
+    flex-shrink: 0;
+    color: #0872db;
+    width: 20px;
+    height: 20px;
+}
+
+.geo-edicion-page .geo-edicion-modal-acciones {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 16px 24px;
+    border-top: 1px solid #e6ecf2;
+}
+
+.geo-edicion-page .geo-edicion-modal-acciones button {
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.geo-edicion-page .geo-edicion-modal[data-accion="DESASIGNAR"] .geo-edicion-modal-icono {
+    background: #fff3d8;
+    color: #a66c08;
+}
+
+.geo-edicion-page .geo-edicion-modal[data-accion="DESASIGNAR"] .geo-edicion-modal-aviso {
+    background: #fff8e9;
+    border-color: #efdfb6;
+    color: #795513;
+}
+
+.geo-edicion-page .geo-edicion-modal[data-accion="DESASIGNAR"] .geo-edicion-modal-aviso svg {
+    color: #a66c08;
+}
+
+.geo-edicion-page .geo-edicion-modal button:focus-visible {
+    outline: 2px solid #0872db;
+    outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+
+    .geo-edicion-page .geo-edicion-modal-cabecera,
+    .geo-edicion-page .geo-edicion-modal-cuerpo,
+    .geo-edicion-page .geo-edicion-modal-acciones {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .geo-edicion-page .geo-edicion-modal-datos {
+        grid-template-columns: 1fr;
+        gap: 4px;
+    }
+
+    .geo-edicion-page .geo-edicion-modal-datos dd {
+        margin-bottom: 8px;
+    }
+}
+
+/* Correcciones visuales confirmadas por el usuario: preservar. */
+.geo-edicion-page .tareas-control-icon:has(> #idPrioridad + .ts-wrapper.dropdown-active)>.tareas-control-icon-left {
+    z-index: 102;
+}
+
+.geo-edicion-page #confirmarModalEdicion {
+    gap: 9px;
+}
+
+.geo-edicion-page #confirmarModalEdicion svg {
+    width: 17px;
+    height: 17px;
+}

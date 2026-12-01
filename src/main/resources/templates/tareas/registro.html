@@ -112,8 +112,11 @@
                             </div>
                         </div>
 
-                        <form th:action="@{/tareas/nueva}" th:object="${tareaForm}" method="post" class="tareas-form">
-
+                        <form id="formRegistroTarea"
+                            th:action="@{/tareas/nueva}"
+                            th:object="${tareaForm}"
+                            method="post"
+                            class="tareas-form">
                             <!-- Errores generales -->
                             <div class="tareas-error-summary" th:if="${#fields.hasGlobalErrors()}" role="alert">
                                 <p th:each="error : ${#fields.globalErrors()}" th:text="${error}">
@@ -280,6 +283,7 @@
     </div>
 
     <script th:src="@{/js/layout.js}"></script>
+    <script th:src="@{/js/formularios-salida.js}" defer></script>
 </body>
 
 </html>

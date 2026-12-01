@@ -12,6 +12,8 @@
     <link rel="stylesheet" th:href="@{/vendor/tom-select/tom-select.css}">
     <link rel="stylesheet" th:href="@{/vendor/flatpickr/flatpickr.min.css}">
     <link rel="stylesheet" th:href="@{/css/tareas.css}">
+    <link rel="stylesheet" th:href="@{/css/tareas-estado.css}">
+    <link rel="stylesheet" th:href="@{/css/tareas-asignacion-modal.css}">
 </head>
 
 <body>
@@ -95,8 +97,8 @@
                             </div>
                         </div>
 
-                        <form th:action="@{/tareas/asignar}" th:object="${asignacionTareaForm}" method="post"
-                            class="tareas-form">
+                        <form id="formAsignacionTarea" th:action="@{/tareas/asignar}" th:object="${asignacionTareaForm}"
+                            method="post" class="tareas-form">
 
                             <!-- ERRORES GENERALES -->
                             <div class="tareas-error-summary" th:if="${#fields.hasGlobalErrors()}" role="alert">
@@ -135,7 +137,9 @@
                                     </svg>
 
                                     <span id="tareaSeleccionada"
-                                        th:text="|#${tareaPreseleccionada.idTarea} - ${tareaPreseleccionada.titulo}|">
+                                        th:text="|#${tareaPreseleccionada.idTarea} - ${tareaPreseleccionada.titulo}|"
+                                        th:attr="data-descripcion=${tareaPreseleccionada.descripcion},
+                                                data-estado=${tareaPreseleccionada.estado.nombre}">
                                         Tarea seleccionada
                                     </span>
                                 </div>
@@ -567,6 +571,10 @@
                         </div>
                     </aside>
                 </div>
+
+                <!-- Modal de confirmacion de asignacion -->
+                <div th:replace="~{fragments/modal-asignacion :: confirmacion}"></div>
+
             </main>
         </div>
     </div>
@@ -580,6 +588,9 @@
     <script th:src="@{/vendor/flatpickr/flatpickr.min.js}"></script>
     <script th:src="@{/vendor/flatpickr/es.js}"></script>
     <script th:src="@{/js/tareas-calendario.js}"></script>
+
+    <script th:src="@{/js/formularios-salida.js}" defer></script>
+    <script th:src="@{/js/tareas-asignacion-modal.js}" defer></script>
 </body>
 
 </html>

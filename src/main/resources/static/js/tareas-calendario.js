@@ -358,7 +358,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     formulario?.addEventListener("submit", (evento) => {
 
-        if (!campo.value) {
+        if (!campo.disabled && !campo.value) {
 
             evento.preventDefault();
 

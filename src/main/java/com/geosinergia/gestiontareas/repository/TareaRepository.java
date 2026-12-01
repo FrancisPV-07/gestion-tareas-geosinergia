@@ -1,10 +1,13 @@
-
 package com.geosinergia.gestiontareas.repository;
 
 import java.util.List;
 import java.util.Optional;
 
+import jakarta.persistence.LockModeType;
 
+import org.springframework.data.jpa.repository.Lock;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 
@@ -47,4 +50,23 @@ public interface TareaRepository
         })
         Optional<Tarea> findByIdTarea(Long idTarea);
 
+        // ==========================================
+        // HU-06: ADMINISTRAR TAREAS
+        // ==========================================
+
+        @EntityGraph(attributePaths = {
+                "estado",
+                "prioridad",
+                "responsable"
+        })
+        List<Tarea> findAllByOrderByFechaCreacionDescIdTareaDesc();
+
+        // ==========================================
+        // BLOQUEO PARA OPERACIONES DE ESCRITURA
+        // ==========================================
+
+        @Lock(LockModeType.PESSIMISTIC_WRITE)
+        @Query("SELECT t FROM Tarea t WHERE t.idTarea = :idTarea")
+        Optional<Tarea> findByIdTareaParaActualizar(
+                @Param("idTarea") Long idTarea);
 }

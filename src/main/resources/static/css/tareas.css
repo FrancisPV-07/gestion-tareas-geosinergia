@@ -1902,13 +1902,15 @@
 }
 
 /* Completada */
-.estado-completada {
+.estado-completada,
+.estado-activo {
     color: #248253;
     background: #e1f5e9;
 }
 
 /* Cancelada */
-.estado-cancelada {
+.estado-cancelada,
+.estado-inactivo {
     color: #b64b4b;
     background: #ffebeb;
 }
@@ -1996,7 +1998,7 @@
    HU-07: ENCABEZADO DE LA TABLA
    ========================================== */
 
-.tareas-page .mis-tareas-table thead th {
+:is(.tareas-page, .geo-colaboradores-lista) .mis-tareas-table thead th {
     background-color: #eaf3ff;
     color: #244f89;
     border-bottom: 1px solid #d5e5f7;
@@ -2017,7 +2019,7 @@
    ========================================== */
 
 /* Separar la tabla de los bordes de la tarjeta */
-.tareas-page .content-card > .table-container {
+:is(.tareas-page .content-card, .geo-colaboradores-lista) > .table-container {
     width: auto;
     margin: 16px 24px 0;
     border-radius: 8px;
@@ -2025,12 +2027,12 @@
 }
 
 /* Mantener la tabla dentro del contenedor */
-.tareas-page .mis-tareas-table {
+:is(.tareas-page, .geo-colaboradores-lista) .mis-tareas-table {
     width: 100%;
 }
 
 /* Separar el contador sin modificar las filas */
-.tareas-page .content-card > .mis-tareas-footer {
+:is(.tareas-page .content-card, .geo-colaboradores-lista) > .mis-tareas-footer {
     margin: 0;
     padding: 26px 24px 22px;
     border-top: none;
@@ -2038,7 +2040,7 @@
 }
 
 /* Mantener el texto en su posicion natural */
-.tareas-page .mis-tareas-footer p {
+:is(.tareas-page, .geo-colaboradores-lista) .mis-tareas-footer p {
     margin: 0;
     transform: none;
 }
@@ -2046,11 +2048,11 @@
 /* Adaptacion para pantallas pequeñas */
 @media (max-width: 600px) {
 
-    .tareas-page .content-card > .table-container {
+    :is(.tareas-page .content-card, .geo-colaboradores-lista) > .table-container {
         margin: 12px 14px 0;
     }
 
-    .tareas-page .content-card > .mis-tareas-footer {
+    :is(.tareas-page .content-card, .geo-colaboradores-lista) > .mis-tareas-footer {
         padding: 22px 14px 20px;
     }
 }
@@ -2301,7 +2303,7 @@
    HU-08: BOTON VER DETALLE EN MIS TAREAS
    ========================================== */
 
-.tareas-page .mis-tareas-ver-detalle {
+:is(.tareas-page, .geo-colaboradores-lista) .mis-tareas-ver-detalle {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -2324,7 +2326,7 @@
     transition: background 0.2s, border-color 0.2s;
 }
 
-.tareas-page .mis-tareas-ver-detalle svg {
+:is(.tareas-page, .geo-colaboradores-lista) .mis-tareas-ver-detalle svg {
     width: 16px;
     height: 16px;
 
@@ -2335,12 +2337,12 @@
     stroke-linejoin: round;
 }
 
-.tareas-page .mis-tareas-ver-detalle:hover {
+:is(.tareas-page, .geo-colaboradores-lista) .mis-tareas-ver-detalle:hover {
     background: #eaf4ff;
     border-color: #a9cbed;
 }
 
-.tareas-page .mis-tareas-ver-detalle:focus-visible {
+:is(.tareas-page, .geo-colaboradores-lista) .mis-tareas-ver-detalle:focus-visible {
     outline: 2px solid #1674dc;
     outline-offset: 2px;
 }
@@ -2369,4 +2371,1061 @@
         padding-left: 0;
         border-left: none;
     }
+}
+
+
+/* ==========================================
+   HU-06: CANCELACION DE TAREA
+   ========================================== */
+
+/* Ventana principal */
+.geo-cancel-dialog {
+    box-sizing: border-box;
+    width: min(470px, calc(100% - 32px));
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+    margin: auto;
+    padding: 0;
+
+    border: 1px solid #dce5ef;
+    border-radius: 13px;
+    background: #fff;
+    color: #17355c;
+
+    box-shadow: 0 20px 55px
+        rgba(17, 45, 87, 0.22);
+}
+
+.geo-cancel-dialog::backdrop {
+    background: rgba(12, 30, 56, 0.48);
+}
+
+.geo-cancel-dialog form {
+    padding: 0;
+}
+
+/* Encabezado */
+.geo-cancel-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 21px 22px 16px;
+    border-bottom: 1px solid #e8edf4;
+}
+
+.geo-cancel-icono {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    width: 42px;
+    height: 42px;
+
+    border-radius: 10px;
+    background: #fff0f0;
+    color: #dc4646;
+}
+
+.geo-cancel-icono svg {
+    width: 25px;
+    height: 25px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.geo-cancel-header-texto {
+    flex: 1;
+    min-width: 0;
+}
+
+.geo-cancel-header h2 {
+    margin: 1px 0 5px;
+    font-size: 17px;
+    color: #132d52;
+}
+
+.geo-cancel-header p {
+    margin: 0;
+    font-size: 11px;
+    line-height: 1.5;
+    color: #7185a0;
+}
+
+/* Botón de cierre */
+.geo-cancel-cerrar {
+    padding: 0 3px;
+    border: none;
+    background: transparent;
+    color: #7c8da3;
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.geo-cancel-cerrar:hover {
+    color: #b64b4b;
+}
+
+/* Recuadro de la tarea */
+.geo-cancel-tarea {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    margin: 16px 22px;
+    padding: 13px 14px;
+
+    border-radius: 9px;
+    background: #f3f6fa;
+}
+
+.geo-cancel-etiqueta {
+    font-size: 10px;
+    font-weight: 600;
+    color: #7386a0;
+}
+
+.geo-cancel-tarea strong {
+    font-size: 12px;
+    line-height: 1.5;
+    color: #17355c;
+}
+
+.geo-cancel-estado-fila {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 4px;
+}
+
+.geo-cancel-estado-fila > span:first-child {
+    font-size: 10px;
+    color: #7185a0;
+}
+
+.geo-cancel-estado-fila .mis-tareas-estado {
+    font-size: 10px;
+}
+
+/* Campo de justificación */
+.geo-cancel-campo {
+    padding: 0 22px;
+}
+
+.geo-cancel-campo label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 11px;
+    font-weight: 650;
+    color: #17355c;
+}
+
+.geo-cancel-obligatorio {
+    color: #d64a4a;
+}
+
+.geo-cancel-campo textarea {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 86px;
+    padding: 11px 12px;
+
+    border: 1px solid #cbd7e4;
+    border-radius: 8px;
+
+    font: inherit;
+    font-size: 12px;
+    line-height: 1.6;
+    resize: vertical;
+}
+
+.geo-cancel-campo textarea:focus {
+    outline: none;
+    border-color: #3285d6;
+    box-shadow: 0 0 0 3px
+        rgba(50, 133, 214, 0.10);
+}
+
+.geo-cancel-campo small {
+    display: block;
+    margin-top: 5px;
+    font-size: 10px;
+    color: #8190a3;
+}
+
+/* Aviso informativo */
+.geo-cancel-aviso {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+
+    margin: 15px 22px;
+    padding: 11px 12px;
+
+    border-radius: 8px;
+    background: #eaf3ff;
+    color: #2868ac;
+}
+
+.geo-cancel-aviso svg {
+    flex-shrink: 0;
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+}
+
+.geo-cancel-aviso p {
+    margin: 0;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+/* Botones */
+.geo-cancel-modal-acciones {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    padding: 14px 22px;
+    border-top: 1px solid #e8edf4;
+}
+
+.geo-cancel-volver,
+.geo-cancel-confirmar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    min-height: 36px;
+    padding: 0 16px;
+
+    border-radius: 7px;
+    font: inherit;
+    font-size: 11px;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+.geo-cancel-volver {
+    border: 1px solid #cbd7e4;
+    background: #fff;
+    color: #344f6d;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+}
+
+/* Mismo efecto visual que Volver al inicio */
+.geo-cancel-volver:hover {
+    background: #eaf4ff;
+    border-color: #a9cbed;
+    color: #124d98;
+}
+
+/* Accesibilidad con teclado */
+.geo-cancel-volver:focus-visible {
+    outline: 2px solid #1674dc;
+    outline-offset: 2px;
+
+    background: #eaf4ff;
+    border-color: #a9cbed;
+}
+
+.geo-cancel-confirmar {
+    border: 1px solid #b64b4b;
+    background: #b64b4b;
+    color: #fff;
+}
+
+.geo-cancel-confirmar:hover {
+    background: #963636;
+}
+
+.geo-cancel-confirmar svg {
+    width: 15px;
+    height: 15px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
+/* Mensajes del resultado */
+.geo-cancel-mensaje {
+    margin-bottom: 20px;
+    padding: 13px 16px;
+    border: 1px solid #d8e3ef;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.geo-cancel-mensaje-exito {
+    color: #24734a;
+    background: #f0faf4;
+}
+
+.geo-cancel-mensaje-error {
+    color: #a53d3d;
+    background: #fff5f5;
+}
+
+/* Pantallas pequeñas */
+@media (max-width: 500px) {
+    .geo-cancel-header {
+        padding: 18px 16px 14px;
+    }
+
+    .geo-cancel-tarea,
+    .geo-cancel-aviso {
+        margin-left: 16px;
+        margin-right: 16px;
+    }
+
+    .geo-cancel-campo {
+        padding: 0 16px;
+    }
+
+    .geo-cancel-modal-acciones {
+        padding: 14px 16px;
+    }
+}
+
+/* ==========================================
+   HU-06: ACCIONES EN CABECERA
+   ========================================== */
+
+/* Encabezado del detalle */
+.geo-detalle-heading {
+    position: relative;
+    z-index: 5;
+    display: block;
+}
+
+/* Fila del título y acciones */
+.geo-detalle-titulo-fila {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.geo-detalle-titulo-fila h1 {
+    margin: 0;
+}
+
+/* Contenedor de acciones */
+.geo-detalle-heading-acciones {
+    position: relative;
+    flex-shrink: 0;
+}
+
+/* Botón Más opciones */
+.geo-opciones-tarea {
+    position: relative;
+}
+
+.geo-opciones-tarea summary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 43px;
+    padding: 0 16px;
+
+    border: 1px solid #cbd7e4;
+    border-radius: 8px;
+    background: #f6faff;
+
+    color: #174a87;
+    font-size: 12px;
+    font-weight: 650;
+    line-height: 1;
+
+    cursor: pointer;
+    list-style: none;
+}
+
+.geo-opciones-tarea summary::-webkit-details-marker {
+    display: none;
+}
+
+.geo-opciones-tarea summary:hover,
+.geo-opciones-tarea[open] summary {
+    background: #eaf4ff;
+    border-color: #a9cbed;
+}
+
+.geo-opciones-tarea summary:focus-visible {
+    outline: 2px solid #0872db;
+    outline-offset: 3px;
+}
+
+/* Iconos del botón */
+.geo-opciones-tarea summary svg {
+    display: block;
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    fill: currentColor;
+}
+
+/* Flecha desplegable */
+.geo-opciones-tarea summary .geo-opciones-flecha {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.2s ease;
+}
+
+.geo-opciones-tarea[open] .geo-opciones-flecha {
+    transform: rotate(180deg);
+}
+
+/* Menú desplegable */
+.geo-opciones-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 30;
+
+    width: 205px;
+    padding: 6px;
+
+    border: 1px solid #dde6f0;
+    border-radius: 10px;
+    background: #fff;
+
+    box-shadow: 0 12px 28px
+        rgba(17, 45, 87, 0.14);
+}
+
+/* Opción Cancelar tarea */
+.geo-opcion-cancelar {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    width: 100%;
+    padding: 11px 12px;
+
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+
+    color: #b64b4b;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+}
+
+.geo-opcion-cancelar:hover,
+.geo-opcion-cancelar:focus-visible {
+    background: #fff0f0;
+}
+
+.geo-opcion-cancelar svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+}
+
+/* Adaptación a pantallas pequeñas */
+@media (max-width: 650px) {
+
+    .geo-detalle-titulo-fila {
+        flex-wrap: wrap;
+        align-items: flex-start;
+    }
+
+    .geo-detalle-heading-acciones {
+        width: 100%;
+    }
+
+    .geo-opciones-tarea summary {
+        box-sizing: border-box;
+        width: 100%;
+    }
+
+    .geo-opciones-menu {
+        width: min(205px, 100%);
+    }
+}
+
+
+/* ==========================================
+   HU-06: REASIGNAR RESPONSABLE
+   ========================================== */
+
+/* Menú: permitir textos más largos */
+.geo-opciones-menu {
+    width: 245px;
+}
+
+/* Opción de reasignación */
+.geo-opcion-reasignar {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    width: 100%;
+    padding: 11px 12px;
+
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+
+    color: #174a87;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+}
+
+.geo-opcion-reasignar:hover,
+.geo-opcion-reasignar:focus-visible {
+    background: #eaf4ff;
+}
+
+.geo-opcion-reasignar svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Separador antes de Cancelar tarea */
+.geo-opciones-separador {
+    height: 1px;
+    margin: 5px 8px;
+    background: #dde6f0;
+}
+
+/* Icono azul del modal */
+.geo-reasignar-dialog .geo-cancel-icono {
+    background: #eaf3ff;
+    color: #2474c5;
+}
+
+/* Separación de campos */
+.geo-reasignar-campo {
+    margin-bottom: 16px;
+}
+
+/* Selector de colaboradores */
+.geo-reasignar-campo select {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 41px;
+    padding: 10px 12px;
+
+    border: 1px solid #cbd7e4;
+    border-radius: 8px;
+    background: #fff;
+
+    color: #17355c;
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.geo-reasignar-campo select:focus {
+    outline: none;
+    border-color: #3285d6;
+    box-shadow: 0 0 0 3px
+        rgba(50, 133, 214, 0.10);
+}
+
+/* Sin colaboradores disponibles */
+.geo-reasignar-sin-candidatos {
+    margin: 9px 0 0;
+    font-size: 11px;
+    line-height: 1.5;
+    color: #b64b4b;
+}
+
+/* Botón principal azul */
+.geo-reasignar-dialog .geo-cancel-confirmar {
+    border-color: #1769bf;
+    background: #1769bf;
+}
+
+.geo-reasignar-dialog .geo-cancel-confirmar:hover {
+    background: #12579f;
+}
+
+.geo-reasignar-dialog .geo-cancel-confirmar:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Pantallas pequeñas */
+@media (max-width: 650px) {
+    .geo-opciones-menu {
+        box-sizing: border-box;
+        width: min(245px, 100%);
+    }
+}
+
+
+/* ==========================================
+   HU-06: DESASIGNAR RESPONSABLE
+   ========================================== */
+
+/* Opción del menú */
+.geo-opcion-desasignar {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    width: 100%;
+    padding: 11px 12px;
+
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+
+    color: #95641e;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+}
+
+.geo-opcion-desasignar:hover,
+.geo-opcion-desasignar:focus-visible {
+    background: #fff3df;
+}
+
+.geo-opcion-desasignar svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Información del responsable y su asignación */
+.geo-desasignar-dato {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.geo-desasignar-dato span {
+    font-size: 10px;
+    color: #7185a0;
+}
+
+.geo-desasignar-dato strong {
+    font-size: 11px;
+    color: #17355c;
+}
+
+/* Icono del modal en tono ámbar */
+.geo-desasignar-dialog .geo-cancel-icono {
+    background: #fff3df;
+    color: #ae751e;
+}
+
+/* Aviso de consecuencias */
+.geo-desasignar-dialog .geo-cancel-aviso {
+    background: #fff8eb;
+    color: #92621e;
+}
+
+/* Botón de confirmación */
+.geo-desasignar-dialog .geo-cancel-confirmar {
+    border-color: #ae751e;
+    background: #ae751e;
+}
+
+.geo-desasignar-dialog .geo-cancel-confirmar:hover {
+    background: #8f5c15;
+    border-color: #8f5c15;
+}
+
+/* Color gris azulado del menú de acciones */
+.geo-opciones-menu {
+    background: #f3f7fc;
+}
+
+/* ==========================================
+   ESTILO UNIFICADO DE BOTONES SECUNDARIOS
+   REGISTRAR / ASIGNAR / EDITAR TAREA
+   ========================================== */
+
+.tareas-page .tareas-cancel {
+    border-color: #cedff5;
+    background: #f6faff;
+    color: #124d98;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.tareas-page .tareas-cancel:hover {
+    background: #eaf4ff;
+    border-color: #a9cbed;
+    color: #124d98;
+}
+
+.tareas-page .tareas-cancel:focus-visible {
+    outline: 2px solid #0872db;
+    outline-offset: 3px;
+    background: #eaf4ff;
+    border-color: #a9cbed;
+}
+
+/* ==========================================
+   EFECTO SUTIL PARA BOTONES SECUNDARIOS
+   MODULO TAREAS
+   ========================================== */
+
+.tareas-page .tareas-cancel,
+.tareas-page .detalle-volver,
+.tareas-page .geo-opciones-tarea summary,
+.tareas-page .geo-cancel-volver {
+    box-shadow: 0 1px 3px rgba(18, 77, 152, 0.04);
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+/* Elevacion discreta al pasar el cursor */
+.tareas-page .tareas-cancel:hover,
+.tareas-page .detalle-volver:hover,
+.tareas-page .geo-opciones-tarea summary:hover,
+.tareas-page .geo-cancel-volver:hover {
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 5px 12px rgba(18, 77, 152, 0.12);
+}
+
+/* Respuesta al presionar */
+.tareas-page .tareas-cancel:active,
+.tareas-page .detalle-volver:active,
+.tareas-page .geo-opciones-tarea summary:active,
+.tareas-page .geo-cancel-volver:active {
+    transform: translateY(0);
+
+    box-shadow:
+        0 1px 3px rgba(18, 77, 152, 0.06);
+}
+
+/* Respetar la preferencia de movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+    .tareas-page .tareas-cancel,
+    .tareas-page .detalle-volver,
+    .tareas-page .geo-opciones-tarea summary,
+    .tareas-page .geo-cancel-volver {
+        transition: none;
+        transform: none;
+    }
+}
+
+/* ==========================================
+   ESTANDAR VISUAL - BOTONES NORMALES
+   MODULO TAREAS
+   ========================================== */
+
+.tareas-page .tareas-submit,
+.tareas-page .tareas-cancel,
+.tareas-page .detalle-volver,
+.tareas-page .geo-opciones-tarea summary,
+.tareas-page .tareas-success-action {
+
+    box-sizing: border-box;
+
+    min-height: 43px;
+    padding: 0 22px;
+
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 650;
+}
+
+/* ==========================================
+   ESTANDAR VISUAL - BOTONES COMPACTOS
+   MODULO TAREAS
+   ========================================== */
+
+:is(.tareas-page, .geo-colaboradores-lista) .mis-tareas-ver-detalle,
+.tareas-page .geo-cancel-volver,
+.tareas-page .geo-cancel-confirmar {
+
+    box-sizing: border-box;
+
+    min-height: 36px;
+    padding: 0 14px;
+
+    border-radius: 7px;
+
+    font-size: 12px;
+    font-weight: 650;
+}
+
+/* ==========================================
+   EFECTO UNIFICADO - BOTON VER DETALLE
+   VISTA MIS TAREAS
+   ========================================== */
+
+:is(.tareas-page, .geo-colaboradores-lista) .mis-tareas-ver-detalle {
+    box-shadow: 0 1px 3px rgba(18, 77, 152, 0.04);
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+/* Elevacion y sombra suave */
+:is(.tareas-page, .geo-colaboradores-lista) .mis-tareas-ver-detalle:hover {
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 5px 12px rgba(18, 77, 152, 0.12);
+}
+
+/* Respuesta al hacer clic */
+:is(.tareas-page, .geo-colaboradores-lista) .mis-tareas-ver-detalle:active {
+    transform: translateY(0);
+
+    box-shadow:
+        0 1px 3px rgba(18, 77, 152, 0.06);
+}
+
+/* Accesibilidad */
+@media (prefers-reduced-motion: reduce) {
+    :is(.tareas-page, .geo-colaboradores-lista) .mis-tareas-ver-detalle {
+        transition: none;
+        transform: none;
+    }
+}
+
+/* ==========================================
+   HU-06: EFECTOS DE BOTONES DE CONFIRMACION
+   REASIGNAR / DESASIGNAR / CANCELAR
+   ========================================== */
+
+/* Estilo base para las tres confirmaciones */
+.tareas-page .geo-cancel-confirmar {
+    --geo-sombra-confirmar: rgba(182, 75, 75, 0.22);
+    --geo-foco-confirmar: #b64b4b;
+
+    box-shadow:
+        0 2px 5px rgba(182, 75, 75, 0.10);
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+/* Reasignar: sombra azul */
+.tareas-page .geo-reasignar-dialog .geo-cancel-confirmar {
+    --geo-sombra-confirmar: rgba(23, 105, 191, 0.22);
+    --geo-foco-confirmar: #1769bf;
+}
+
+/* Desasignar: sombra ámbar */
+.tareas-page .geo-desasignar-dialog .geo-cancel-confirmar {
+    --geo-sombra-confirmar: rgba(174, 117, 30, 0.22);
+    --geo-foco-confirmar: #ae751e;
+}
+
+/* Elevacion sutil */
+.tareas-page .geo-cancel-confirmar:hover:not(:disabled) {
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 6px 14px var(--geo-sombra-confirmar);
+}
+
+/* Respuesta al hacer clic */
+.tareas-page .geo-cancel-confirmar:active:not(:disabled) {
+    transform: translateY(0);
+
+    box-shadow:
+        0 2px 5px var(--geo-sombra-confirmar);
+}
+
+/* Enfoque accesible con teclado */
+.tareas-page .geo-cancel-confirmar:focus-visible {
+    outline: 2px solid var(--geo-foco-confirmar);
+    outline-offset: 3px;
+}
+
+/* Sin animacion cuando esta deshabilitado */
+.tareas-page .geo-cancel-confirmar:disabled {
+    transform: none;
+    box-shadow: none;
+    cursor: not-allowed;
+}
+
+/* Accesibilidad: reducir movimiento */
+@media (prefers-reduced-motion: reduce) {
+    .tareas-page .geo-cancel-confirmar {
+        transition: none;
+        transform: none;
+    }
+}
+
+/* =====================================================
+   HU-06: BOTÓN EDITAR TAREA EN DETALLE
+   ===================================================== */
+
+.geo-detalle-heading-acciones {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+/* Botón Editar tarea */
+.geo-detalle-btn-editar {
+    box-sizing: border-box;
+    min-height: 43px;
+    padding: 0 18px;
+    font-size: 12px;
+    gap: 9px;
+    white-space: nowrap;
+}
+
+.geo-detalle-btn-editar svg {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+}
+
+.geo-detalle-btn-editar:focus-visible {
+    outline: 2px solid #0872db;
+    outline-offset: 3px;
+}
+
+/* Adaptación a pantallas pequeñas */
+@media (max-width: 650px) {
+
+    .geo-detalle-heading-acciones {
+        flex-wrap: wrap;
+        width: 100%;
+    }
+
+    .geo-detalle-btn-editar,
+    .geo-detalle-heading-acciones .geo-opciones-tarea {
+        flex: 1 1 145px;
+        width: auto;
+    }
+}
+
+/* =====================================================
+   HU-06: ADMINISTRAR TAREAS
+   ===================================================== */
+
+/* Encabezado del listado general */
+.geo-administrar-card-heading
+.mis-tareas-card-heading-text {
+    min-width: 0;
+    flex: 1;
+}
+
+/* Botón Registrar tarea */
+.geo-administrar-registrar {
+    flex-shrink: 0;
+    margin-left: auto;
+    white-space: nowrap;
+}
+
+/* Estado En revisión - HU-09 */
+.geo-administrar-page
+.mis-tareas-estado.estado-revision {
+    background: #eee7fc;
+    color: #7850b6;
+}
+
+.geo-administrar-page
+.estado-revision::before {
+    background: #7850b6;
+}
+
+/* Adaptación a pantallas pequeñas */
+@media (max-width: 700px) {
+
+    .geo-administrar-card-heading {
+        flex-wrap: wrap;
+    }
+
+    .geo-administrar-registrar {
+        width: 100%;
+        margin-left: 0;
+        box-sizing: border-box;
+    }
+}
+
+/* =====================================================
+   IDENTIFICADOR COMPARTIDO: DETALLE Y EDICIÓN DE TAREA
+   ===================================================== */
+
+.tareas-page .geo-tarea-titulo {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.tareas-page .geo-tarea-identificador {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 11px;
+    border: 1px solid #d5e1ef;
+    border-radius: 7px;
+    background: #e5edf7;
+    color: #486587;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: normal;
+    white-space: nowrap;
 }

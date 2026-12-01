@@ -1,0 +1,271 @@
+.geo-colaborador-modal {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(520px, calc(100% - 32px));
+    max-height: calc(100dvh - 32px);
+    box-sizing: border-box;
+    padding: 0;
+    border: 1px solid #dce5ef;
+    border-radius: 16px;
+    background: #fff;
+    color: #17355c;
+    box-shadow: 0 20px 60px rgba(17, 38, 67, .22);
+    overflow: auto;
+}
+
+.geo-colaborador-modal::backdrop {
+    background: rgba(15, 32, 54, .48);
+}
+
+.geo-colaborador-modal [hidden] {
+    display: none !important;
+}
+
+.geo-colaborador-modal-cabecera {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 22px 24px 18px;
+    border-bottom: 1px solid #e6ecf2;
+}
+
+.geo-colaborador-modal-icono {
+    display: grid;
+    place-items: center;
+    flex: 0 0 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: #e5f0ff;
+    color: #0872db;
+}
+
+.geo-colaborador-modal svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.geo-colaborador-modal-titulos {
+    flex: 1;
+    min-width: 0;
+}
+
+.geo-colaborador-modal-titulos h2 {
+    margin: 0;
+    font-size: 19px;
+    line-height: 1.35;
+}
+
+.geo-colaborador-modal-titulos p {
+    margin: 5px 0 0;
+    color: #71839a;
+    font-size: 12px;
+}
+
+.geo-colaborador-modal-cerrar {
+    display: grid;
+    place-items: center;
+    flex: 0 0 32px;
+    height: 32px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: #71839a;
+    cursor: pointer;
+}
+
+.geo-colaborador-modal-cerrar:hover {
+    background: #edf3fa;
+}
+
+.geo-colaborador-modal-cuerpo {
+    padding: 20px 24px;
+    display: grid;
+    gap: 16px;
+}
+
+.geo-colaborador-modal-cuerpo p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.geo-colaborador-modal-contexto {
+    display: grid;
+    gap: 8px;
+    padding: 14px 16px;
+    border: 1px solid #e2e9f1;
+    border-radius: 10px;
+    background: #f5f8fc;
+    overflow-wrap: anywhere;
+}
+
+.geo-colaborador-modal-contexto>span,
+.geo-colaborador-modal-estado>span:first-child {
+    color: #71839a;
+    font-size: 12px;
+}
+
+.geo-colaborador-modal-contexto strong {
+    font-size: 14px;
+}
+
+.geo-colaborador-modal-estado {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.geo-colaborador-modal-datos {
+    display: grid;
+    grid-template-columns: minmax(110px, .9fr) minmax(0, 1.3fr);
+    gap: 9px 12px;
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.geo-colaborador-modal-datos dt {
+    color: #71839a;
+}
+
+.geo-colaborador-modal-datos dd {
+    margin: 0;
+    font-weight: 600;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.geo-colaborador-modal-aviso {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 13px;
+    border: 1px solid #d9e7f9;
+    border-radius: 10px;
+    background: #f2f8ff;
+    color: #2d4e76;
+}
+
+.geo-colaborador-modal-aviso svg {
+    flex-shrink: 0;
+    color: #0872db;
+    width: 20px;
+    height: 20px;
+}
+
+.geo-colaborador-modal-acciones {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 16px 24px;
+    border-top: 1px solid #e6ecf2;
+}
+
+.geo-colaborador-modal-acciones button {
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.geo-colaborador-modal[data-accion="DESACTIVAR"] .geo-colaborador-modal-icono {
+    background: #fff3d8;
+    color: #a66c08;
+}
+
+.geo-colaborador-modal[data-accion="DESACTIVAR"] .geo-colaborador-modal-aviso {
+    background: #fff8e9;
+    border-color: #efdfb6;
+    color: #795513;
+}
+
+.geo-colaborador-modal[data-accion="DESACTIVAR"] .geo-colaborador-modal-aviso svg {
+    color: #a66c08;
+}
+
+.geo-colaborador-modal button:focus-visible {
+    outline: 2px solid #0872db;
+    outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+
+    .geo-colaborador-modal-cabecera,
+    .geo-colaborador-modal-cuerpo,
+    .geo-colaborador-modal-acciones {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .geo-colaborador-modal-datos {
+        grid-template-columns: 1fr;
+        gap: 4px;
+    }
+
+    .geo-colaborador-modal-datos dd {
+        margin-bottom: 8px;
+    }
+}
+
+
+/* Variantes de acceso y botones homologados. */
+.geo-colaborador-modal[data-accion="ACTIVAR"] .geo-colaborador-modal-icono {
+    background: #e7f6ee;
+    color: #248355;
+}
+
+.geo-colaborador-modal[data-accion="ACTIVAR"] .geo-colaborador-modal-aviso {
+    background: #f0faf4;
+    border-color: #cce7d7;
+    color: #287648;
+}
+
+.geo-colaborador-modal[data-accion="ACTIVAR"] .geo-colaborador-modal-aviso svg {
+    color: #248355;
+}
+
+.geo-colaborador-modal-estado #modalColaboradorFlecha {
+    width: 16px;
+    height: 16px;
+    color: #71839a;
+}
+
+.geo-colaborador-modal-acciones .button-secondary,
+.geo-colaborador-modal-acciones .button-primary {
+    min-width: 0;
+    min-height: 42px;
+    padding: 0 18px;
+    font-size: 13px;
+}
+
+.geo-colaborador-modal-acciones .button-secondary {
+    background: #f5f9ff;
+    color: #124d98;
+    border: 1px solid #c7dafa;
+}
+
+.geo-colaborador-modal-acciones .button-secondary:hover {
+    background: #eaf2ff;
+}
+
+.geo-colaborador-modal-acciones #confirmarModalColaborador {
+    gap: 9px;
+}
+
+.geo-colaborador-modal-acciones #confirmarModalColaborador svg {
+    width: 17px;
+    height: 17px;
+}
+
+.geo-colaborador-modal-acciones button:disabled {
+    cursor: not-allowed;
+    opacity: .65;
+    transform: none;
+}

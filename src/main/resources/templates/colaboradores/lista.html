@@ -8,6 +8,8 @@
     <!-- Layout general -->
     <link rel="stylesheet" th:href="@{/css/layout.css}">
     <!-- Estilos propios de colaboradores -->
+    <link rel="stylesheet" th:href="@{/css/layout.css}">
+    <link rel="stylesheet" th:href="@{/css/tareas.css}">
     <link rel="stylesheet" th:href="@{/css/colaboradores.css}">
 </head>
 
@@ -112,24 +114,27 @@
                 <!-- ==================================================
                  TARJETA
                  ================================================== -->
-                <section class="content-card">
+                <section class="content-card geo-colaboradores-lista">
                     <!-- CABECERA -->
-                    <div class="card-heading">
-                        <div>
-                            <h2>
-                                Colaboradores registrados
-                            </h2>
+                    <div class="mis-tareas-card-heading">
+
+                        <div class="mis-tareas-card-icon">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <circle cx="9" cy="7" r="3" />
+                                <path d="M3 21v-3a6 6 0 0 1 12 0v3" />
+                                <path d="M16 4a3 3 0 0 1 0 6" />
+                                <path d="M17 14a5 5 0 0 1 4 5v2" />
+                            </svg>
+                        </div>
+
+                        <div class="mis-tareas-card-heading-text">
+                            <h2>Colaboradores registrados</h2>
 
                             <p>
-                                Usuarios con rol de colaborador
-                                disponibles actualmente.
+                                Consulta la información y el estado de los colaboradores.
                             </p>
                         </div>
 
-                        <span class="total-records" th:text="${#lists.size(colaboradores)
-                        + ' registrados'}">
-                            0 registrados
-                        </span>
                     </div>
 
                     <!-- ==================================================
@@ -160,7 +165,7 @@
                      TABLA
                      ================================================== -->
                     <div class="table-container" th:unless="${#lists.isEmpty(colaboradores)}">
-                        <table class="data-table">
+                        <table class="data-table mis-tareas-table">
                             <thead>
                                 <tr>
                                     <th>
@@ -179,7 +184,7 @@
                                         Estado
                                     </th>
 
-                                    <th class="column-actions">
+                                    <th>
                                         Acciones
                                     </th>
                                 </tr>
@@ -225,22 +230,20 @@
 
                                     <!-- ESTADO -->
                                     <td>
-                                        <span class="status" th:classappend="${colaborador.activo}
-                                    ? ' status-active'
-                                    : ' status-inactive'">
-                                            <span class="status-dot"></span>
-
-                                            <span th:text="${colaborador.activo}
-                                        ? 'Activo'
-                                        : 'Inactivo'">
-                                                Activo
-                                            </span>
+                                        <span class="mis-tareas-estado"
+                                            th:classappend="${colaborador.activo}
+                                                ? ' estado-activo'
+                                                : ' estado-inactivo'"
+                                            th:text="${colaborador.activo}
+                                                ? 'Activo'
+                                                : 'Inactivo'">
+                                            Activo
                                         </span>
                                     </td>
 
                                     <!-- ACCIONES -->
-                                    <td class="column-actions">
-                                        <a class="button-edit" th:href="@{/colaboradores/{id}/editar(
+                                    <td>
+                                        <a class="mis-tareas-ver-detalle" th:href="@{/colaboradores/{id}/editar(
                                     id=${colaborador.idUsuario})}">
                                             <svg viewBox="0 0 24 24" aria-hidden="true">
                                                 <path d="M12 20h9" />
@@ -256,6 +259,22 @@
                                 </tr>
                             </tbody>
                         </table>
+                    </div>
+
+                    <!-- Contador inferior de colaboradores -->
+                    <div class="mis-tareas-footer"
+                        th:unless="${#lists.isEmpty(colaboradores)}">
+
+                        <p th:text="${#lists.size(colaboradores) == 1
+            ? 'Mostrando 1 de 1 colaborador registrado'
+            : 'Mostrando ' + #lists.size(colaboradores)
+            + ' de ' + #lists.size(colaboradores)
+            + ' colaboradores registrados'}">
+
+                            Mostrando 6 de 6 colaboradores registrados
+
+                        </p>
+
                     </div>
                 </section>
             </main>

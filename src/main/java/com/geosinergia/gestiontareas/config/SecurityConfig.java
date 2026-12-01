@@ -7,6 +7,7 @@ import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.http.HttpMethod;
 
 @Configuration
 public class SecurityConfig {
@@ -37,13 +38,46 @@ public class SecurityConfig {
 
                         .requestMatchers(
                                 "/tareas/nueva",
-                                "/tareas/asignar"
+                                "/tareas/asignar",
+                                "/tareas/administrar"
                         ).hasRole("COORDINADOR")
 
                         .requestMatchers("/tareas/mis-tareas")
                         .hasRole("COLABORADOR")
 
                         .requestMatchers("/tareas/*/detalle")
+                        .hasAnyRole("COORDINADOR", "COLABORADOR")
+
+                        // HU-06: EDITAR TAREA
+                        .requestMatchers("/tareas/*/editar")
+                        .hasRole("COORDINADOR")
+
+                        .requestMatchers(HttpMethod.POST, "/tareas/*/cancelar")
+                        .hasRole("COORDINADOR")
+
+                        .requestMatchers(
+                                HttpMethod.POST,
+                                "/tareas/*/reasignar")
+                        .hasRole("COORDINADOR")
+
+                        .requestMatchers(HttpMethod.POST, "/tareas/*/desasignar")
+                        .hasRole("COORDINADOR")
+
+                        // HU-09: TRANSICIONES DE ESTADO
+                        .requestMatchers(HttpMethod.POST,
+                                "/tareas/*/iniciar",
+                                "/tareas/*/enviar-revision")
+                        .hasRole("COLABORADOR")
+
+                        .requestMatchers(HttpMethod.POST,
+                                "/tareas/*/aprobar",
+                                "/tareas/*/devolver")
+                        .hasRole("COORDINADOR")
+
+                        // HU-10: REGISTRAR OBSERVACIONES
+                        .requestMatchers(
+                                HttpMethod.POST,
+                                "/tareas/*/observaciones")
                         .hasAnyRole("COORDINADOR", "COLABORADOR")
 
                         .anyRequest()

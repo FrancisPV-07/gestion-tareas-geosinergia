@@ -7,6 +7,8 @@
     <title>Editar colaborador | Geosinergia</title>
     <link rel="stylesheet" th:href="@{/css/layout.css}">
     <link rel="stylesheet" th:href="@{/css/colaboradores.css}">
+    <link rel="stylesheet" th:href="@{/css/formularios-cambios.css}">
+    <link rel="stylesheet" th:href="@{/css/colaboradores-edicion.css}">
 </head>
 
 <body>
@@ -109,7 +111,11 @@
                         <!-- FORMULARIO -->
                         <form th:action="@{/colaboradores/{id}/editar(id=${idUsuario})}"
                             th:object="${colaboradorEditForm}" method="post" class="collaborator-form"
-                            id="collaboratorEditForm">
+                            id="collaboratorEditForm" th:attr="data-original-nombres=${colaboradorOriginal.nombres},
+                                    data-original-apellidos=${colaboradorOriginal.apellidos},
+                                    data-original-correo=${colaboradorOriginal.correo},
+                                    data-original-cargo=${colaboradorOriginal.cargo ?: ''},
+                                    data-original-activo=${colaboradorOriginal.activo ? 'true' : 'false'}">
                             <div class="form-grid">
                                 <!-- NOMBRES -->
                                 <div class="form-group">
@@ -302,13 +308,31 @@
                                 </div>
                             </div>
 
+                            <div id="estadoCambiosColaborador" class="geo-form-cambios" role="status"
+                                aria-live="polite">
+
+                                <svg data-icono-sin-cambios viewBox="0 0 24 24" aria-hidden="true">
+                                    <circle cx="12" cy="12" r="9" />
+                                    <path d="M12 11v5M12 7h.01" />
+                                </svg>
+
+                                <svg data-icono-con-cambios viewBox="0 0 24 24" aria-hidden="true" hidden>
+                                    <path d="M13 3H5v18h14v-9M13 3v6h6M10 17l2-5 7-7 3 3-7 7-5 2Z" />
+                                </svg>
+
+                                <span data-texto-cambios>
+                                    No se han realizado cambios.
+                                </span>
+                            </div>
+
                             <!-- ACCIONES -->
                             <div class="form-actions">
                                 <a th:href="@{/colaboradores}" class="button-secondary">
                                     Cancelar
                                 </a>
 
-                                <button type="submit" class="button-primary submit-button">
+                                <button type="submit" class="button-primary submit-button geo-form-guardar"
+                                    id="guardarEdicionColaborador" disabled>
                                     <svg viewBox="0 0 24 24" aria-hidden="true">
                                         <path d="M5 4h12l2 2v14H5z" />
 
@@ -425,6 +449,9 @@
                         </div>
                     </aside>
                 </div>
+
+                <div th:replace="~{colaboradores/modal-edicion :: confirmarEdicion}"></div>
+
             </main>
         </div>
     </div>
@@ -432,6 +459,9 @@
     <!-- SCRIPTS -->
     <script th:src="@{/js/layout.js}"></script>
     <script th:src="@{/js/colaboradores.js}"></script>
+    <script th:src="@{/js/formularios-cambios.js}"></script>
+    <script th:src="@{/js/colaboradores-edicion.js}"></script>
+    <script th:src="@{/js/formularios-salida.js}" defer></script>
 </body>
 
 </html>

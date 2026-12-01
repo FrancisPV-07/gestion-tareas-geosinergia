@@ -1,6 +1,9 @@
 /* =========================================================
    CONFIGURACIÓN GENERAL
    ========================================================= */
+@import url("./formularios-salida.css");
+@import url("./sesion-salida.css");
+
 * {
     box-sizing: border-box;
     margin: 0;
