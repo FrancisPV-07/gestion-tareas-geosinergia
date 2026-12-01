@@ -12,6 +12,7 @@
     <link rel="stylesheet" th:href="@{/css/tareas.css}">
     <link rel="stylesheet" th:href="@{/css/tareas-estado.css}">
     <link rel="stylesheet" th:href="@{/css/tareas-historial.css}">
+    <link rel="stylesheet" th:href="@{/css/tareas-observaciones.css}">
 </head>
 
 <body>
@@ -440,6 +441,9 @@
 
                 <!-- HU-09: Seguimiento y revisión de la tarea -->
                 <div th:replace="~{fragments/tarea-estado :: acciones}"></div>
+
+                <!-- Observaciones de la tarea -->
+                <div th:replace="~{fragments/tarea-observaciones :: observaciones}"></div>
 
                 <!-- Historial de actividad -->
                 <div th:replace="~{fragments/tarea-historial :: historial}"></div>
@@ -934,6 +938,7 @@
     <script th:src="@{/js/layout.js}"></script>
     <script th:src="@{/vendor/tom-select/tom-select.complete.min.js}"></script>
     <script th:src="@{/js/tareas-selects.js}"></script>
+    <script th:src="@{/js/tareas-observaciones.js}" defer></script>
 
 </body>
 

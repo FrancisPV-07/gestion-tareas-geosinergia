@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<body>
+    <details th:fragment="observaciones" class="geo-historial geo-observaciones" th:open="${abrirObservaciones == true}"
+        id="observacionesTarea">
+        <summary class="geo-historial-cabecera">
+            <div class="tareas-card-icon geo-historial-icono">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M20 11.5a8 8 0 0 1-8.5 8L4 21l1.5-5A8.5 8.5 0 1 1 20 11.5Z" />
+                    <path d="M8 10h8M8 14h5" />
+                </svg>
+            </div>
+            <div class="geo-historial-titulos">
+                <h2>Observaciones de la tarea <span class="geo-historial-contador"
+                        th:text="${#lists.size(resumenObservaciones.observaciones())}">0</span></h2>
+                <p
+                    th:text="${resumenObservaciones.puedeRegistrar() ? 'Registra y consulta comentarios relacionados con la tarea.' : 'Consulta los comentarios registrados en la tarea.'}">
+                    Registra y consulta comentarios relacionados con la tarea.</p>
+            </div>
+            <svg class="geo-historial-flecha" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+            </svg>
+        </summary>
+        <div class="geo-observaciones-cuerpo">
+            <form th:if="${resumenObservaciones.puedeRegistrar()}" id="formNuevaObservacion" method="post"
+                th:action="@{/tareas/{id}/observaciones(id=${tarea.idTarea})}">
+                <label class="geo-observaciones-subtitulo" for="contenidoObservacion">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 4h16v13H9l-5 4V4Z M12 7v7M8.5 10.5h7" />
+                    </svg> Nueva observación
+                </label>
+                <textarea id="contenidoObservacion" name="contenido" rows="3" maxlength="500" required
+                    placeholder="Escribe una observación sobre la tarea..."
+                    aria-describedby="contadorObservacion"></textarea>
+                <div class="geo-observaciones-acciones">
+                    <small id="contadorObservacion">0 / 500 caracteres</small>
+                    <button type="submit" id="guardarObservacion" class="geo-observaciones-guardar" disabled>
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M5 3h12l4 4v14H3V3h2ZM7 3v7h10V3M7 21v-7h10v7" />
+                        </svg> Guardar observación
+                    </button>
+                </div>
+            </form>
+            <div th:if="${!resumenObservaciones.puedeRegistrar()}" class="geo-observaciones-lectura">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 11v5M12 7h.01" />
+                </svg>
+                <span>La tarea se encuentra en modo de solo consulta. No se pueden registrar nuevas
+                    observaciones.</span>
+            </div>
+            <div class="geo-observaciones-listado"
+                th:classappend="${resumenObservaciones.puedeRegistrar() ? 'geo-observaciones-separado' : ''}">
+                <div class="geo-observaciones-listado-cabecera">
+                    <h3 class="geo-observaciones-subtitulo"><svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M4 4h16v13H9l-5 4V4ZM8 8h8M8 12h6" />
+                        </svg> Observaciones registradas</h3>
+                    <small th:unless="${#lists.isEmpty(resumenObservaciones.observaciones())}">Más recientes
+                        primero</small>
+                </div>
+                <p class="geo-historial-vacio" th:if="${#lists.isEmpty(resumenObservaciones.observaciones())}">Aún no
+                    hay observaciones registradas para esta tarea.</p>
+                <div class="geo-observaciones-lista" th:unless="${#lists.isEmpty(resumenObservaciones.observaciones())}"
+                    tabindex="0" role="region" aria-label="Listado de observaciones">
+                    <article class="geo-observacion" th:each="entrada : ${resumenObservaciones.observaciones()}">
+                        <div class="geo-observacion-avatar" aria-hidden="true" th:text="${entrada.iniciales()}">DA</div>
+                        <div class="geo-observacion-cuerpo">
+                            <div class="geo-observacion-cabecera">
+                                <strong th:text="${entrada.autor()}">Autor</strong>
+                                <span class="geo-observacion-fecha" th:text="${entrada.fecha()}">Fecha</span>
+                            </div>
+                            <span class="geo-observacion-rol" th:text="${entrada.rol()}">Rol</span>
+                            <p class="geo-observacion-texto" th:text="${entrada.contenido()}">Contenido</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </div>
+        <dialog th:if="${resumenObservaciones.puedeRegistrar()}" id="modalConfirmarObservacion"
+            class="geo-estado-modal geo-estado-azul" aria-labelledby="tituloConfirmarObservacion">
+            <div class="geo-estado-modal-cabecera">
+                <div class="geo-estado-modal-icono"><svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 4h16v13H9l-5 4V4ZM8 9h8M8 13h5" />
+                    </svg></div>
+                <div class="geo-estado-modal-titulos">
+                    <h2 id="tituloConfirmarObservacion">Confirmar observación</h2>
+                    <p>Registro de observaciones</p>
+                </div>
+                <button type="button" class="geo-estado-modal-cerrar" data-cerrar-observacion aria-label="Cerrar"><svg
+                        viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="m6 6 12 12M18 6 6 18" />
+                    </svg></button>
+            </div>
+            <div class="geo-estado-modal-cuerpo">
+                <div class="geo-estado-modal-contexto"><span>Tarea</span><strong
+                        th:text="${tarea.titulo}">Título</strong></div>
+                <p>¿Deseas guardar esta observación?</p>
+                <div class="geo-observaciones-previa" id="previaObservacion"></div>
+                <div class="geo-estado-modal-aviso"><svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9" />
+                        <path d="M12 11v5M12 7h.01" />
+                    </svg>
+                    <p>Una vez registrada, la observación no podrá editarse ni eliminarse.</p>
+                </div>
+            </div>
+            <div class="geo-estado-modal-acciones">
+                <button type="button" class="tareas-cancel" data-cerrar-observacion>Volver</button>
+                <button type="button" class="tareas-submit geo-estado-modal-confirmar" id="confirmarObservacion"><svg
+                        viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="m5 12 4 4L19 6" />
+                    </svg> Confirmar</button>
+            </div>
+        </dialog>
+    </details>
+</body>
+
+</html>

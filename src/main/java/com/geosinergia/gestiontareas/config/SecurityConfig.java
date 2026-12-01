@@ -74,6 +74,12 @@ public class SecurityConfig {
                                 "/tareas/*/devolver")
                         .hasRole("COORDINADOR")
 
+                        // HU-10: REGISTRAR OBSERVACIONES
+                        .requestMatchers(
+                                HttpMethod.POST,
+                                "/tareas/*/observaciones")
+                        .hasAnyRole("COORDINADOR", "COLABORADOR")
+
                         .anyRequest()
                         .authenticated()
                 )

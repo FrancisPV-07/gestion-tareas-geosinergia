@@ -22,6 +22,7 @@ import com.geosinergia.gestiontareas.dto.TareaForm;
 import com.geosinergia.gestiontareas.dto.EdicionTareaForm;
 import com.geosinergia.gestiontareas.service.TareaService;
 import com.geosinergia.gestiontareas.service.HistorialConsultaService;
+import com.geosinergia.gestiontareas.service.ObservacionService;
 import com.geosinergia.gestiontareas.entity.Tarea;
 
 import jakarta.validation.Valid;
@@ -34,13 +35,16 @@ public class TareaController {
 
         private final TareaService tareaService;
         private final HistorialConsultaService historialConsultaService;
+        private final ObservacionService observacionService;
 
         public TareaController(
                 TareaService tareaService,
-                HistorialConsultaService historialConsultaService) {
+                HistorialConsultaService historialConsultaService,
+                ObservacionService observacionService) {
 
         this.tareaService = tareaService;
         this.historialConsultaService = historialConsultaService;
+        this.observacionService = observacionService;
         }
 
         // ==========================================
@@ -342,6 +346,12 @@ public class TareaController {
 
                 // Enviar la informacion a la vista
                 model.addAttribute("tarea", tarea);
+
+                model.addAttribute(
+                        "resumenObservaciones",
+                        observacionService.consultar(
+                                idTarea,
+                                authentication.getName()));
 
                 model.addAttribute(
                         "historialActividad",
@@ -737,6 +747,47 @@ public class TareaController {
                 }
 
                 return "redirect:/tareas/" + idTarea + "/detalle";
+        }
+
+        // ==========================================
+        // HU-10: REGISTRAR OBSERVACIONES
+        // ==========================================
+
+        @PostMapping("/{idTarea}/observaciones")
+        public String registrarObservacion(
+                @PathVariable Long idTarea,
+                @RequestParam(name = "contenido", required = false)
+                String contenido,
+                Authentication authentication,
+                RedirectAttributes redirectAttributes) {
+
+        try {
+                observacionService.registrar(
+                        idTarea,
+                        contenido,
+                        authentication.getName());
+
+                redirectAttributes.addFlashAttribute(
+                        "exito",
+                        "Observación registrada correctamente.");
+
+        } catch (NoSuchElementException e) {
+
+                throw new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "La tarea solicitada no existe.");
+
+        } catch (IllegalArgumentException e) {
+
+                redirectAttributes.addFlashAttribute(
+                        "error",
+                        e.getMessage());
+        }
+
+        redirectAttributes.addFlashAttribute(
+                "abrirObservaciones", true);
+
+        return "redirect:/tareas/" + idTarea + "/detalle";
         }
 
 }

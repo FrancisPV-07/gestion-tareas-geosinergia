@@ -1,0 +1,268 @@
+/* HU-10: conserva la cabecera del historial; contenido vertical. */
+.geo-observaciones-cuerpo {
+    border-top: 1px solid #e6ecf2;
+    padding: 20px 24px;
+}
+
+.geo-observaciones-cuerpo form {
+    margin: 0;
+    display: grid;
+    gap: 9px;
+}
+
+.geo-observaciones-subtitulo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 650;
+    margin: 0;
+    color: #17355c;
+}
+
+.geo-observaciones .geo-observaciones-subtitulo svg {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    color: #1769bf;
+}
+
+.geo-observaciones textarea {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 90px;
+    resize: vertical;
+    padding: 12px 14px;
+    border: 1px solid #cbd7e4;
+    border-radius: 8px;
+    background: #fff;
+    color: #17355c;
+    font: inherit;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.geo-observaciones textarea::placeholder {
+    color: #8495a9;
+}
+
+.geo-observaciones textarea:focus {
+    outline: 2px solid #b5d3f7;
+    border-color: #1769bf;
+}
+
+.geo-observaciones-acciones,
+.geo-observaciones-listado-cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.geo-observaciones-acciones small,
+.geo-observaciones-listado-cabecera small {
+    font-size: 12px;
+    color: #71839a;
+}
+
+.tareas-page .geo-observaciones-guardar {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 43px;
+    padding: 0 18px;
+    border: 1px solid #1769bf;
+    border-radius: 8px;
+    background: #1769bf;
+    color: #fff;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+/* Efectos homologados con .tareas-submit del modulo Tareas. */
+.tareas-page .geo-observaciones-guardar {
+    transition: transform 0.2s ease, box-shadow 0.2s ease,
+        filter 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.tareas-page .geo-observaciones-guardar:not(:disabled) {
+    box-shadow: 0 7px 17px rgba(7, 94, 191, 0.18);
+}
+
+.tareas-page .geo-observaciones-guardar:not(:disabled):hover {
+    background: #12579f;
+    border-color: #12579f;
+    transform: translateY(-1px);
+    filter: brightness(1.04);
+    box-shadow: 0 10px 22px rgba(7, 94, 191, 0.23);
+}
+
+.tareas-page .geo-observaciones-guardar:not(:disabled):active {
+    transform: translateY(0);
+    filter: brightness(0.98);
+    box-shadow: 0 3px 8px rgba(7, 94, 191, 0.16);
+}
+
+.tareas-page .geo-observaciones-guardar:disabled {
+    background: #e1eaf5;
+    color: #748ba5;
+    border-color: #dce5ef;
+    cursor: not-allowed;
+    transform: none;
+    filter: none;
+    box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tareas-page .geo-observaciones-guardar {
+        transition: none;
+    }
+
+    .tareas-page .geo-observaciones-guardar:not(:disabled):hover,
+    .tareas-page .geo-observaciones-guardar:not(:disabled):active {
+        transform: none;
+    }
+}
+
+.geo-observaciones .geo-observaciones-guardar svg {
+    width: 17px;
+    height: 17px;
+}
+
+.geo-observaciones-guardar:focus-visible,
+.geo-observaciones-lista:focus-visible {
+    outline: 2px solid #0872db;
+    outline-offset: 3px;
+}
+
+.geo-observaciones-separado {
+    border-top: 1px solid #e6ecf2;
+    margin-top: 18px;
+    padding-top: 18px;
+}
+
+.geo-observaciones-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 360px;
+    overflow-y: auto;
+    margin-top: 12px;
+    padding: 1px;
+}
+
+.geo-observacion {
+    box-sizing: border-box;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+    flex-shrink: 0;
+    padding: 13px 14px;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    background: #f7f9fc;
+}
+
+.geo-observacion-avatar {
+    display: grid;
+    place-items: center;
+    flex: 0 0 34px;
+    height: 34px;
+    background: #e1edfc;
+    color: #1769bf;
+    font-size: 12px;
+    font-weight: 650;
+    border-radius: 50%;
+}
+
+.geo-observacion-cuerpo {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.geo-observacion-cabecera {
+    display: flex;
+    justify-content: space-between;
+    gap: 6px 12px;
+    align-items: baseline;
+    flex-wrap: wrap;
+}
+
+.geo-observacion-cabecera strong {
+    font-size: 13px;
+    color: #17355c;
+    font-weight: 650;
+}
+
+.geo-observacion-fecha,
+.geo-observacion-rol {
+    color: #71839a;
+    font-size: 11px;
+}
+
+.geo-observacion-rol {
+    display: block;
+    margin-top: 3px;
+}
+
+.geo-observacion-texto {
+    margin: 9px 0 0;
+    font-size: 13px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    color: #344f6d;
+}
+
+.geo-observaciones-lectura {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    color: #486587;
+    background: #f4f7fb;
+    border: 1px solid #e1e8f1;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 12px;
+    line-height: 1.5;
+    margin-bottom: 18px;
+}
+
+.geo-observaciones .geo-observaciones-lectura svg {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+}
+
+.geo-observaciones-previa {
+    box-sizing: border-box;
+    width: 100%;
+    max-height: 180px;
+    overflow: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: 13px;
+    line-height: 1.6;
+    padding: 12px;
+    border: 1px solid #e1e8f1;
+    background: #f4f7fb;
+    border-radius: 8px;
+    color: #344f6d;
+}
+
+@media (max-width: 650px) {
+    .geo-observaciones-cuerpo {
+        padding: 16px;
+    }
+
+    .geo-observacion {
+        padding: 11px;
+        gap: 9px;
+    }
+}
