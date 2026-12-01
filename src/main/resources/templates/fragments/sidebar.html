@@ -73,17 +73,13 @@
         </a>
 
         <!-- HU-06: ADMINISTRAR TAREAS -->
-        <a th:if="${rolUsuario == 'COORDINADOR'}"
-            th:href="@{/tareas/administrar}"
-            class="nav-item"
-            th:classappend="${activeSection == 'tareas-administrar'} ? ' active' : ''"
-            title="Administrar tareas">
+        <a th:if="${rolUsuario == 'COORDINADOR'}" th:href="@{/tareas/administrar}" class="nav-item"
+            th:classappend="${activeSection == 'tareas-administrar'} ? ' active' : ''" title="Administrar tareas">
 
             <span class="nav-icon">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <rect x="4" y="3" width="16"
-                        height="18" rx="2"/>
-                    <path d="m8 12 2 2 5-5"/>
+                    <rect x="4" y="3" width="16" height="18" rx="2" />
+                    <path d="m8 12 2 2 5-5" />
                 </svg>
             </span>
 
@@ -153,7 +149,7 @@
          CERRAR SESIÓN
          ================================================== -->
     <div class="sidebar-footer">
-        <form th:action="@{/logout}" method="post" class="sidebar-logout-form">
+        <form th:action="@{/logout}" method="post" class="sidebar-logout-form" data-confirmar-logout>
             <button type="submit" class="sidebar-logout">
                 <span class="sidebar-logout-icon">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -172,4 +168,5 @@
             </button>
         </form>
     </div>
+    <script th:src="@{/js/sesion-salida.js}" defer></script>
 </aside>

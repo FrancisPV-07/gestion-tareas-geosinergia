@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<body>
+    <dialog th:fragment="confirmacion" id="modalConfirmarAsignacion"
+        class="geo-estado-modal geo-estado-azul geo-asignacion-modal" aria-labelledby="tituloConfirmarAsignacion">
+        <div class="geo-estado-modal-cabecera">
+            <div class="geo-estado-modal-icono" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                    <circle cx="9" cy="7" r="3" />
+                    <path d="M3 20v-2a6 6 0 0 1 12 0v2M19 9v6M16 12h6" />
+                </svg>
+            </div>
+            <div class="geo-estado-modal-titulos">
+                <h2 id="tituloConfirmarAsignacion">Confirmar asignación</h2>
+                <p>Asignación de responsable</p>
+            </div>
+            <button type="button" class="geo-estado-modal-cerrar" data-cerrar-asignacion aria-label="Cerrar"><svg
+                    viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="m6 6 12 12M18 6 6 18" />
+                </svg></button>
+        </div>
+        <div class="geo-estado-modal-cuerpo">
+            <div class="geo-estado-modal-contexto geo-asignacion-resumen">
+                <div class="geo-asignacion-resumen-cabecera">
+                    <span class="geo-asignacion-etiqueta" id="resumenAsignacionId">Tarea</span>
+                    <span class="mis-tareas-estado estado-pendiente" id="resumenAsignacionEstado">Pendiente</span>
+                </div>
+                <strong id="resumenAsignacionTitulo"></strong>
+                <span class="geo-asignacion-etiqueta">Descripción</span>
+                <p class="geo-asignacion-descripcion" id="resumenAsignacionDescripcion"></p>
+                <div class="geo-asignacion-datos">
+                    <span class="geo-asignacion-etiqueta">Datos de asignación</span>
+                    <div class="geo-asignacion-dato">
+                        <span><svg viewBox="0 0 24 24" aria-hidden="true">
+                                <circle cx="12" cy="7" r="3" />
+                                <path d="M5 21v-2a7 7 0 0 1 14 0v2" />
+                            </svg> Responsable</span>
+                        <strong id="resumenAsignacionResponsable"></strong>
+                    </div>
+                    <div class="geo-asignacion-dato">
+                        <span><svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M5 21V3m0 1h14l-3 5 3 5H5" />
+                            </svg> Prioridad</span>
+                        <strong id="resumenAsignacionPrioridad" class="geo-asignacion-prioridad"></strong>
+                    </div>
+                    <div class="geo-asignacion-dato">
+                        <span><svg viewBox="0 0 24 24" aria-hidden="true">
+                                <rect x="3" y="5" width="18" height="16" rx="2" />
+                                <path d="M7 3v4M17 3v4M3 10h18" />
+                            </svg> Fecha límite</span>
+                        <strong id="resumenAsignacionFecha"></strong>
+                    </div>
+                </div>
+            </div>
+            <p>¿Deseas confirmar la asignación de esta tarea?</p>
+            <div class="geo-estado-modal-aviso">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 11v5M12 7h.01" />
+                </svg>
+                <p>La asignación quedará registrada en el historial de actividad.</p>
+            </div>
+        </div>
+        <div class="geo-estado-modal-acciones">
+            <button type="button" class="tareas-cancel" data-cerrar-asignacion autofocus>Volver</button>
+            <button type="button" class="tareas-submit geo-estado-modal-confirmar" id="confirmarAsignacion"><svg
+                    viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="m5 12 4 4L19 6" />
+                </svg> Confirmar</button>
+        </div>
+    </dialog>
+</body>
+
+</html>

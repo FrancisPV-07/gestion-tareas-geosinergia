@@ -25,6 +25,7 @@ import com.geosinergia.gestiontareas.entity.Observacion;
 import com.geosinergia.gestiontareas.entity.Rol;
 import com.geosinergia.gestiontareas.entity.Tarea;
 import com.geosinergia.gestiontareas.entity.Usuario;
+import com.geosinergia.gestiontareas.entity.TipoObservacion;
 import com.geosinergia.gestiontareas.repository.ObservacionRepository;
 import com.geosinergia.gestiontareas.repository.TareaRepository;
 import com.geosinergia.gestiontareas.repository.UsuarioRepository;
@@ -77,13 +78,24 @@ class ObservacionServiceTest {
         autenticar("COLABORADOR");
         estado(nombreEstado);
         bloquearTarea();
+
         servicio.registrar(ID, "  Observación válida.  ", CORREO);
-        ArgumentCaptor<Observacion> captor = ArgumentCaptor.forClass(Observacion.class);
+
+        ArgumentCaptor<Observacion> captor =
+                ArgumentCaptor.forClass(Observacion.class);
+
         verify(observacionRepository).save(captor.capture());
+
         assertSame(actor, captor.getValue().getUsuario());
         assertSame(tarea, captor.getValue().getTarea());
         assertEquals("Observación válida.", captor.getValue().getContenido());
+
+        // Validar tipo de observacion
+        assertEquals(TipoObservacion.GENERAL,
+                captor.getValue().getTipoObservacion());
+
         assertEquals(nombreEstado, tarea.getEstado().getNombre());
+
         verify(tareaRepository, never()).save(any());
         verifyNoInteractions(tareaService);
     }
@@ -93,10 +105,19 @@ class ObservacionServiceTest {
         autenticar("COORDINADOR");
         tarea.setResponsable(null);
         bloquearTarea();
+
         servicio.registrar(ID, "a".repeat(500), CORREO);
-        ArgumentCaptor<Observacion> captor = ArgumentCaptor.forClass(Observacion.class);
+
+        ArgumentCaptor<Observacion> captor =
+                ArgumentCaptor.forClass(Observacion.class);
+
         verify(observacionRepository).save(captor.capture());
+
         assertEquals(500, captor.getValue().getContenido().length());
+
+        // Validar tipo de observacion
+        assertEquals(TipoObservacion.GENERAL,
+                captor.getValue().getTipoObservacion());
     }
 
     @ParameterizedTest

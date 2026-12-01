@@ -15,15 +15,24 @@ import jakarta.persistence.EntityManager;
 
 @SpringBootTest
 class TareaRevisionIntegracionTest {
-    @Autowired private TareaService tareaService;
-    @Autowired private TareaRepository tareaRepository;
-    @Autowired private UsuarioRepository usuarioRepository;
-    @Autowired private PrioridadRepository prioridadRepository;
-    @Autowired private HistorialTareaRepository historialRepository;
-    @Autowired private ObservacionRepository observacionRepository;
-    @Autowired private EntityManager entityManager;
+    @Autowired
+    private TareaService tareaService;
+    @Autowired
+    private TareaRepository tareaRepository;
+    @Autowired
+    private UsuarioRepository usuarioRepository;
+    @Autowired
+    private PrioridadRepository prioridadRepository;
+    @Autowired
+    private HistorialTareaRepository historialRepository;
+    @Autowired
+    private ObservacionRepository observacionRepository;
+    @Autowired
+    private EntityManager entityManager;
 
-    @Test @Transactional @Rollback
+    @Test
+    @Transactional
+    @Rollback
     void flujoCompletoConDevolucionYReenvio() {
         Usuario coordinador = usuarioActivo("COORDINADOR");
         Usuario colaborador = usuarioActivo("COLABORADOR");
@@ -41,13 +50,23 @@ class TareaRevisionIntegracionTest {
         verificarEstado(id, "En proceso");
         tareaService.enviarTareaRevision(id, correoColab);
         verificarEstado(id, "En revisión");
+
         tareaService.devolverTarea(id, "Corregir informe", correoCoord);
         verificarEstado(id, "En proceso");
-        List<Observacion> obs = observacionRepository.findByTarea_IdTareaOrderByFechaRegistroDescIdObservacionDesc(id);
+
+        List<Observacion> obs = observacionRepository
+                .findByTarea_IdTareaOrderByFechaRegistroDescIdObservacionDesc(id);
+
         assertEquals(1, obs.size());
         assertEquals("Corregir informe", obs.get(0).getContenido());
+
+        // Validar persistencia del tipo de observacion
+        assertEquals(TipoObservacion.DEVOLUCION,
+                obs.get(0).getTipoObservacion());
+
         assertEquals(idCoord, obs.get(0).getUsuario().getIdUsuario());
         assertNotNull(obs.get(0).getFechaRegistro());
+
         tareaService.enviarTareaRevision(id, correoColab);
         verificarEstado(id, "En revisión");
         tareaService.aprobarTarea(id, correoCoord);
@@ -66,14 +85,18 @@ class TareaRevisionIntegracionTest {
         verificarEvento(eventos.get(4), idColab, "Pendiente", "En proceso", null);
         assertEquals(1, observacionRepository.findByTarea_IdTareaOrderByFechaRegistroDescIdObservacionDesc(id).size());
     }
+
     private Usuario usuarioActivo(String rol) {
         return usuarioRepository.findByRol_NombreOrderByApellidosAsc(rol).stream()
                 .filter(u -> Boolean.TRUE.equals(u.getActivo())).findFirst().orElseThrow();
     }
+
     private void verificarEstado(Long id, String estado) {
-        entityManager.flush(); entityManager.clear();
+        entityManager.flush();
+        entityManager.clear();
         assertEquals(estado, tareaRepository.findByIdTarea(id).orElseThrow().getEstado().getNombre());
     }
+
     private void verificarEvento(HistorialTarea e, Long actor, String origen, String destino, String motivo) {
         assertEquals("CAMBIO_ESTADO", e.getTipoEvento());
         assertEquals(actor, e.getUsuarioActor().getIdUsuario());

@@ -70,7 +70,23 @@
                                 <strong th:text="${entrada.autor()}">Autor</strong>
                                 <span class="geo-observacion-fecha" th:text="${entrada.fecha()}">Fecha</span>
                             </div>
-                            <span class="geo-observacion-rol" th:text="${entrada.rol()}">Rol</span>
+                            <div class="geo-observacion-metadatos"
+                                th:classappend="${entrada.tipo() == 'DEVOLUCION'
+                                    ? 'geo-observacion-metadatos-devolucion' : ''}">
+
+                                <span class="geo-observacion-rol" th:text="${entrada.rol()}">Rol</span>
+
+                                <span class="geo-observacion-tipo" th:if="${entrada.tipo() == 'DEVOLUCION'}">
+
+                                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3" />
+                                    </svg>
+
+                                    Devolución para corrección
+
+                                </span>
+
+                            </div>
                             <p class="geo-observacion-texto" th:text="${entrada.contenido()}">Contenido</p>
                         </div>
                     </article>

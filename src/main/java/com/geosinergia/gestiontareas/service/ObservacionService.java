@@ -14,6 +14,8 @@ import org.springframework.transaction.annotation.Transactional;
 import com.geosinergia.gestiontareas.entity.Observacion;
 import com.geosinergia.gestiontareas.entity.Tarea;
 import com.geosinergia.gestiontareas.entity.Usuario;
+import com.geosinergia.gestiontareas.entity.TipoObservacion;
+
 import com.geosinergia.gestiontareas.repository.ObservacionRepository;
 import com.geosinergia.gestiontareas.repository.TareaRepository;
 import com.geosinergia.gestiontareas.repository.UsuarioRepository;
@@ -90,6 +92,7 @@ public class ObservacionService {
         observacion.setTarea(tarea);
         observacion.setUsuario(actor);
         observacion.setContenido(texto);
+        observacion.setTipoObservacion(TipoObservacion.GENERAL);
         observacionRepository.save(observacion);
         // No modificar estado ni generar evento administrativo.
     }
@@ -109,8 +112,10 @@ public class ObservacionService {
         return new Entrada(observacion.getIdObservacion(),
                 autor.getNombres() + " " + autor.getApellidos(),
                 inicial(autor.getNombres()) + inicial(autor.getApellidos()),
-                rolVisible, observacion.getFechaRegistro().format(FECHA_HORA),
-                observacion.getContenido());
+                rolVisible,
+                observacion.getFechaRegistro().format(FECHA_HORA),
+                observacion.getContenido(),
+                observacion.getTipoObservacion().name());
     }
 
     private static String inicial(String texto) {
@@ -120,6 +125,12 @@ public class ObservacionService {
     }
 
     public record Resumen(boolean puedeRegistrar, List<Entrada> observaciones) {}
-    public record Entrada(Long id, String autor, String iniciales, String rol,
-            String fecha, String contenido) {}
+    public record Entrada(
+            Long id,
+            String autor,
+            String iniciales,
+            String rol,
+            String fecha,
+            String contenido,
+            String tipo) {}
 }

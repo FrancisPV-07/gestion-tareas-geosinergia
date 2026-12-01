@@ -71,18 +71,32 @@ class TareaServiceRevisionTest {
         comprobarCambio(t, u, "En revisión", "Completada", null);
         assertSame(responsable, t.getResponsable()); verifyNoInteractions(observacionRepository);
     }
-    @Test void coordinadorDevuelveConObservacion() {
+    @Test
+    void coordinadorDevuelveConObservacion() {
         Usuario u = usuario(1, "COORDINADOR", true);
         Usuario responsable = usuario(2, "COLABORADOR", true);
-        Tarea t = preparar(u, responsable, "En revisión"); prepararDestino(t, "En proceso");
+
+        Tarea t = preparar(u, responsable, "En revisión");
+        prepararDestino(t, "En proceso");
+
         tareaService.devolverTarea(10L, "  Corregir informe  ", CORREO);
+
         comprobarCambio(t, u, "En revisión", "En proceso", "Corregir informe");
+
         assertSame(responsable, t.getResponsable());
-        ArgumentCaptor<Observacion> captor = ArgumentCaptor.forClass(Observacion.class);
+
+        ArgumentCaptor<Observacion> captor =
+                ArgumentCaptor.forClass(Observacion.class);
+
         verify(observacionRepository).save(captor.capture());
+
         assertSame(t, captor.getValue().getTarea());
         assertSame(u, captor.getValue().getUsuario());
         assertEquals("Corregir informe", captor.getValue().getContenido());
+
+        // Validar tipo de observacion
+        assertEquals(TipoObservacion.DEVOLUCION,
+                captor.getValue().getTipoObservacion());
     }
     @Test void otroColaboradorNoEnvia() {
         Usuario u = usuario(3, "COLABORADOR", true);

@@ -14,6 +14,7 @@ import org.springframework.test.annotation.Rollback;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.geosinergia.gestiontareas.entity.Usuario;
+import com.geosinergia.gestiontareas.entity.TipoObservacion;
 import com.geosinergia.gestiontareas.repository.HistorialTareaRepository;
 import com.geosinergia.gestiontareas.repository.ObservacionRepository;
 import com.geosinergia.gestiontareas.repository.PrioridadRepository;
@@ -61,11 +62,20 @@ class ObservacionIntegracionTest {
         assertEquals(2, resumen.observaciones().size());
         var ultima = resumen.observaciones().get(0);
         assertEquals("Segunda observación", ultima.contenido());
+
+        // Validar tipo de la observacion del colaborador
+        assertEquals(TipoObservacion.GENERAL.name(), ultima.tipo());
+
         assertEquals("Colaborador", ultima.rol());
         assertEquals(colaborador.getNombres() + " " + colaborador.getApellidos(), ultima.autor());
         assertNotNull(ultima.fecha());
         assertTrue(ultima.id() > resumen.observaciones().get(1).id());
         assertEquals("Primera observación", resumen.observaciones().get(1).contenido());
+
+        // Validar tipo de la observacion del coordinador
+        assertEquals(TipoObservacion.GENERAL.name(),
+                resumen.observaciones().get(1).tipo());
+
         assertEquals("Coordinador", resumen.observaciones().get(1).rol());
         assertEquals(resumen, observacionService.consultar(id, colaborador.getCorreo()));
         assertEquals(colaborador.getIdUsuario(), observacionRepository

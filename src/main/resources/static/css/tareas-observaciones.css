@@ -266,3 +266,42 @@
         gap: 9px;
     }
 }
+
+/* Identificación del tipo de observación */
+
+.geo-observacion-metadatos {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.geo-observacion-tipo {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 8px;
+    border: 1px solid #f0d8aa;
+    border-radius: 6px;
+    background: #fff1d8;
+    color: #976515;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.geo-observacion-tipo svg {
+    width: 13px;
+    height: 13px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+}
+/* Separacion adicional exclusiva para devoluciones */
+
+.geo-observacion-metadatos-devolucion {
+    margin-top: 6px;
+}

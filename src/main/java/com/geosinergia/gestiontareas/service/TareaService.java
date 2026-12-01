@@ -17,6 +17,7 @@ import com.geosinergia.gestiontareas.entity.Prioridad;
 import com.geosinergia.gestiontareas.entity.Tarea;
 import com.geosinergia.gestiontareas.entity.Usuario;
 import com.geosinergia.gestiontareas.entity.Observacion;
+import com.geosinergia.gestiontareas.entity.TipoObservacion;
 
 import com.geosinergia.gestiontareas.repository.EstadoTareaRepository;
 import com.geosinergia.gestiontareas.repository.PrioridadRepository;
@@ -1253,6 +1254,7 @@ public class TareaService {
                         observacion.setTarea(actualizada);
                         observacion.setUsuario(actor);
                         observacion.setContenido(observacionDevolucion);
+                        observacion.setTipoObservacion(TipoObservacion.DEVOLUCION);
                         observacionRepository.save(observacion);
                 }
 

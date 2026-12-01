@@ -1,0 +1,38 @@
+/* Cierre de sesión: reutilizar el modal de cambios pendientes. */
+.geo-logout-modal [hidden] {
+    display: none !important;
+}
+
+.geo-logout-modal:not(.geo-logout-con-cambios) .geo-salida-icono {
+    background: #e7f2ff;
+    color: #1769bf;
+}
+
+.geo-logout-modal:not(.geo-logout-con-cambios) .geo-salida-aviso {
+    background: #f2f8ff;
+    border-color: #d9e7f9;
+    color: #486587;
+}
+
+.geo-logout-modal:not(.geo-logout-con-cambios) .geo-salida-aviso svg {
+    color: #1769bf;
+}
+
+.geo-logout-modal:not(.geo-logout-con-cambios) .geo-salida-confirmar {
+    background: #1769bf;
+    border-color: #1769bf;
+    box-shadow: 0 2px 5px rgba(23, 105, 191, .12);
+}
+
+.geo-logout-modal:not(.geo-logout-con-cambios) .geo-salida-confirmar:not(:disabled):hover {
+    background: #12579f;
+    border-color: #12579f;
+    box-shadow: 0 6px 14px rgba(23, 105, 191, .22);
+}
+
+.geo-logout-modal .geo-salida-confirmar:disabled {
+    opacity: .65;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}

@@ -1902,13 +1902,15 @@
 }
 
 /* Completada */
-.estado-completada {
+.estado-completada,
+.estado-activo {
     color: #248253;
     background: #e1f5e9;
 }
 
 /* Cancelada */
-.estado-cancelada {
+.estado-cancelada,
+.estado-inactivo {
     color: #b64b4b;
     background: #ffebeb;
 }
@@ -1996,7 +1998,7 @@
    HU-07: ENCABEZADO DE LA TABLA
    ========================================== */
 
-.tareas-page .mis-tareas-table thead th {
+:is(.tareas-page, .geo-colaboradores-lista) .mis-tareas-table thead th {
     background-color: #eaf3ff;
     color: #244f89;
     border-bottom: 1px solid #d5e5f7;
@@ -2017,7 +2019,7 @@
    ========================================== */
 
 /* Separar la tabla de los bordes de la tarjeta */
-.tareas-page .content-card > .table-container {
+:is(.tareas-page .content-card, .geo-colaboradores-lista) > .table-container {
     width: auto;
     margin: 16px 24px 0;
     border-radius: 8px;
@@ -2025,12 +2027,12 @@
 }
 
 /* Mantener la tabla dentro del contenedor */
-.tareas-page .mis-tareas-table {
+:is(.tareas-page, .geo-colaboradores-lista) .mis-tareas-table {
     width: 100%;
 }
 
 /* Separar el contador sin modificar las filas */
-.tareas-page .content-card > .mis-tareas-footer {
+:is(.tareas-page .content-card, .geo-colaboradores-lista) > .mis-tareas-footer {
     margin: 0;
     padding: 26px 24px 22px;
     border-top: none;
@@ -2038,7 +2040,7 @@
 }
 
 /* Mantener el texto en su posicion natural */
-.tareas-page .mis-tareas-footer p {
+:is(.tareas-page, .geo-colaboradores-lista) .mis-tareas-footer p {
     margin: 0;
     transform: none;
 }
@@ -2046,11 +2048,11 @@
 /* Adaptacion para pantallas pequeñas */
 @media (max-width: 600px) {
 
-    .tareas-page .content-card > .table-container {
+    :is(.tareas-page .content-card, .geo-colaboradores-lista) > .table-container {
         margin: 12px 14px 0;
     }
 
-    .tareas-page .content-card > .mis-tareas-footer {
+    :is(.tareas-page .content-card, .geo-colaboradores-lista) > .mis-tareas-footer {
         padding: 22px 14px 20px;
     }
 }
@@ -2301,7 +2303,7 @@
    HU-08: BOTON VER DETALLE EN MIS TAREAS
    ========================================== */
 
-.tareas-page .mis-tareas-ver-detalle {
+:is(.tareas-page, .geo-colaboradores-lista) .mis-tareas-ver-detalle {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -2324,7 +2326,7 @@
     transition: background 0.2s, border-color 0.2s;
 }
 
-.tareas-page .mis-tareas-ver-detalle svg {
+:is(.tareas-page, .geo-colaboradores-lista) .mis-tareas-ver-detalle svg {
     width: 16px;
     height: 16px;
 
@@ -2335,12 +2337,12 @@
     stroke-linejoin: round;
 }
 
-.tareas-page .mis-tareas-ver-detalle:hover {
+:is(.tareas-page, .geo-colaboradores-lista) .mis-tareas-ver-detalle:hover {
     background: #eaf4ff;
     border-color: #a9cbed;
 }
 
-.tareas-page .mis-tareas-ver-detalle:focus-visible {
+:is(.tareas-page, .geo-colaboradores-lista) .mis-tareas-ver-detalle:focus-visible {
     outline: 2px solid #1674dc;
     outline-offset: 2px;
 }
@@ -3187,7 +3189,7 @@
    MODULO TAREAS
    ========================================== */
 
-.tareas-page .mis-tareas-ver-detalle,
+:is(.tareas-page, .geo-colaboradores-lista) .mis-tareas-ver-detalle,
 .tareas-page .geo-cancel-volver,
 .tareas-page .geo-cancel-confirmar {
 
@@ -3207,7 +3209,7 @@
    VISTA MIS TAREAS
    ========================================== */
 
-.tareas-page .mis-tareas-ver-detalle {
+:is(.tareas-page, .geo-colaboradores-lista) .mis-tareas-ver-detalle {
     box-shadow: 0 1px 3px rgba(18, 77, 152, 0.04);
 
     transition:
@@ -3219,7 +3221,7 @@
 }
 
 /* Elevacion y sombra suave */
-.tareas-page .mis-tareas-ver-detalle:hover {
+:is(.tareas-page, .geo-colaboradores-lista) .mis-tareas-ver-detalle:hover {
     transform: translateY(-1px);
 
     box-shadow:
@@ -3227,7 +3229,7 @@
 }
 
 /* Respuesta al hacer clic */
-.tareas-page .mis-tareas-ver-detalle:active {
+:is(.tareas-page, .geo-colaboradores-lista) .mis-tareas-ver-detalle:active {
     transform: translateY(0);
 
     box-shadow:
@@ -3236,7 +3238,7 @@
 
 /* Accesibilidad */
 @media (prefers-reduced-motion: reduce) {
-    .tareas-page .mis-tareas-ver-detalle {
+    :is(.tareas-page, .geo-colaboradores-lista) .mis-tareas-ver-detalle {
         transition: none;
         transform: none;
     }
