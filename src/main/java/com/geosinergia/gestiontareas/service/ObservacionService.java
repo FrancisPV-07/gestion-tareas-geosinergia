@@ -98,7 +98,11 @@ public class ObservacionService {
     }
 
     private static boolean permiteRegistro(Tarea tarea) {
-        return tarea.getEstado() != null && ESTADOS_REGISTRABLES.contains(tarea.getEstado().getNombre());
+        return tarea.getEstado() != null
+                && Boolean.FALSE.equals(
+                        tarea.getEstado().getEsFinal())
+                && ESTADOS_REGISTRABLES.contains(
+                        tarea.getEstado().getNombre());
     }
 
     private static Entrada convertir(Observacion observacion) {
