@@ -56,8 +56,11 @@ class ObservacionServiceTest {
     }
 
     private void estado(String nombre) {
-        EstadoTarea estado = mock(EstadoTarea.class);
-        lenient().when(estado.getNombre()).thenReturn(nombre);
+        EstadoTarea estado = new EstadoTarea();
+        estado.setNombre(nombre);
+        estado.setEsFinal(
+                "Completada".equals(nombre)
+                || "Cancelada".equals(nombre));
         tarea.setEstado(estado);
     }
 
@@ -208,5 +211,19 @@ class ObservacionServiceTest {
         var resumen = servicio.consultar(ID, CORREO);
         assertFalse(resumen.puedeRegistrar());
         assertTrue(resumen.observaciones().isEmpty());
+    }
+
+    @Test
+    void impideRegistroCuandoElEstadoEsFinal() {
+        autenticar("COORDINADOR");
+        estado("Pendiente");
+        tarea.getEstado().setEsFinal(true);
+        bloquearTarea();
+
+        assertThrows(IllegalArgumentException.class,
+                () -> servicio.registrar(
+                        ID, "Comentario", CORREO));
+
+        verifyNoInteractions(observacionRepository);
     }
 }

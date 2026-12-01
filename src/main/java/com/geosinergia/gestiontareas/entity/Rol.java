@@ -23,6 +23,9 @@ public class Rol {
     @Column(name = "descripcion", length = 150)
     private String descripcion;
 
+    @Column(name = "activo", nullable = false)
+    private Boolean activo = true;
+
     public Long getIdRol() {
         return idRol;
     }
@@ -45,5 +48,13 @@ public class Rol {
 
     public void setDescripcion(String descripcion) {
         this.descripcion = descripcion;
+    }
+
+    public Boolean getActivo() {
+        return activo;
+    }
+
+    public void setActivo(Boolean activo) {
+        this.activo = activo;
     }
 }

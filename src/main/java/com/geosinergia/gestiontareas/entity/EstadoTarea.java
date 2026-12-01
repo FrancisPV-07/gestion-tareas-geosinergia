@@ -1,4 +1,3 @@
-
 package com.geosinergia.gestiontareas.entity;
 
 import jakarta.persistence.Column;
@@ -23,6 +22,9 @@ public class EstadoTarea {
     @Column(name = "descripcion", length = 150)
     private String descripcion;
 
+    @Column(name = "es_final", nullable = false)
+    private Boolean esFinal = false;
+
     public Long getIdEstado() {
         return idEstado;
     }
@@ -45,5 +47,13 @@ public class EstadoTarea {
 
     public void setDescripcion(String descripcion) {
         this.descripcion = descripcion;
+    }
+
+    public Boolean getEsFinal() {
+        return esFinal;
+    }
+
+    public void setEsFinal(Boolean esFinal) {
+        this.esFinal = esFinal;
     }
 }

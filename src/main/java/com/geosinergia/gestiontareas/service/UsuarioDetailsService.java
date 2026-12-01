@@ -28,11 +28,17 @@ public class UsuarioDetailsService implements UserDetailsService {
                 .orElseThrow(() -> new UsernameNotFoundException(
                         "Usuario no encontrado."));
 
+        boolean usuarioActivo = Boolean.TRUE.equals(
+                usuario.getActivo());
+
+        boolean rolActivo = Boolean.TRUE.equals(
+                usuario.getRol().getActivo());
+
         return User.builder()
                 .username(usuario.getCorreo())
                 .password(usuario.getPasswordHash())
                 .roles(usuario.getRol().getNombre())
-                .disabled(!Boolean.TRUE.equals(usuario.getActivo()))
+                .disabled(!usuarioActivo || !rolActivo)
                 .build();
     }
 }
