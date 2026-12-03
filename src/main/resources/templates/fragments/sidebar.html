@@ -1,4 +1,14 @@
-<aside class="sidebar" xmlns:th="http://www.thymeleaf.org" th:fragment="sidebar(activeSection)">
+<aside id="appSidebar" class="sidebar"
+       xmlns:th="http://www.thymeleaf.org"
+       th:fragment="sidebar(activeSection)">
+
+    <!-- Cerrar menú lateral en dispositivos móviles -->
+    <button type="button"
+            id="sidebarMobileClose"
+            class="sidebar-mobile-close"
+            aria-label="Cerrar menú lateral">
+        &times;
+    </button>
 
     <!-- ==================================================
          LOGO

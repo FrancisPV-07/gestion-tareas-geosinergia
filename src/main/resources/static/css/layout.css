@@ -756,6 +756,14 @@ a.nav-item:hover {
 }
 
 /* =========================================================
+   CONTROLES DEL SIDEBAR MÓVIL
+   ========================================================= */
+.sidebar-mobile-close,
+.sidebar-backdrop {
+    display: none;
+}
+
+/* =========================================================
    RESPONSIVE
    ========================================================= */
 @media (max-width: 1100px) {
@@ -790,69 +798,6 @@ a.nav-item:hover {
 }
 
 @media (max-width: 850px) {
-    .app-layout {
-        grid-template-columns: 84px minmax(0, 1fr);
-    }
-
-    .sidebar {
-        padding:
-            25px 10px;
-    }
-
-    .sidebar-brand {
-        padding: 0;
-        justify-content: center;
-    }
-
-    .sidebar-logo-full {
-        display: none;
-    }
-
-    .sidebar-logo-mini {
-        display: flex;
-        justify-content: center;
-    }
-
-    .sidebar-logo-mini img {
-        width: 46px;
-        height: 46px;
-    }
-
-    .sidebar-line {
-        width: 30px;
-        margin:
-            0 auto 25px;
-    }
-
-    .sidebar-line {
-        margin:
-            0 auto 25px;
-    }
-
-    .nav-item {
-        justify-content: center;
-        min-height: 58px;
-        padding: 0;
-    }
-
-    .nav-item>span:not(.nav-icon),
-    .nav-item small {
-        display: none;
-    }
-
-    .nav-icon {
-        flex-basis: 28px;
-    }
-
-    .sidebar-footer {
-        justify-content: center;
-        padding: 10px;
-    }
-
-    .sidebar-footer div:last-child {
-        display: none;
-    }
-
     .topbar {
         min-height: 72px;
     }
@@ -870,23 +815,82 @@ a.nav-item:hover {
     }
 
     .page-content {
-        padding:
-            45px 32px;
+        padding: 45px 32px;
     }
 }
 
 @media (max-width: 600px) {
-    .app-layout {
-        grid-template-columns: 1fr;
+
+    .app-layout,
+    .app-layout.sidebar-collapsed {
+        grid-template-columns: minmax(0, 1fr);
     }
 
+    .main-area {
+        grid-column: 1;
+        min-width: 0;
+    }
+
+    /* Sidebar superpuesto */
     .sidebar {
         display: none;
+        position: fixed;
+        inset: 0 auto 0 0;
+        width: min(300px, calc(100% - 48px));
+        height: 100vh;
+        height: 100dvh;
+        min-height: 0;
+        z-index: 101;
+        overflow-y: auto;
     }
 
+    .app-layout.mobile-sidebar-open .sidebar {
+        display: flex;
+    }
+
+    /* Fondo oscuro detrás del menú */
+    .app-layout.mobile-sidebar-open .sidebar-backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(6, 24, 54, 0.45);
+        z-index: 100;
+    }
+
+    body.mobile-sidebar-open {
+        overflow: hidden;
+    }
+
+    /* Botón de cierre */
+    .sidebar-mobile-close {
+        display: flex;
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        width: 36px;
+        height: 36px;
+        align-items: center;
+        justify-content: center;
+        border: none;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.10);
+        color: #ffffff;
+        font-size: 26px;
+        cursor: pointer;
+        z-index: 3;
+    }
+
+    .sidebar-mobile-close:hover {
+        background: rgba(255, 255, 255, 0.20);
+    }
+
+    .sidebar-brand {
+        padding-right: 30px;
+    }
+
+    /* Encabezado */
     .topbar {
-        padding:
-            0 16px;
+        padding: 0 16px;
         gap: 12px;
     }
 
@@ -925,7 +929,6 @@ a.nav-item:hover {
     }
 
     .page-content {
-        padding:
-            35px 22px;
+        padding: 35px 22px;
     }
 }
