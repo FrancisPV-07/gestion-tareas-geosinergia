@@ -36,6 +36,10 @@ public class SecurityConfig {
                         .requestMatchers("/colaboradores/**")
                         .hasRole("COORDINADOR")
 
+                        // HU-13: DASHBOARD DEL COORDINADOR
+                        .requestMatchers("/dashboard", "/dashboard/**")
+                        .hasRole("COORDINADOR")
+
                         .requestMatchers(
                                 "/tareas/nueva",
                                 "/tareas/asignar",

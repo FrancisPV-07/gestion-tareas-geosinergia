@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | Geosinergia</title>
+
+    <link rel="stylesheet" th:href="@{/css/layout.css}">
+    <link rel="stylesheet" th:href="@{/css/tareas.css}">
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+</head>
+
+<body>
+
+    <div class="app-layout">
+
+        <div th:replace="~{fragments/sidebar :: sidebar('dashboard')}">
+        </div>
+
+        <div class="main-area">
+
+            <div th:replace="~{fragments/header :: header}">
+            </div>
+
+            <main class="page-content tareas-page geo-dashboard-page">
+
+                <nav class="tareas-breadcrumb" aria-label="Navegación">
+
+                    <a th:href="@{/}">
+
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M3 11.5 12 4l9 7.5" />
+                            <path d="M5 10v10h14V10" />
+                        </svg>
+
+                        <span>Inicio</span>
+
+                    </a>
+
+                    <span>›</span>
+
+                    <strong>Dashboard</strong>
+
+                </nav>
+
+                <section class="tareas-heading">
+
+                    <span class="tareas-label">
+                        GESTIÓN DE TAREAS
+                    </span>
+
+                    <h1>Dashboard</h1>
+
+                    <p>
+                        Visualiza los indicadores generales
+                        y el cumplimiento de las tareas.
+                    </p>
+
+                </section>
+
+
+                <!-- ==========================================
+                HU-13: INDICADORES GENERALES
+                ========================================== -->
+
+                <section class="geo-dashboard-indicadores" aria-label="Indicadores generales" th:with="indicadores=${resumenDashboard.indicadoresGenerales()},
+                  estadoCompletada=${resumenDashboard.distribucionPorEstado().^[nombre() == 'Completada']},
+                  estadoCancelada=${resumenDashboard.distribucionPorEstado().^[nombre() == 'Cancelada']}">
+
+                    <!-- TOTAL DE TAREAS -->
+
+                    <a class="geo-dashboard-indicador" th:href="@{/tareas/administrar}"
+                        title="Consultar todas las tareas">
+
+                        <span class="geo-dashboard-indicador-icono">
+
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+
+                                <rect x="5" y="4" width="14" height="17" rx="2" />
+
+                                <rect x="9" y="2" width="6" height="4" rx="1" />
+
+                                <path d="M9 11h6M9 15h6" />
+
+                            </svg>
+
+                        </span>
+
+                        <div class="geo-dashboard-indicador-contenido">
+
+                            <span class="geo-dashboard-indicador-titulo">
+                                Total de tareas
+                            </span>
+
+                            <strong class="geo-dashboard-indicador-valor" th:text="${indicadores.totalTareas()}">
+                                0
+                            </strong>
+
+                        </div>
+
+                    </a>
+
+                    <!-- TAREAS ACTIVAS -->
+
+                    <a class="geo-dashboard-indicador
+          geo-dashboard-indicador-activas" th:href="@{/tareas/administrar(idEstado=0)}"
+                        title="Consultar tareas activas">
+
+                        <span class="geo-dashboard-indicador-icono">
+
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+
+                                <circle cx="12" cy="12" r="9" />
+
+                                <path d="M12 7v5l3 2" />
+
+                            </svg>
+
+                        </span>
+
+                        <div class="geo-dashboard-indicador-contenido">
+
+                            <span class="geo-dashboard-indicador-titulo">
+                                Tareas activas
+                            </span>
+
+                            <strong class="geo-dashboard-indicador-valor" th:text="${indicadores.tareasActivas()}">
+                                0
+                            </strong>
+
+                        </div>
+
+                    </a>
+
+                    <!-- TAREAS COMPLETADAS -->
+
+                    <a class="geo-dashboard-indicador
+          geo-dashboard-indicador-completadas" th:href="${estadoCompletada != null}
+       ? @{/tareas/administrar(idEstado=${estadoCompletada.id()})}
+       : null" title="Consultar tareas completadas">
+
+                        <span class="geo-dashboard-indicador-icono">
+
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+
+                                <circle cx="12" cy="12" r="9" />
+
+                                <path d="m8 12 3 3 5-6" />
+
+                            </svg>
+
+                        </span>
+
+                        <div class="geo-dashboard-indicador-contenido">
+
+                            <span class="geo-dashboard-indicador-titulo">
+                                Completadas
+                            </span>
+
+                            <strong class="geo-dashboard-indicador-valor" th:text="${indicadores.tareasCompletadas()}">
+                                0
+                            </strong>
+
+                        </div>
+
+                    </a>
+
+                    <!-- TAREAS CANCELADAS -->
+
+                    <a class="geo-dashboard-indicador
+          geo-dashboard-indicador-canceladas" th:href="${estadoCancelada != null}
+       ? @{/tareas/administrar(idEstado=${estadoCancelada.id()})}
+       : null" title="Consultar tareas canceladas">
+
+                        <span class="geo-dashboard-indicador-icono">
+
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+
+                                <circle cx="12" cy="12" r="9" />
+
+                                <path d="m9 9 6 6M15 9l-6 6" />
+
+                            </svg>
+
+                        </span>
+
+                        <div class="geo-dashboard-indicador-contenido">
+
+                            <span class="geo-dashboard-indicador-titulo">
+                                Canceladas
+                            </span>
+
+                            <strong class="geo-dashboard-indicador-valor" th:text="${indicadores.tareasCanceladas()}">
+                                0
+                            </strong>
+
+                        </div>
+
+                    </a>
+
+                </section>
+
+
+                <!-- ==========================================
+                HU-13: VENCIMIENTOS Y TAREAS SIN ASIGNAR
+                ========================================== -->
+
+                <section class="geo-dashboard-indicadores
+                geo-dashboard-alertas" aria-label="Vencimientos y tareas sin asignar"
+                    th:with="indicadores=${resumenDashboard.indicadoresGenerales()}">
+
+                    <!-- TAREAS VENCIDAS -->
+
+                    <a class="geo-dashboard-indicador
+          geo-dashboard-indicador-vencidas" th:href="@{/tareas/administrar(cumplimiento='VENCIDA')}"
+                        title="Consultar tareas vencidas">
+
+                        <span class="geo-dashboard-indicador-icono">
+
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+
+                                <rect x="3" y="5" width="18" height="16" rx="2" />
+
+                                <path d="M16 3v4M8 3v4M3 10h18" />
+
+                                <path d="m9 13 6 5M15 13l-6 5" />
+
+                            </svg>
+
+                        </span>
+
+                        <div class="geo-dashboard-indicador-contenido">
+
+                            <span class="geo-dashboard-indicador-titulo">
+                                Tareas vencidas
+                            </span>
+
+                            <strong class="geo-dashboard-indicador-valor" th:text="${indicadores.tareasVencidas()}">
+                                0
+                            </strong>
+
+                        </div>
+
+                    </a>
+
+                    <!-- TAREAS PRÓXIMAS A VENCER -->
+
+                    <a class="geo-dashboard-indicador
+          geo-dashboard-indicador-proximas" th:href="@{/tareas/administrar(cumplimiento='PROXIMA_A_VENCER')}"
+                        title="Consultar tareas próximas a vencer">
+
+                        <span class="geo-dashboard-indicador-icono">
+
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+
+                                <rect x="3" y="5" width="18" height="16" rx="2" />
+
+                                <path d="M16 3v4M8 3v4M3 10h18" />
+
+                                <circle cx="12" cy="15.5" r="3.5" />
+
+                                <path d="M12 13.5v2l1.5 1" />
+
+                            </svg>
+
+                        </span>
+
+                        <div class="geo-dashboard-indicador-contenido">
+
+                            <span class="geo-dashboard-indicador-titulo">
+                                Próximas a vencer
+                            </span>
+
+                            <strong class="geo-dashboard-indicador-valor"
+                                th:text="${indicadores.tareasProximasAVencer()}">
+                                0
+                            </strong>
+
+                        </div>
+
+                    </a>
+
+                    <!-- TAREAS SIN ASIGNAR -->
+
+                    <a class="geo-dashboard-indicador
+          geo-dashboard-indicador-sin-asignar" th:href="@{/tareas/administrar(idResponsable=0)}"
+                        title="Consultar tareas sin asignar">
+
+                        <span class="geo-dashboard-indicador-icono">
+
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+
+                                <circle cx="9" cy="7" r="3" />
+
+                                <path d="M3 20v-3a6 6 0 0 1 12 0v3" />
+
+                                <path d="m17 10 4 4M21 10l-4 4" />
+
+                            </svg>
+
+                        </span>
+
+                        <div class="geo-dashboard-indicador-contenido">
+
+                            <span class="geo-dashboard-indicador-titulo">
+                                Tareas sin asignar
+                            </span>
+
+                            <strong class="geo-dashboard-indicador-valor" th:text="${indicadores.tareasSinAsignar()}">
+                                0
+                            </strong>
+
+                        </div>
+
+                    </a>
+
+                </section>
+
+
+                <!-- ==========================================
+     HU-13: GRAFICOS ESTADISTICOS
+     ========================================== -->
+
+                <section class="geo-dashboard-graficos" aria-label="Estadísticas de tareas" th:with="total=${resumenDashboard.indicadoresGenerales().totalTareas()},
+                  cumplimiento=${resumenDashboard.cumplimiento()}">
+
+                    <!-- DISTRIBUCION POR ESTADO -->
+
+                    <article class="geo-dashboard-panel">
+
+                        <h2>Distribución por estado</h2>
+
+                        <p class="geo-dashboard-panel-descripcion">
+                            Tareas según su estado actual.
+                        </p>
+
+                        <div class="geo-dashboard-barras">
+
+                            <a class="geo-dashboard-barra-fila
+          geo-dashboard-enlace-estadistico" th:each="fila : ${resumenDashboard.distribucionPorEstado()}"
+                                th:attr="data-categoria=${fila.nombre()}"
+                                th:href="@{/tareas/administrar(idEstado=${fila.id()})}"
+                                th:title="|Consultar tareas: ${fila.nombre()}|">
+
+                                <div class="geo-dashboard-barra-cabecera">
+
+                                    <span th:text="${fila.nombre()}">
+                                        Estado
+                                    </span>
+
+                                    <strong class="geo-dashboard-barra-cantidad" th:text="${fila.cantidad()}">
+                                        0
+                                    </strong>
+
+                                </div>
+
+                                <div class="geo-dashboard-barra-fondo" aria-hidden="true">
+
+                                    <div class="geo-dashboard-barra-valor"
+                                        th:style="|width: ${total > 0 ? fila.cantidad() * 100.0 / total : 0}%;|">
+                                    </div>
+
+                                </div>
+
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                    <!-- CUMPLIMIENTO DE PLAZOS -->
+
+                    <article class="geo-dashboard-panel">
+
+                        <h2>Cumplimiento de plazos</h2>
+
+                        <p class="geo-dashboard-panel-descripcion">
+                            Resultados de las tareas completadas evaluables.
+                        </p>
+
+                        <div class="geo-dashboard-cumplimiento-grafico">
+
+                            <svg viewBox="0 0 120 120" aria-hidden="true">
+
+                                <!-- Anillo base -->
+
+                                <circle cx="60" cy="60" r="48" class="geo-dashboard-anillo-base" th:classappend="${cumplimiento.totalEvaluables() > 0
+                            ? ' geo-dashboard-anillo-evaluable'
+                            : ''}" />
+
+                                <!-- Segmento correspondiente a tareas a tiempo -->
+
+                                <circle th:if="${cumplimiento.porcentaje() != null}" cx="60" cy="60" r="48"
+                                    pathLength="100" transform="rotate(-90 60 60)" class="geo-dashboard-anillo-progreso"
+                                    th:attr="stroke-dasharray=|${cumplimiento.porcentaje()} 100|" />
+
+                            </svg>
+
+                            <div class="geo-dashboard-cumplimiento-centro">
+
+                                <strong class="geo-dashboard-cumplimiento-porcentaje" th:classappend="${cumplimiento.porcentaje() == null
+                            ? ' geo-dashboard-cumplimiento-sin-datos'
+                            : ''}" th:text="${cumplimiento.porcentaje() == null
+                            ? 'Sin datos'
+                            : #numbers.formatDecimal(cumplimiento.porcentaje(), 1, 1, 'COMMA') + '%'}">
+                                    Sin datos
+                                </strong>
+
+                                <span class="geo-dashboard-cumplimiento-etiqueta">
+                                    Cumplimiento
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        <div class="geo-dashboard-leyenda">
+
+                            <!-- TAREAS COMPLETADAS A TIEMPO -->
+
+                            <a class="geo-dashboard-leyenda-fila
+              geo-dashboard-enlace-estadistico" th:href="@{/tareas/administrar(cumplimiento='A_TIEMPO')}"
+                                title="Consultar tareas completadas a tiempo">
+
+                                <span class="geo-dashboard-leyenda-color
+                     geo-dashboard-color-a-tiempo" aria-hidden="true">
+                                </span>
+
+                                <span>A tiempo</span>
+
+                                <strong class="geo-dashboard-leyenda-cantidad" th:text="${cumplimiento.aTiempo()}">
+                                    0
+                                </strong>
+
+                            </a>
+
+                            <!-- TAREAS COMPLETADAS FUERA DE PLAZO -->
+
+                            <a class="geo-dashboard-leyenda-fila
+              geo-dashboard-enlace-estadistico" th:href="@{/tareas/administrar(cumplimiento='FUERA_DE_PLAZO')}"
+                                title="Consultar tareas completadas fuera de plazo">
+
+                                <span class="geo-dashboard-leyenda-color
+                     geo-dashboard-color-fuera-plazo" aria-hidden="true">
+                                </span>
+
+                                <span>Fuera de plazo</span>
+
+                                <strong class="geo-dashboard-leyenda-cantidad" th:text="${cumplimiento.fueraDePlazo()}">
+                                    0
+                                </strong>
+
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                    <!-- DISTRIBUCION POR PRIORIDAD -->
+
+                    <article class="geo-dashboard-panel
+                    geo-dashboard-panel-prioridad">
+
+                        <h2>Distribución por prioridad</h2>
+
+                        <p class="geo-dashboard-panel-descripcion">
+                            Tareas según su nivel de prioridad.
+                        </p>
+
+                        <div class="geo-dashboard-barras">
+
+                            <a class="geo-dashboard-barra-fila
+          geo-dashboard-enlace-estadistico" th:each="fila : ${resumenDashboard.distribucionPorPrioridad()}"
+                                th:attr="data-categoria=${fila.nombre()}"
+                                th:href="@{/tareas/administrar(idPrioridad=${fila.id()})}"
+                                th:title="|Consultar tareas: ${fila.nombre()}|">
+
+                                <div class="geo-dashboard-barra-cabecera">
+
+                                    <span th:text="${fila.nombre()}">
+                                        Prioridad
+                                    </span>
+
+                                    <strong class="geo-dashboard-barra-cantidad" th:text="${fila.cantidad()}">
+                                        0
+                                    </strong>
+
+                                </div>
+
+                                <div class="geo-dashboard-barra-fondo" aria-hidden="true">
+
+                                    <div class="geo-dashboard-barra-valor"
+                                        th:style="|width: ${total > 0 ? fila.cantidad() * 100.0 / total : 0}%;|">
+                                    </div>
+
+                                </div>
+
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                </section>
+
+
+                <!-- ==========================================
+     HU-13: RESUMEN POR COLABORADOR
+     ========================================== -->
+
+                <section class="geo-dashboard-panel
+                geo-dashboard-colaboradores" aria-labelledby="tituloResumenColaboradores"
+                    th:with="colaboradores=${resumenDashboard.resumenPorColaborador()}">
+
+                    <!-- ENCABEZADO DEL PANEL -->
+
+                    <div class="geo-dashboard-tabla-cabecera">
+
+                        <span class="geo-dashboard-tabla-icono">
+
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+
+                                <circle cx="9" cy="8" r="3" />
+
+                                <path d="M3 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2" />
+
+                                <circle cx="17" cy="9" r="2.5" />
+
+                                <path d="M16 14h2a4 4 0 0 1 4 4v2" />
+
+                            </svg>
+
+                        </span>
+
+                        <div class="geo-dashboard-tabla-titulos">
+
+                            <h2 id="tituloResumenColaboradores">
+                                Resumen por colaborador
+                            </h2>
+
+                            <p>
+                                Consulta la distribución de tareas
+                                según su responsable.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <!-- ESTADO VACIO -->
+
+                    <div class="geo-dashboard-tabla-vacia" th:if="${#lists.isEmpty(colaboradores)}">
+
+                        No existen colaboradores registrados
+                        para mostrar en el resumen.
+
+                    </div>
+
+                    <!-- TABLA DE COLABORADORES -->
+
+                    <div class="geo-dashboard-tabla-contenedor" th:unless="${#lists.isEmpty(colaboradores)}"
+                        tabindex="0" role="region" aria-labelledby="tituloResumenColaboradores">
+
+                        <table class="geo-dashboard-tabla">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th scope="col">
+                                        Colaborador
+                                    </th>
+
+                                    <th scope="col">
+                                        Activas
+                                    </th>
+
+                                    <th scope="col">
+                                        Vencidas
+                                    </th>
+
+                                    <th scope="col">
+                                        Próximas a vencer
+                                    </th>
+
+                                    <th scope="col">
+                                        Completadas
+                                    </th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                                <tr th:each="colaborador : ${colaboradores}">
+
+                                    <!-- NOMBRE DEL COLABORADOR -->
+
+                                    <td>
+
+                                        <a class="geo-dashboard-colaborador-nombre
+          geo-dashboard-colaborador-enlace" th:href="@{/tareas/administrar(idResponsable=${colaborador.idColaborador()})}"
+                                            th:title="|Consultar tareas de ${colaborador.nombreCompleto()}|"
+                                            th:text="${colaborador.nombreCompleto()}">
+                                            Colaborador
+                                        </a>
+
+                                        <span class="geo-dashboard-colaborador-inactivo"
+                                            th:unless="${colaborador.activo()}">
+                                            Inactivo
+                                        </span>
+
+                                    </td>
+
+                                    <!-- TAREAS ACTIVAS -->
+
+                                    <td>
+
+                                        <strong class="geo-dashboard-tabla-valor
+                                       geo-dashboard-valor-activas" th:classappend="${colaborador.tareasActivas() == 0
+                                    ? ' geo-dashboard-valor-cero'
+                                    : ''}" th:text="${colaborador.tareasActivas()}">
+                                            0
+                                        </strong>
+
+                                    </td>
+
+                                    <!-- TAREAS VENCIDAS -->
+
+                                    <td>
+
+                                        <strong class="geo-dashboard-tabla-valor
+                                       geo-dashboard-valor-vencidas" th:classappend="${colaborador.tareasVencidas() == 0
+                                    ? ' geo-dashboard-valor-cero'
+                                    : ''}" th:text="${colaborador.tareasVencidas()}">
+                                            0
+                                        </strong>
+
+                                    </td>
+
+                                    <!-- TAREAS PROXIMAS A VENCER -->
+
+                                    <td>
+
+                                        <strong class="geo-dashboard-tabla-valor
+                                       geo-dashboard-valor-proximas" th:classappend="${colaborador.tareasProximasAVencer() == 0
+                                    ? ' geo-dashboard-valor-cero'
+                                    : ''}" th:text="${colaborador.tareasProximasAVencer()}">
+                                            0
+                                        </strong>
+
+                                    </td>
+
+                                    <!-- TAREAS COMPLETADAS -->
+
+                                    <td>
+
+                                        <strong class="geo-dashboard-tabla-valor
+                                       geo-dashboard-valor-completadas" th:classappend="${colaborador.tareasCompletadas() == 0
+                                    ? ' geo-dashboard-valor-cero'
+                                    : ''}" th:text="${colaborador.tareasCompletadas()}">
+                                            0
+                                        </strong>
+
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <!-- NOTA INFORMATIVA -->
+
+                    <div class="geo-dashboard-tabla-nota">
+
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+
+                            <circle cx="12" cy="12" r="9" />
+
+                            <path d="M12 11v5M12 8h.01" />
+
+                        </svg>
+
+                        <span>
+                            Las tareas sin asignar se contabilizan
+                            por separado en los indicadores generales.
+                        </span>
+
+                    </div>
+
+                </section>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <script th:src="@{/js/layout.js}"></script>
+
+</body>
+
+</html>

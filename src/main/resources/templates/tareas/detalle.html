@@ -400,13 +400,67 @@
                                     <span>Fecha límite</span>
                                 </div>
 
-                                <strong th:text="${tarea.fechaLimite != null
-                                        ? #temporals.format(
-                                            tarea.fechaLimite,
-                                            'dd/MM/yyyy')
-                                        : 'Sin fecha'}">
-                                    10/11/2026
-                                </strong>
+                                <div class="geo-fecha-plazo geo-fecha-plazo-detalle">
+
+                                    <strong th:text="${tarea.fechaLimite != null
+        ? #temporals.format(tarea.fechaLimite, 'dd/MM/yyyy')
+        : 'Sin fecha'}">
+                                        10/11/2026
+                                    </strong>
+
+                                    <span class="geo-plazo-etiqueta geo-plazo-vencida"
+                                        th:if="${vencimiento == 'VENCIDA'}">
+                                        Vencida
+                                    </span>
+
+                                    <span class="geo-plazo-etiqueta geo-plazo-proxima"
+                                        th:if="${vencimiento == 'PROXIMA_A_VENCER'}">
+                                        Próxima a vencer
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                            <!-- HU-12: Fecha de finalización -->
+
+                            <div class="detalle-resumen-item" th:if="${tarea.estado.nombre == 'Completada'}">
+
+                                <div class="detalle-resumen-label">
+
+                                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                                        <rect x="3" y="5" width="18" height="16" rx="2" />
+                                        <path d="M7 3v4M17 3v4M3 10h18" />
+                                        <path d="m8 15 3 3 5-5" />
+                                    </svg>
+
+                                    <span>Fecha de finalización</span>
+
+                                </div>
+
+                                <div class="geo-fecha-plazo geo-fecha-plazo-detalle">
+
+                                    <strong th:text="${fechaFinalizacion != null
+            ? #temporals.format(fechaFinalizacion, 'dd/MM/yyyy')
+            : 'No disponible'}">
+                                    </strong>
+
+                                    <span class="geo-plazo-etiqueta geo-plazo-a-tiempo"
+                                        th:if="${cumplimiento == 'A_TIEMPO'}">
+                                        A tiempo
+                                    </span>
+
+                                    <span class="geo-plazo-etiqueta geo-plazo-vencida"
+                                        th:if="${cumplimiento == 'FUERA_DE_PLAZO'}">
+                                        Fuera de plazo
+                                    </span>
+
+                                    <span class="geo-plazo-etiqueta geo-plazo-no-evaluable"
+                                        th:if="${cumplimiento == 'NO_EVALUABLE'}">
+                                        No evaluable
+                                    </span>
+
+                                </div>
 
                             </div>
 

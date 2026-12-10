@@ -1,0 +1,1202 @@
+/* ==========================================
+   HU-13: DASHBOARD DEL COORDINADOR
+   ========================================== */
+
+/* Distribución de indicadores generales */
+
+.geo-dashboard-indicadores {
+
+    position: relative;
+    z-index: 2;
+
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+/* Distribución de vencimientos y tareas sin asignar */
+
+.geo-dashboard-alertas {
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* Tarjeta de indicador */
+
+.geo-dashboard-indicador {
+
+    min-width: 0;
+
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    padding: 20px;
+
+    border: 1px solid #e1e8f0;
+    border-radius: 13px;
+
+    background: #ffffff;
+
+    box-shadow: 0 3px 12px rgba(18, 49, 84, 0.05);
+}
+
+
+/* HU-13: Tarjetas interactivas del Dashboard */
+
+a.geo-dashboard-indicador {
+
+    position: relative;
+
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Tarjetas con navegación habilitada */
+
+a.geo-dashboard-indicador[href] {
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+/* Elevación discreta al pasar el cursor */
+
+a.geo-dashboard-indicador[href]:hover {
+
+    background: #fafcff;
+    border-color: #b8cde5;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 6px 16px rgba(18, 49, 84, 0.10);
+}
+
+/* Respuesta al presionar */
+
+a.geo-dashboard-indicador[href]:active {
+
+    transform: translateY(0);
+}
+
+/* Accesibilidad mediante teclado */
+
+a.geo-dashboard-indicador[href]:focus-visible {
+
+    outline: 2px solid #0872db;
+    outline-offset: 3px;
+}
+
+/* Respetar la preferencia de movimiento reducido */
+
+@media (prefers-reduced-motion: reduce) {
+
+    a.geo-dashboard-indicador[href] {
+
+        transition: none;
+    }
+
+    a.geo-dashboard-indicador[href]:hover,
+    a.geo-dashboard-indicador[href]:active {
+
+        transform: none;
+    }
+}
+
+
+/* Contenedor del icono */
+
+.geo-dashboard-indicador-icono {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 46px;
+    height: 46px;
+
+    border-radius: 10px;
+
+    background: #e7f2ff;
+    color: #1769bf;
+}
+
+.geo-dashboard-indicador-icono svg {
+
+    width: 24px;
+    height: 24px;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Texto del indicador */
+
+.geo-dashboard-indicador-contenido {
+
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.geo-dashboard-indicador-titulo {
+
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+
+    color: #536c85;
+}
+
+.geo-dashboard-indicador-valor {
+
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.15;
+
+    font-variant-numeric: tabular-nums;
+
+    color: #092454;
+}
+
+/* Variante: tareas activas */
+
+.geo-dashboard-indicador-activas .geo-dashboard-indicador-valor {
+
+    color: #1769bf;
+}
+
+/* Variante: tareas completadas */
+
+.geo-dashboard-indicador-completadas .geo-dashboard-indicador-icono {
+
+    background: #e4f4eb;
+    color: #27845c;
+}
+
+.geo-dashboard-indicador-completadas .geo-dashboard-indicador-valor {
+
+    color: #27845c;
+}
+
+/* Variante: tareas canceladas */
+
+.geo-dashboard-indicador-canceladas .geo-dashboard-indicador-icono {
+
+    background: #edf0f4;
+    color: #718096;
+}
+
+.geo-dashboard-indicador-canceladas .geo-dashboard-indicador-valor {
+
+    color: #718096;
+}
+
+
+/* Variante: tareas vencidas */
+
+.geo-dashboard-indicador-vencidas .geo-dashboard-indicador-icono {
+
+    background: #fceaea;
+    color: #b64b4b;
+}
+
+.geo-dashboard-indicador-vencidas .geo-dashboard-indicador-valor {
+
+    color: #b64b4b;
+}
+
+/* Variante: tareas próximas a vencer */
+
+.geo-dashboard-indicador-proximas .geo-dashboard-indicador-icono {
+
+    background: #fff3db;
+    color: #ae751e;
+}
+
+.geo-dashboard-indicador-proximas .geo-dashboard-indicador-valor {
+
+    color: #ae751e;
+}
+
+/* Variante: tareas sin asignar */
+
+.geo-dashboard-indicador-sin-asignar .geo-dashboard-indicador-icono {
+
+    background: #edf0f4;
+    color: #718096;
+}
+
+.geo-dashboard-indicador-sin-asignar .geo-dashboard-indicador-valor {
+
+    color: #718096;
+}
+
+
+/* ==========================================
+   HU-13: GRAFICOS ESTADISTICOS
+   ========================================== */
+
+.geo-dashboard-graficos {
+
+    position: relative;
+    z-index: 2;
+
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+/* Panel estadístico */
+
+.geo-dashboard-panel {
+
+    min-width: 0;
+
+    padding: 20px;
+
+    border: 1px solid #e1e8f0;
+    border-radius: 13px;
+
+    background: #ffffff;
+
+    box-shadow: 0 3px 12px rgba(18, 49, 84, 0.05);
+}
+
+.geo-dashboard-panel h2 {
+
+    margin-bottom: 8px;
+
+    font-size: 16px;
+    font-weight: 700;
+
+    color: #092454;
+}
+
+.geo-dashboard-panel-descripcion {
+
+    margin-bottom: 20px;
+
+    font-size: 12px;
+    line-height: 1.5;
+
+    color: #71839a;
+}
+
+
+/* ==========================================
+   GRAFICOS DE BARRAS HORIZONTALES
+   ========================================== */
+
+.geo-dashboard-barras {
+
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.geo-dashboard-barra-fila {
+
+    --geo-barra-color: #718096;
+
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.geo-dashboard-barra-cabecera {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+
+    font-size: 12px;
+    color: #536c85;
+}
+
+.geo-dashboard-barra-cantidad {
+
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+
+    color: #36536f;
+}
+
+.geo-dashboard-barra-fondo {
+
+    height: 9px;
+
+    overflow: hidden;
+    border-radius: 20px;
+
+    background: #edf1f6;
+}
+
+.geo-dashboard-barra-valor {
+
+    height: 100%;
+
+    border-radius: inherit;
+
+    background: var(--geo-barra-color);
+}
+
+/* Colores por estado */
+
+.geo-dashboard-barra-fila[data-categoria="Pendiente"] {
+
+    --geo-barra-color: #a66c08;
+}
+
+.geo-dashboard-barra-fila[data-categoria="En proceso"] {
+
+    --geo-barra-color: #286eb7;
+}
+
+.geo-dashboard-barra-fila[data-categoria="En revisión"] {
+
+    --geo-barra-color: #7850b6;
+}
+
+.geo-dashboard-barra-fila[data-categoria="Completada"] {
+
+    --geo-barra-color: #248253;
+}
+
+.geo-dashboard-barra-fila[data-categoria="Cancelada"] {
+
+    --geo-barra-color: #718096;
+}
+
+/* Colores por prioridad */
+
+.geo-dashboard-barra-fila[data-categoria="Alta"] {
+
+    --geo-barra-color: #c83d3d;
+}
+
+.geo-dashboard-barra-fila[data-categoria="Media"] {
+
+    --geo-barra-color: #996417;
+}
+
+.geo-dashboard-barra-fila[data-categoria="Baja"] {
+
+    --geo-barra-color: #268257;
+}
+
+.geo-dashboard-barra-fila[data-categoria="Sin prioridad"] {
+
+    --geo-barra-color: #718096;
+}
+
+
+/* ==========================================
+   GRAFICO CIRCULAR DE CUMPLIMIENTO
+   ========================================== */
+
+.geo-dashboard-cumplimiento-grafico {
+
+    position: relative;
+
+    width: min(160px, 100%);
+
+    margin: 0 auto 20px;
+
+    aspect-ratio: 1;
+}
+
+.geo-dashboard-cumplimiento-grafico svg {
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+}
+
+.geo-dashboard-anillo-base {
+
+    fill: none;
+    stroke: #edf1f6;
+    stroke-width: 11;
+}
+
+.geo-dashboard-anillo-evaluable {
+
+    stroke: #b64b4b;
+}
+
+.geo-dashboard-anillo-progreso {
+
+    fill: none;
+    stroke: #248253;
+    stroke-width: 11;
+}
+
+.geo-dashboard-cumplimiento-centro {
+
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 4px;
+}
+
+.geo-dashboard-cumplimiento-porcentaje {
+
+    font-size: 25px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+
+    color: #092454;
+}
+
+.geo-dashboard-cumplimiento-sin-datos {
+
+    font-size: 16px;
+    color: #718096;
+}
+
+.geo-dashboard-cumplimiento-etiqueta {
+
+    font-size: 11px;
+    color: #71839a;
+}
+
+/* Leyenda del gráfico circular */
+
+.geo-dashboard-leyenda {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+}
+
+.geo-dashboard-leyenda-fila {
+
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    font-size: 12px;
+    color: #536c85;
+}
+
+.geo-dashboard-leyenda-color {
+
+    flex-shrink: 0;
+
+    width: 10px;
+    height: 10px;
+
+    border-radius: 3px;
+}
+
+.geo-dashboard-color-a-tiempo {
+
+    background: #248253;
+}
+
+.geo-dashboard-color-fuera-plazo {
+
+    background: #b64b4b;
+}
+
+.geo-dashboard-leyenda-cantidad {
+
+    margin-left: auto;
+
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+
+    color: #36536f;
+}
+
+
+/* ==========================================
+   HU-13: ENLACES DE GRAFICOS ESTADISTICOS
+   ========================================== */
+
+.geo-dashboard-enlace-estadistico {
+
+    position: relative;
+
+    border-radius: 6px;
+
+    text-decoration: none;
+    color: inherit;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+/* Efecto al pasar el cursor */
+
+.geo-dashboard-enlace-estadistico:hover {
+
+    background: #f3f7fc;
+
+    box-shadow: 0 0 0 5px #f3f7fc;
+
+    transform: translateX(3px);
+}
+
+/* Resaltar texto del enlace */
+
+.geo-dashboard-barra-fila .geo-dashboard-barra-cabecera span {
+
+    transition: color 0.2s ease;
+}
+
+.geo-dashboard-enlace-estadistico:hover .geo-dashboard-barra-cabecera span,
+
+.geo-dashboard-enlace-estadistico:hover>span:not(.geo-dashboard-leyenda-color) {
+
+    color: #1769bf;
+}
+
+/* Accesibilidad mediante teclado */
+
+.geo-dashboard-enlace-estadistico:focus-visible {
+
+    outline: 2px solid #0872db;
+    outline-offset: 4px;
+}
+
+/* Preferencia de movimiento reducido */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .geo-dashboard-enlace-estadistico,
+    .geo-dashboard-barra-fila .geo-dashboard-barra-cabecera span {
+
+        transition: none;
+    }
+
+    .geo-dashboard-enlace-estadistico:hover {
+
+        transform: none;
+    }
+}
+
+/* ==========================================
+   HU-13: RESUMEN POR COLABORADOR
+   ========================================== */
+
+.geo-dashboard-colaboradores {
+
+    position: relative;
+    z-index: 2;
+
+    padding: 0;
+
+    overflow: hidden;
+}
+
+.geo-dashboard-tabla-cabecera {
+
+    display: flex;
+    align-items: center;
+
+    gap: 14px;
+
+    padding: 20px;
+}
+
+.geo-dashboard-tabla-icono {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 46px;
+    height: 46px;
+
+    border-radius: 10px;
+
+    background: #e7f2ff;
+    color: #1769bf;
+}
+
+.geo-dashboard-tabla-icono svg {
+
+    width: 24px;
+    height: 24px;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.geo-dashboard-tabla-titulos {
+
+    min-width: 0;
+}
+
+.geo-dashboard-tabla-titulos h2 {
+
+    margin-bottom: 5px;
+}
+
+.geo-dashboard-tabla-titulos p {
+
+    margin: 0;
+
+    font-size: 12px;
+    line-height: 1.5;
+
+    color: #71839a;
+}
+
+
+/* Contenedor desplazable de la tabla */
+
+.geo-dashboard-tabla-contenedor {
+
+    width: 100%;
+
+    overflow-x: auto;
+}
+
+.geo-dashboard-tabla-contenedor:focus-visible {
+
+    outline: 2px solid #1769bf;
+    outline-offset: -2px;
+}
+
+/* Tabla de colaboradores */
+
+.geo-dashboard-tabla {
+
+    width: 100%;
+    min-width: 650px;
+
+    border-collapse: collapse;
+    table-layout: auto;
+}
+
+.geo-dashboard-tabla thead {
+
+    background: #f7f9fc;
+}
+
+.geo-dashboard-tabla th {
+
+    padding: 13px 20px;
+
+    border-bottom: 1px solid #e4eaf1;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    text-align: center;
+
+    color: #6f8197;
+}
+
+.geo-dashboard-tabla td {
+
+    padding: 16px 20px;
+
+    border-bottom: 1px solid #eef2f6;
+
+    font-size: 12px;
+    text-align: center;
+
+    color: #53677f;
+}
+
+.geo-dashboard-tabla th:first-child,
+.geo-dashboard-tabla td:first-child {
+
+    text-align: left;
+}
+
+.geo-dashboard-tabla tbody tr {
+
+    transition: background 0.18s ease;
+}
+
+.geo-dashboard-tabla tbody tr:hover {
+
+    background: #fafcff;
+}
+
+.geo-dashboard-tabla tbody tr:last-child td {
+
+    border-bottom: none;
+}
+
+/* Información del colaborador */
+
+.geo-dashboard-colaborador-nombre {
+
+    font-weight: 600;
+
+    color: #36536f;
+}
+
+
+/* HU-13: Enlace del colaborador */
+
+.geo-dashboard-colaborador-enlace {
+
+    display: inline-block;
+
+    border-radius: 4px;
+
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition:
+        color 0.2s ease,
+        background-color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+.geo-dashboard-colaborador-enlace:hover {
+
+    color: #1769bf;
+
+    background: #f3f7fc;
+
+    box-shadow: 0 0 0 4px #f3f7fc;
+
+    transform: translateX(3px);
+}
+
+.geo-dashboard-colaborador-enlace:focus-visible {
+
+    outline: 2px solid #0872db;
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .geo-dashboard-colaborador-enlace {
+
+        transition: none;
+    }
+
+    .geo-dashboard-colaborador-enlace:hover {
+
+        transform: none;
+    }
+}
+
+.geo-dashboard-colaborador-inactivo {
+
+    display: block;
+
+    margin-top: 4px;
+
+    font-size: 10px;
+    font-weight: 500;
+
+    color: #b64b4b;
+}
+
+/* Valores de los indicadores */
+
+.geo-dashboard-tabla-valor {
+
+    font-size: 13px;
+    font-weight: 700;
+
+    font-variant-numeric: tabular-nums;
+}
+
+.geo-dashboard-valor-activas {
+
+    color: #1769bf;
+}
+
+.geo-dashboard-valor-vencidas {
+
+    color: #b64b4b;
+}
+
+.geo-dashboard-valor-proximas {
+
+    color: #ae751e;
+}
+
+.geo-dashboard-valor-completadas {
+
+    color: #27845c;
+}
+
+.geo-dashboard-valor-cero {
+
+    color: #718096;
+}
+
+
+/* Nota informativa */
+
+.geo-dashboard-tabla-nota {
+
+    display: flex;
+    align-items: flex-start;
+
+    gap: 9px;
+
+    padding: 15px 20px;
+
+    border-top: 1px solid #eef2f6;
+
+    background: #fafcff;
+
+    font-size: 11px;
+    line-height: 1.6;
+
+    color: #71839a;
+}
+
+.geo-dashboard-tabla-nota svg {
+
+    flex-shrink: 0;
+
+    width: 16px;
+    height: 16px;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Estado vacío */
+
+.geo-dashboard-tabla-vacia {
+
+    padding: 35px 20px;
+
+    border-top: 1px solid #eef2f6;
+
+    text-align: center;
+
+    font-size: 13px;
+    line-height: 1.6;
+
+    color: #71839a;
+}
+
+/* ==========================================
+   ADAPTABILIDAD DE INDICADORES
+   ========================================== */
+
+@media (max-width: 1200px) {
+
+    .geo-dashboard-indicadores {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .geo-dashboard-alertas {
+
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 900px) {
+
+    .geo-dashboard-alertas {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 540px) {
+
+    .geo-dashboard-indicadores {
+
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .geo-dashboard-indicador {
+
+        padding: 16px;
+    }
+
+    .geo-dashboard-indicador-valor {
+
+        font-size: 27px;
+    }
+
+    .geo-dashboard-alertas {
+
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Adaptabilidad de los paneles estadísticos */
+
+@media (max-width: 1200px) {
+
+    .geo-dashboard-graficos {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .geo-dashboard-panel-prioridad {
+
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 900px) {
+
+    .geo-dashboard-graficos {
+
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .geo-dashboard-panel-prioridad {
+
+        grid-column: auto;
+    }
+}
+
+@media (max-width: 540px) {
+
+    .geo-dashboard-panel {
+
+        padding: 16px;
+    }
+}
+
+/* Adaptabilidad del resumen por colaborador */
+
+@media (max-width: 768px) {
+
+    .geo-dashboard-tabla th,
+    .geo-dashboard-tabla td {
+
+        padding: 14px 16px;
+    }
+}
+
+@media (max-width: 540px) {
+
+    .geo-dashboard-panel.geo-dashboard-colaboradores {
+
+        padding: 0;
+    }
+
+    .geo-dashboard-tabla-cabecera {
+
+        padding: 16px;
+    }
+
+    .geo-dashboard-tabla-nota {
+
+        padding: 14px 16px;
+    }
+}
+
+
+/* ==========================================
+   HU-13: HOMOLOGACION VISUAL DE LA TABLA
+   DE RESUMEN POR COLABORADOR
+   ========================================== */
+
+/* Contenedor principal */
+
+.geo-dashboard-panel.geo-dashboard-colaboradores {
+
+    padding: 0;
+
+    box-shadow:
+        0 10px 28px rgba(31, 64, 99, 0.06);
+}
+
+/* Cabecera de la tarjeta */
+
+.geo-dashboard-tabla-cabecera {
+
+    gap: 16px;
+
+    padding: 20px 22px;
+
+    border-bottom: 1px solid #e8edf4;
+}
+
+/* Icono circular homologado */
+
+.geo-dashboard-tabla-icono {
+
+    width: 58px;
+    height: 58px;
+
+    border-radius: 50%;
+
+    background: #e7f2ff;
+    color: #1674dc;
+}
+
+.geo-dashboard-tabla-icono svg {
+
+    width: 29px;
+    height: 29px;
+}
+
+/* Titulo y descripcion */
+
+.geo-dashboard-tabla-titulos h2 {
+
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.geo-dashboard-tabla-titulos p {
+
+    color: #7185a3;
+}
+
+/* Distribucion interna de la tabla */
+
+.geo-dashboard-tabla-contenedor {
+
+    width: auto;
+
+    margin: 16px 24px 0;
+
+    border-radius: 8px;
+
+    overflow-x: auto;
+}
+
+/* Encabezados homologados */
+
+.geo-dashboard-tabla thead th {
+
+    padding: 13px 22px;
+
+    background-color: #eaf3ff;
+
+    color: #244f89;
+
+    border-bottom: 1px solid #d5e5f7;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    white-space: nowrap;
+}
+
+/* Celdas de la tabla */
+
+.geo-dashboard-tabla td {
+
+    padding: 16px 22px;
+
+    vertical-align: middle;
+}
+
+/* Transicion de las filas */
+
+.geo-dashboard-tabla tbody tr {
+
+    transition: background 0.18s ease;
+}
+
+/* Nota informativa inferior */
+
+.geo-dashboard-tabla-nota {
+
+    margin: 0;
+
+    padding: 26px 24px 22px;
+
+    border-top: none;
+
+    background: transparent;
+}
+
+/* Adaptacion para pantallas pequeñas */
+
+@media (max-width: 600px) {
+
+    .geo-dashboard-tabla-cabecera {
+
+        padding: 18px 16px;
+
+        gap: 12px;
+    }
+
+    .geo-dashboard-tabla-icono {
+
+        width: 48px;
+        height: 48px;
+    }
+
+    .geo-dashboard-tabla-icono svg {
+
+        width: 25px;
+        height: 25px;
+    }
+
+    .geo-dashboard-tabla-titulos h2 {
+
+        font-size: 15px;
+    }
+
+    .geo-dashboard-tabla-contenedor {
+
+        margin: 12px 14px 0;
+    }
+
+    .geo-dashboard-tabla th,
+    .geo-dashboard-tabla td {
+
+        padding: 14px 16px;
+    }
+
+    .geo-dashboard-tabla-nota {
+
+        padding: 22px 14px 20px;
+    }
+}

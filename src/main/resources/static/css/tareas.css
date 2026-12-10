@@ -2199,7 +2199,8 @@
 }
 
 /* Valor del dato */
-.detalle-resumen-item > strong {
+.detalle-resumen-item > strong,
+.detalle-resumen-item .geo-fecha-plazo-detalle > strong {
     color: #244477;
     font-size: 12px;
     font-weight: 600;
@@ -3429,4 +3430,57 @@
     line-height: 1.4;
     letter-spacing: normal;
     white-space: nowrap;
+}
+
+/* ==========================================
+   HU-12: INDICADORES DE VENCIMIENTO
+   ========================================== */
+
+.geo-fecha-plazo {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+}
+
+.geo-plazo-etiqueta {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+/* Tarea vencida */
+
+.geo-plazo-vencida {
+    color: #b64b4b;
+    background: #ffebeb;
+}
+
+/* Tarea próxima a vencer */
+
+.geo-plazo-proxima {
+    color: #a66c08;
+    background: #fff0c8;
+}
+
+/* HU-12: Indicadores de cumplimiento */
+
+.geo-fecha-plazo-detalle {
+    align-items: flex-end;
+    text-align: right;
+}
+
+.geo-plazo-a-tiempo {
+    color: #248253;
+    background: #e1f5e9;
+}
+
+.geo-plazo-no-evaluable {
+    color: #66788c;
+    background: #f1f4f7;
 }
