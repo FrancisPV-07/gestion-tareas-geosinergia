@@ -2,7 +2,11 @@
 package com.geosinergia.gestiontareas.controller;
 
 import java.util.NoSuchElementException;
+import java.time.LocalDate;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.server.ResponseStatusException;
@@ -293,18 +297,102 @@ public class TareaController {
         }
 
         // ==========================================
-        // HU-06: ADMINISTRAR TAREAS
+        // HU-06 / HU-11: ADMINISTRAR Y FILTRAR TAREAS
         // ==========================================
 
         @GetMapping("/administrar")
-        public String mostrarAdministrarTareas(Model model) {
+        public String mostrarAdministrarTareas(
+                @RequestParam(name = "titulo", required = false)
+                String titulo,
 
-        List<Tarea> tareasRegistradas =
-                tareaService.listarTareasRegistradas();
+                @RequestParam(name = "idResponsable", required = false)
+                Long idResponsable,
 
-        model.addAttribute(
-                "tareasRegistradas",
-                tareasRegistradas);
+                @RequestParam(name = "idEstado", required = false)
+                Long idEstado,
+
+                @RequestParam(name = "idPrioridad", required = false)
+                Long idPrioridad,
+
+                @RequestParam(name = "fechaDesde", required = false)
+                @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
+                LocalDate fechaDesde,
+
+                @RequestParam(name = "fechaHasta", required = false)
+                @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
+                LocalDate fechaHasta,
+
+                @RequestParam(name = "pagina", defaultValue = "0")
+                int pagina,
+
+                Model model) {
+
+        Page<Tarea> paginaTareas;
+
+        try {
+
+                // Validar límite técnico de paginación
+                if (pagina > Integer.MAX_VALUE / 10) {
+                throw new IllegalArgumentException(
+                        "El número de página no es válido.");
+                }
+
+                // Consultar tareas según los filtros seleccionados
+                paginaTareas = tareaService.consultarTareasFiltradas(
+                        titulo,
+                        idResponsable,
+                        idEstado,
+                        idPrioridad,
+                        fechaDesde,
+                        fechaHasta,
+                        pagina);
+
+                // Ajustar páginas fuera del rango disponible
+                int ultimaPagina = Math.max(
+                        0, paginaTareas.getTotalPages() - 1);
+
+                if (pagina > ultimaPagina) {
+
+                paginaTareas = tareaService.consultarTareasFiltradas(
+                        titulo,
+                        idResponsable,
+                        idEstado,
+                        idPrioridad,
+                        fechaDesde,
+                        fechaHasta,
+                        ultimaPagina);
+                }
+
+        } catch (IllegalArgumentException ex) {
+
+                model.addAttribute("errorFiltros", ex.getMessage());
+
+                paginaTareas = Page.empty(PageRequest.of(0, 10));
+        }
+
+        // Enviar resultados y datos de paginación
+        model.addAttribute("tareasRegistradas",
+                paginaTareas.getContent());
+
+        model.addAttribute("paginaTareas", paginaTareas);
+
+        // Conservar los criterios seleccionados
+        model.addAttribute("titulo", titulo);
+        model.addAttribute("idResponsable", idResponsable);
+        model.addAttribute("idEstado", idEstado);
+        model.addAttribute("idPrioridad", idPrioridad);
+        model.addAttribute("fechaDesde", fechaDesde);
+        model.addAttribute("fechaHasta", fechaHasta);
+
+        // Cargar las opciones de los filtros
+        model.addAttribute("colaboradores",
+                tareaService.listarColaboradoresParaFiltro());
+
+        model.addAttribute("estados",
+                tareaService.listarEstadosParaFiltro());
+
+        model.addAttribute("prioridades",
+                tareaService.listarPrioridades());
 
         return "tareas/administrar";
         }

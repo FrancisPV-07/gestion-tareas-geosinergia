@@ -11,6 +11,8 @@ import java.util.Objects;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 
 import com.geosinergia.gestiontareas.entity.EstadoTarea;
 import com.geosinergia.gestiontareas.entity.Prioridad;
@@ -1093,6 +1095,94 @@ public class TareaService {
 
         return tareaRepository
                 .findAllByOrderByFechaCreacionDescIdTareaDesc();
+        }
+
+        // ==========================================
+        // HU-11: CONSULTAR Y FILTRAR TAREAS
+        // ==========================================
+
+        @Transactional(readOnly = true)
+        public Page<Tarea> consultarTareasFiltradas(
+                String titulo,
+                Long idResponsable,
+                Long idEstado,
+                Long idPrioridad,
+                LocalDate fechaDesde,
+                LocalDate fechaHasta,
+                int pagina) {
+
+        // Normalizar el criterio de búsqueda
+        String tituloBusqueda = titulo == null || titulo.isBlank()
+                ? null
+                : titulo.trim();
+
+        // Validar longitud del título
+        if (tituloBusqueda != null && tituloBusqueda.length() > 150) {
+                throw new IllegalArgumentException(
+                        "La búsqueda no puede superar los 150 caracteres.");
+        }
+
+        // Validar identificador del responsable
+        if (idResponsable != null && idResponsable < 0) {
+                throw new IllegalArgumentException(
+                        "El responsable seleccionado no es válido.");
+        }
+
+        // Validar identificador del estado
+        if (idEstado != null && idEstado <= 0) {
+                throw new IllegalArgumentException(
+                        "El estado seleccionado no es válido.");
+        }
+
+        // Validar identificador de la prioridad
+        if (idPrioridad != null && idPrioridad < 0) {
+                throw new IllegalArgumentException(
+                        "La prioridad seleccionada no es válida.");
+        }
+
+        // Validar rango de fechas
+        if (fechaDesde != null && fechaHasta != null
+                && fechaDesde.isAfter(fechaHasta)) {
+                throw new IllegalArgumentException(
+                        "La fecha inicial no puede ser posterior a la fecha final.");
+        }
+
+        // Validar número de página
+        if (pagina < 0) {
+                throw new IllegalArgumentException(
+                        "El número de página no es válido.");
+        }
+
+        // Consultar tareas con filtros y paginación
+        return tareaRepository.consultarTareasFiltradas(
+                tituloBusqueda,
+                idResponsable,
+                idEstado,
+                idPrioridad,
+                fechaDesde,
+                fechaHasta,
+                PageRequest.of(pagina, 10));
+        }
+
+        // ==========================================
+        // HU-11: COLABORADORES PARA FILTRO
+        // ==========================================
+
+        @Transactional(readOnly = true)
+        public List<Usuario> listarColaboradoresParaFiltro() {
+
+        return usuarioRepository
+                .findByRol_NombreOrderByApellidosAsc("COLABORADOR");
+        }
+
+        // ==========================================
+        // HU-11: ESTADOS PARA FILTRO
+        // ==========================================
+
+        @Transactional(readOnly = true)
+        public List<EstadoTarea> listarEstadosParaFiltro() {
+
+        return estadoTareaRepository.findAll();
         }
 
         // ==========================================
