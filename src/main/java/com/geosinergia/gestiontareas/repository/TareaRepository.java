@@ -83,6 +83,7 @@ public interface TareaRepository
                 OR (:idResponsable = 0 AND r.idUsuario IS NULL)
                 OR r.idUsuario = :idResponsable)
                 AND (:idEstado IS NULL
+                OR (:idEstado = 0 AND t.estado.esFinal = false)
                 OR t.estado.idEstado = :idEstado)
                 AND (:idPrioridad IS NULL
                 OR (:idPrioridad = 0 AND p.idPrioridad IS NULL)

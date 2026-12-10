@@ -116,6 +116,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 } else {
 
                     const estados = {
+                        "activas": "activas",
                         "pendiente": "pendiente",
                         "en proceso": "proceso",
                         "en revisión": "revision",

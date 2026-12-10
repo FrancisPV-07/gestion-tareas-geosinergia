@@ -1142,8 +1142,9 @@ public class TareaService {
                                         "El responsable seleccionado no es válido.");
                 }
 
-                // Validar identificador del estado
-                if (idEstado != null && idEstado <= 0) {
+                // Validar identificador del estado.
+                // El valor 0 representa la agrupación de tareas activas.
+                if (idEstado != null && idEstado < 0) {
                         throw new IllegalArgumentException(
                                         "El estado seleccionado no es válido.");
                 }

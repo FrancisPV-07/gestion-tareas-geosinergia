@@ -168,6 +168,10 @@
 
                                             <option value="">Todos</option>
 
+                                            <option value="0" th:selected="${idEstado == 0}">
+                                                Activas
+                                            </option>
+
                                             <option th:each="estado : ${estados}" th:value="${estado.idEstado}"
                                                 th:text="${estado.nombre}" th:selected="${idEstado == estado.idEstado}">
                                             </option>

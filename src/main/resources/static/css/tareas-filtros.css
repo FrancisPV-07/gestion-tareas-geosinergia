@@ -298,6 +298,10 @@
 
 /* AF-08: Indicadores de estado */
 
+.geo-filtros .ts-wrapper[data-estado="activas"] {
+    --color-estado: #1769bf;
+}
+
 .geo-filtros .ts-wrapper[data-estado="pendiente"] {
     --color-estado: #a66c08;
 }
