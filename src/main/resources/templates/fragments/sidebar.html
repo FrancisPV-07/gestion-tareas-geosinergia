@@ -1,12 +1,7 @@
-<aside id="appSidebar" class="sidebar"
-       xmlns:th="http://www.thymeleaf.org"
-       th:fragment="sidebar(activeSection)">
+<aside id="appSidebar" class="sidebar" xmlns:th="http://www.thymeleaf.org" th:fragment="sidebar(activeSection)">
 
     <!-- Cerrar menú lateral en dispositivos móviles -->
-    <button type="button"
-            id="sidebarMobileClose"
-            class="sidebar-mobile-close"
-            aria-label="Cerrar menú lateral">
+    <button type="button" id="sidebarMobileClose" class="sidebar-mobile-close" aria-label="Cerrar menú lateral">
         &times;
     </button>
 
@@ -116,8 +111,11 @@
             </span>
         </a>
 
-        <!-- DASHBOARD -->
-        <div th:if="${rolUsuario == 'COORDINADOR'}" class="nav-item nav-disabled">
+
+        <!-- HU-13: DASHBOARD -->
+        <a th:if="${rolUsuario == 'COORDINADOR'}" th:href="@{/dashboard}" class="nav-item"
+            th:classappend="${activeSection == 'dashboard'} ? ' active' : ''" title="Dashboard">
+
             <span class="nav-icon">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M5 20v-6" />
@@ -128,14 +126,9 @@
                 </svg>
             </span>
 
-            <span>
-                Dashboard
-            </span>
+            <span>Dashboard</span>
+        </a>
 
-            <small>
-                Próximamente
-            </small>
-        </div>
 
         <!-- ==================================================
              MENÚ DEL COLABORADOR
