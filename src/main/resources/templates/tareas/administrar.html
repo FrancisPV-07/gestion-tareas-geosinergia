@@ -46,6 +46,7 @@
                         + (idPrioridad != null ? 1 : 0)
                         + (fechaDesde != null ? 1 : 0)
                         + (fechaHasta != null ? 1 : 0)
+                        + (cumplimiento != null and cumplimiento != '' ? 1 : 0)
                     }">
                     <div class="mis-tareas-card-heading geo-administrar-card-heading">
                         <div class="mis-tareas-card-icon">
@@ -98,11 +99,12 @@
 
                         </summary>
 
-                        <form id="formularioFiltros" class="geo-filtros-form" method="get" th:action="@{/tareas/administrar}">
+                        <form id="formularioFiltros" class="geo-filtros-form" method="get"
+                            th:action="@{/tareas/administrar}">
 
                             <!-- Mensaje de validación -->
-                            <div id="mensajeErrorFiltros" class="tareas-error-summary" th:if="${errorFiltros != null}" th:text="${errorFiltros}"
-                                role="alert">
+                            <div id="mensajeErrorFiltros" class="tareas-error-summary" th:if="${errorFiltros != null}"
+                                th:text="${errorFiltros}" role="alert">
                             </div>
 
                             <div class="geo-filtros-grid">
@@ -263,6 +265,49 @@
                                     </div>
                                 </div>
 
+                                <!-- HU-12: Cumplimiento -->
+                                <div class="geo-filtro-campo">
+
+                                    <label for="filtroCumplimiento">Cumplimiento</label>
+
+                                    <div class="tareas-control-icon">
+
+                                        <span class="tareas-control-icon-left" aria-hidden="true">
+                                            <svg viewBox="0 0 24 24">
+                                                <rect x="3" y="5" width="18" height="16" rx="2" />
+                                                <path d="M7 3v4M17 3v4M3 10h18" />
+                                                <path d="m8 15 3 3 5-5" />
+                                            </svg>
+                                        </span>
+
+                                        <select id="filtroCumplimiento" name="cumplimiento" class="tareas-select">
+
+                                            <option value="">Todos</option>
+
+                                            <option value="VENCIDA" th:selected="${cumplimiento == 'VENCIDA'}">
+                                                Vencidas
+                                            </option>
+
+                                            <option value="PROXIMA_A_VENCER"
+                                                th:selected="${cumplimiento == 'PROXIMA_A_VENCER'}">
+                                                Próximas a vencer
+                                            </option>
+
+                                            <option value="A_TIEMPO" th:selected="${cumplimiento == 'A_TIEMPO'}">
+                                                A tiempo
+                                            </option>
+
+                                            <option value="FUERA_DE_PLAZO"
+                                                th:selected="${cumplimiento == 'FUERA_DE_PLAZO'}">
+                                                Fuera de plazo
+                                            </option>
+
+                                        </select>
+
+                                    </div>
+
+                                </div>
+
                             </div>
 
                             <!-- Acciones del formulario -->
@@ -338,9 +383,28 @@
                                     <td
                                         th:text="${tarea.responsable != null ? tarea.responsable.nombres + ' ' + tarea.responsable.apellidos : 'Sin asignar'}">
                                         Responsable</td>
-                                    <td
-                                        th:text="${tarea.fechaLimite != null ? #temporals.format(tarea.fechaLimite, 'dd/MM/yyyy') : 'Sin fecha'}">
-                                        10/11/2026</td>
+                                    <td>
+                                        <div class="geo-fecha-plazo"
+                                            th:with="vencimiento=${vencimientos[tarea.idTarea]}">
+
+                                            <span th:text="${tarea.fechaLimite != null
+                ? #temporals.format(tarea.fechaLimite, 'dd/MM/yyyy')
+                : 'Sin fecha'}">
+                                                10/11/2026
+                                            </span>
+
+                                            <span class="geo-plazo-etiqueta geo-plazo-vencida"
+                                                th:if="${vencimiento == 'VENCIDA'}">
+                                                Vencida
+                                            </span>
+
+                                            <span class="geo-plazo-etiqueta geo-plazo-proxima"
+                                                th:if="${vencimiento == 'PROXIMA_A_VENCER'}">
+                                                Próxima a vencer
+                                            </span>
+
+                                        </div>
+                                    </td>
                                     <td>
                                         <span class="mis-tareas-estado"
                                             th:classappend="${estado == 'Pendiente' ? ' estado-pendiente' : (estado == 'En proceso' ? ' estado-proceso' : (estado == 'En revisión' ? ' estado-revision' : (estado == 'Completada' ? ' estado-completada' : (estado == 'Cancelada' ? ' estado-cancelada' : ''))))}"
@@ -406,6 +470,7 @@
                 idPrioridad=${idPrioridad},
                 fechaDesde=${fechaDesde},
                 fechaHasta=${fechaHasta},
+                cumplimiento=${cumplimiento},
                 pagina=${paginaTareas.number - 1})}">
 
                                 <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -425,6 +490,7 @@
                 idPrioridad=${idPrioridad},
                 fechaDesde=${fechaDesde},
                 fechaHasta=${fechaHasta},
+                cumplimiento=${cumplimiento},
                 pagina=${numero})}">
                             </a>
 
@@ -437,6 +503,7 @@
                 idPrioridad=${idPrioridad},
                 fechaDesde=${fechaDesde},
                 fechaHasta=${fechaHasta},
+                cumplimiento=${cumplimiento},
                 pagina=${paginaTareas.number + 1})}">
 
                                 <svg viewBox="0 0 24 24" aria-hidden="true">

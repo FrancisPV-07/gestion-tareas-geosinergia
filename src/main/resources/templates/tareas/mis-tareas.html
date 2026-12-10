@@ -85,15 +85,14 @@
                     </div>
 
                     <!-- HU-07: SIN TAREAS ASIGNADAS -->
-                    <div class="empty-state mis-tareas-empty"
-                        th:if="${#lists.isEmpty(tareasAsignadas)}">
+                    <div class="empty-state mis-tareas-empty" th:if="${#lists.isEmpty(tareasAsignadas)}">
 
                         <div class="mis-tareas-empty-icon">
                             <svg viewBox="0 0 24 24" aria-hidden="true">
-                                <rect x="5" y="4" width="14" height="17" rx="2"/>
-                                <rect x="9" y="2" width="6" height="4" rx="1"/>
-                                <path d="M9 11h6M9 15h6"/>
-                                <path d="m9 18 2 2 4-4"/>
+                                <rect x="5" y="4" width="14" height="17" rx="2" />
+                                <rect x="9" y="2" width="6" height="4" rx="1" />
+                                <path d="M9 11h6M9 15h6" />
+                                <path d="m9 18 2 2 4-4" />
                             </svg>
                         </div>
 
@@ -133,15 +132,13 @@
 
                                     <!-- Prioridad -->
                                     <td>
-                                        <span class="mis-tareas-prioridad"
-                                            th:classappend="${tarea.prioridad == null
+                                        <span class="mis-tareas-prioridad" th:classappend="${tarea.prioridad == null
                                                 ? ' prioridad-sin-definir'
                                                 : (tarea.prioridad.nombre == 'Alta'
                                                     ? ' prioridad-alta'
                                                     : (tarea.prioridad.nombre == 'Media'
                                                         ? ' prioridad-media'
-                                                        : ' prioridad-baja'))}"
-                                            th:text="${tarea.prioridad != null
+                                                        : ' prioridad-baja'))}" th:text="${tarea.prioridad != null
                                                 ? tarea.prioridad.nombre
                                                 : 'Sin prioridad'}">
                                             Alta
@@ -149,18 +146,32 @@
                                     </td>
 
                                     <!-- Fecha límite -->
-                                    <td th:text="${tarea.fechaLimite != null
-                                            ? #temporals.format(
-                                                tarea.fechaLimite,
-                                                'dd/MM/yyyy')
-                                            : 'Sin fecha'}">
-                                        10/11/2026
+                                    <td>
+                                        <div class="geo-fecha-plazo"
+                                            th:with="vencimiento=${vencimientos[tarea.idTarea]}">
+
+                                            <span th:text="${tarea.fechaLimite != null
+                ? #temporals.format(tarea.fechaLimite, 'dd/MM/yyyy')
+                : 'Sin fecha'}">
+                                                10/11/2026
+                                            </span>
+
+                                            <span class="geo-plazo-etiqueta geo-plazo-vencida"
+                                                th:if="${vencimiento == 'VENCIDA'}">
+                                                Vencida
+                                            </span>
+
+                                            <span class="geo-plazo-etiqueta geo-plazo-proxima"
+                                                th:if="${vencimiento == 'PROXIMA_A_VENCER'}">
+                                                Próxima a vencer
+                                            </span>
+
+                                        </div>
                                     </td>
 
                                     <!-- Estado -->
                                     <td>
-                                        <span class="mis-tareas-estado"
-                                            th:classappend="${tarea.estado.nombre == 'Pendiente'
+                                        <span class="mis-tareas-estado" th:classappend="${tarea.estado.nombre == 'Pendiente'
     ? ' estado-pendiente'
     : (tarea.estado.nombre == 'En proceso'
         ? ' estado-proceso'
@@ -170,8 +181,7 @@
                 ? ' estado-completada'
                 : (tarea.estado.nombre == 'Cancelada'
                     ? ' estado-cancelada'
-                    : ''))))}"
-                                            th:text="${tarea.estado.nombre}">
+                    : ''))))}" th:text="${tarea.estado.nombre}">
                                             Pendiente
                                         </span>
                                     </td>
@@ -179,12 +189,12 @@
                                     <!-- HU-08: VER DETALLE -->
                                     <td>
                                         <a class="mis-tareas-ver-detalle"
-                                        th:href="@{/tareas/{id}/detalle(id=${tarea.idTarea})}">
+                                            th:href="@{/tareas/{id}/detalle(id=${tarea.idTarea})}">
 
                                             <svg viewBox="0 0 24 24" aria-hidden="true">
                                                 <path d="M2 12s4-7 10-7 10 7 10 7
-                                                        -4 7-10 7S2 12 2 12Z"/>
-                                                <circle cx="12" cy="12" r="3"/>
+                                                        -4 7-10 7S2 12 2 12Z" />
+                                                <circle cx="12" cy="12" r="3" />
                                             </svg>
 
                                             <span>Ver detalle</span>
@@ -196,8 +206,7 @@
                     </div>
 
                     <!-- HU-07: CONTADOR INFERIOR -->
-                    <div class="mis-tareas-footer"
-                        th:unless="${#lists.isEmpty(tareasAsignadas)}">
+                    <div class="mis-tareas-footer" th:unless="${#lists.isEmpty(tareasAsignadas)}">
 
                         <p th:text="${#lists.size(tareasAsignadas) == 1
                             ? 'Mostrando 1 de 1 tarea asignada'

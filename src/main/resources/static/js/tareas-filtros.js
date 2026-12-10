@@ -7,7 +7,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const campos = [
         "filtroResponsable",
         "filtroEstado",
-        "filtroPrioridad"
+        "filtroPrioridad",
+        "filtroCumplimiento"
     ];
 
     campos.forEach((id) => {
@@ -138,7 +139,42 @@ document.addEventListener("DOMContentLoaded", () => {
             actualizarIndicador();
         }
 
+        // HU-12: Indicador visual de cumplimiento
+
+        if (id === "filtroCumplimiento") {
+
+            function actualizarIndicadorCumplimiento() {
+
+                const valor = String(tomSelect.getValue());
+
+                const criterios = {
+                    "VENCIDA": "vencida",
+                    "PROXIMA_A_VENCER": "proxima",
+                    "A_TIEMPO": "a-tiempo",
+                    "FUERA_DE_PLAZO": "fuera-de-plazo"
+                };
+
+                if (criterios[valor]) {
+
+                    tomSelect.wrapper.dataset.cumplimiento =
+                        criterios[valor];
+
+                } else {
+
+                    delete tomSelect.wrapper.dataset.cumplimiento;
+                }
+            }
+
+            tomSelect.on(
+                "change",
+                actualizarIndicadorCumplimiento
+            );
+
+            actualizarIndicadorCumplimiento();
+        }
+
     });
+
     /* AF-07: Limpiar filtros sin recargar */
 
     const botonLimpiar = document.getElementById("limpiarFiltros");
@@ -194,7 +230,8 @@ document.addEventListener("DOMContentLoaded", () => {
         "filtroEstado",
         "filtroPrioridad",
         "filtroFechaDesde",
-        "filtroFechaHasta"
+        "filtroFechaHasta",
+        "filtroCumplimiento"
     ];
 
     function obtenerValoresFiltros() {

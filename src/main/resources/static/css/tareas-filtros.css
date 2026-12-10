@@ -382,3 +382,37 @@
     stroke-linejoin: round;
 }
 
+/* HU-12: Indicadores del filtro de cumplimiento */
+
+.geo-filtros .ts-wrapper[data-cumplimiento="vencida"],
+.geo-filtros .ts-wrapper[data-cumplimiento="fuera-de-plazo"] {
+    --color-cumplimiento: #b64b4b;
+}
+
+.geo-filtros .ts-wrapper[data-cumplimiento="proxima"] {
+    --color-cumplimiento: #e9ab36;
+}
+
+.geo-filtros .ts-wrapper[data-cumplimiento="a-tiempo"] {
+    --color-cumplimiento: #248253;
+}
+
+/* Círculo indicador */
+
+.geo-filtros .ts-wrapper[data-cumplimiento]::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 36px;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--color-cumplimiento);
+    transform: translateY(-50%);
+    pointer-events: none;
+    z-index: 4;
+}
+
+.geo-filtros .ts-wrapper[data-cumplimiento] .ts-control {
+    padding-right: 63px;
+}
